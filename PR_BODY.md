@@ -27,6 +27,26 @@ indicator board shipped. Aligned to the served wording ("six specialized
 research workflows…"); no user-visible change. `tests/test_copy_quality.py`
 pins it so source and served copy cannot drift again.
 
+4. Dead parameter removed from the auth factory (2026-11-28):
+`make_auth_app()` accepted `broker_adapter` but never read it — the
+Schwab surfaces are wired through `broker_store` / `broker_oauth` /
+`market_data_adapter`, and no production caller ever passed an adapter
+(only the test passed `broker_adapter=None`). Vulture 100% confidence;
+removed from the signature, the docstring, and the test call site. No
+behaviour change. Vulture (80%) found nothing else; ruff F401/F841 clean.
+
+This branch supersedes `toby/sat-polish-2026-10-31` (remote head
+`27fac64`, pushed 2026-11-27, no open PR) — same content rebased onto
+current main `adcbb60` plus item 4. The old branch is left untouched on
+the server.
+
+Verified (2026-11-28, after rebase onto main adcbb60): full suite pytest
+1,419 tests, 0 failures/errors/skipped; node test set 60 passed, 0 failed;
+`scripts/lint_copy.py` passed; `node --check` on web/app.js (mjs-copy
+method) OK; local WSGI timing re-measured 0.001s cold / 0.000s warm
+(LOADING, sync builder never invoked). Live probe 2026-11-28: production
+/api/market-context still hangs (http 000, 50s timeout) — the fix is
+still not live.
 Verified (2026-11-27, after rebase onto main 1510b12e): full suite pytest
 1,419 tests, 0 failures/errors/skipped; node test set 60 passed, 0 failed;
 `scripts/lint_copy.py` passed; `node --check` on web/app.js OK; local WSGI

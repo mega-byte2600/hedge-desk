@@ -1,9 +1,17 @@
-# HANDOFF — Saturday polish 2026-10-31, rebased 2026-11-27 (toby/sat-polish-2026-10-31)
+# HANDOFF — Saturday polish 2026-11-28 (toby/sat-polish-2026-11-28)
 
-Base: origin/main `1510b12e` (Ticker feed refresh — 2026-11-27 10:24 ET),
-rebased 2026-11-27 from `47807cf`. Branch is now 5 ahead / 0 behind main.
-Rebase replayed all 5 commits cleanly, no conflicts. No PR opened from
-this environment (no push path here); push lane = user's other model.
+Base: origin/main `adcbb60` (Batch refresh — 2026-11-27), rebased
+2026-11-28 from `27fac64`. Branch is now 8 ahead / 0 behind main.
+Rebase replayed all 6 commits cleanly, no conflicts. Supersedes
+`toby/sat-polish-2026-10-31` (remote head `27fac64`, pushed 2026-11-27
+via the Git Data API script; no open PR on it — verified via the API
+2026-11-28 — and it is left untouched on the server). This branch is
+pushed under the new dated name because the push script creates a new
+remote ref only and refuses to touch an existing branch.
+Push route (this run): `hidden_files/push_branch_via_api.py` — all
+commits reproduced byte-identically (SHA-verified before ref creation);
+push outcome is recorded in the run log
+(`hidden_files/2026-11-28-sat-polish.md`), not claimed here.
 Supersedes: `toby/sat-polish-2026-10-24` (commit `366246a`, same fix, built on
 a local-only base and never pushed/merged — main still carried the stale copy).
 
@@ -63,6 +71,52 @@ a local-only base and never pushed/merged — main still carried the stale copy)
 - `tests/test_copy_quality.py` — new `AboutCopyConsistencyTests` pins the
   served wording in `app.js` and fails on any return of "in development"
   in `app.js`, so source and served copy cannot drift again.
+
+### 4. Dead parameter removed from the auth factory (2026-11-28)
+
+- `hedge_desk/auth_app.py` — `make_auth_app()` accepted `broker_adapter`
+  but never read it: the Schwab surfaces are wired through
+  `broker_store` / `broker_oauth` / `market_data_adapter`, and no
+  production caller ever passed an adapter (only `tests/test_auth_app.py`
+  passed `broker_adapter=None`). Vulture flagged it at 100% confidence;
+  grep confirmed the only other mention was the docstring line. Removed
+  from the signature, the docstring, and the test call site. No behaviour
+  change — the parameter enabled nothing.
+- Scan notes: vulture at 80% found nothing else; ruff F401/F841 clean
+  across `hedge_desk/` + `scripts/`; all 23 first-party web files still
+  referenced by an HTML page; no TODO/FIXME/XXX/HACK. The 60%-confidence
+  vulture items are dataclass fields / public API methods, not dead code —
+  left alone.
+
+## What was verified (2026-11-28, after rebase onto adcbb60)
+
+- Rebase: 6 commits replayed, 6 ahead / 0 behind `adcbb60`; clean, no
+  conflicts. New commits this run: broker_adapter removal (`03e6751`)
+  + this handoff refresh — 8 ahead / 0 behind after both.
+- Full suite: `pytest tests/` — **1,419 tests, 0 failures, 0 errors,
+  0 skipped** (junitxml). `node --test web/*.test.mjs` — **60 passed,
+  0 failed**. `python3 scripts/lint_copy.py` — passed. `node --check`
+  on web/app.js via the .mjs-copy method — OK.
+- Local WSGI timing re-measured on the rebased tree (fresh process,
+  synchronous builder patched to raise if invoked):
+  `/api/market-context` answers **0.001s cold / 0.000s warm, 200 OK,
+  status LOADING** (`trade_authorized: false`); the synchronous builder
+  is never invoked.
+- Live probe 2026-11-28 ~07:55 PT: production `/api/market-context`
+  still hangs — **http 000, 50.0s timeout**, 0 bytes. The fix is still
+  NOT live; it lands only when this branch is reviewed, merged, and
+  deployed. Success bar (Monday plan): served `/api/market-context`
+  answers in under 2s, verified on the served site — merged alone does
+  not count.
+- Dead-code scans: vulture (min-confidence 80) one hit only
+  (`broker_adapter`, removed above); ruff F401/F841 clean; web
+  first-party files all referenced; no TODO/FIXME/XXX/HACK.
+- In-flight check (repo AGENTS.md): no open PR on the superseded
+  branch (API, 2026-11-28); the Friday branches
+  (`toby/schwab-disclosure-2026-11-27`,
+  `toby/ror-boundary-scripts-2026-11-27`) touch `web/app.js` /
+  `tests/test_copy_quality.py` / `scripts/` — this run did not edit
+  those files, so no overlap.
 
 ## What was verified (2026-11-27, after rebase onto 1510b12e)
 
