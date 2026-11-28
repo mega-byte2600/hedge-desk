@@ -1,60 +1,72 @@
-# Hedge-Desk Daily Research — Fri 2026-11-27
+# Hedge-Desk Daily Research — Sat 2026-11-28
 
-**As-of:** Fri 2026-11-27 ~13:30 PT. Markets closed Thu Nov 26 (Thanksgiving); today a half-day session (1:00pm ET close). Watchlist: SPY, QQQ, AAPL, MSFT, NVDA, TSLA. Research-only: no pushes, PRs, or code changes. Labels: FACT = primary source + as-of; INFERENCE = stated logic from FACTs; UNVERIFIED = looked, could not confirm.
+**Run:** Sat 2026-11-28 ~13:30 PT (run_id c03a64ee-9fad-4e3e-99bc-1eecfa6b35c4). **Markets closed today (Saturday).** Thu Nov 26 Thanksgiving (closed); Fri Nov 27 half-day session (1:00pm ET close). Next open Mon Nov 30. All prices below are Fri Nov 27 half-day closes unless noted. **Watchlist:** SPY, QQQ, AAPL, MSFT, NVDA, TSLA. **Lens:** value investor — mispricings, intrinsic-value gaps, margin of safety. Every material claim is labeled FACT / INFERENCE / SPECULATION / UNVERIFIED.
 
-## Decision-relevant items (top 5)
+## Decision-relevant items (synthesis)
 
-1. **Desk 7 — Dec 9 hike call holds, tally unchanged 5 HIKE / 0 CUT / 5 NEUTRAL.** Kalshi 25bp $0.94 (total hike $0.97, up from $0.95), FedWatch ~97–99%. 10Y fell 6bp to 4.85%, 2s10s flattened to +24bp. Next decisive prints: Oct JOLTS ~Dec 2, claims Dec 3, Nov payrolls + Michigan prelim Dec 4.
-2. **Gulf supply-risk premium is now the marginal crude driver.** Brent $96.57 Thu (highest since Nov 6) on the Ras Tanura/Jazan refinery strikes; OPEC+ meets Sun Nov 29. USTR Section 301 tariff proposals (up to 20% China, 35% Vietnam) are a live Jan-2027 tail-risk for watchlist semis/electronics/autos supply chains — proposed only, not priced.
-3. **Index vol normalized off the Nov 5 shock; single-name vol still unreadable.** SPY/QQQ windows cleared the stale-jump screen (27.1%/25.5%); all four singles still WINDOW-CONTINGENT. Live 30d IVs sit below 20d realized for all six, but no clean "cheap premium" call. IV rank UNVERIFIED for all names.
-4. **No watchlist earnings in the next two weeks; one routine dividend.** Next reports are the late-January cluster (MSFT Jan 26 earliest, dates UNVERIFIED). Adjacent prints to watch: CRM/SNOW Dec 2, AVGO/ADBE Dec 9, COST Dec 10. Only ex-date in the 4-week window: NVDA Dec 2, unchanged $0.25.
-5. **Watchlist prices rebounded sharply off Nov 20 lows into the holiday.** NVDA +19.9% ($125.53 → $150.49), TSLA +15.7%, QQQ +7.0%, SPY +5.6% — mechanically compressing forward yields (MSFT 0.80%, NVDA 0.66%, AAPL 0.30%); none is an income opportunity at current prices.
+1. **Desk 7 holds: 5 HIKE / 0 CUT / 5 NEUTRAL; Dec 9 25bp hike call intact.** Kalshi 25bp $0.93, total hike $0.96 (1¢ softer). HY OAS 3.77% — still +57bp since Nov 12, the only credit drift in the set. The single most flippable HIKE line is Michigan: Nov final 3.7%, only 20bp above the 3.5% tripwire; a Dec 4 prelim below 3.5% flips it NEUTRAL. Next decisive prints: Oct JOLTS ~Dec 2, claims Dec 3, payrolls + Michigan prelim Dec 4.
+2. **OPEC+ decides Sun Nov 29; Brent Jan settled $95.44 Fri, expires Mon.** Headline Brent prints ~$92 (February) Monday with zero information content — re-anchor to February. Gulf escalation widened then faded ($98.06 intraday → $95.44); no new refinery/port hit since Jazan Nov 26. Hormuz flows ~54–55% of pre-war on the total-clearance series (a 31% series in the press is a different, ex-Iranian definition — flagged, not averaged).
+3. **Premium: no clean IV-vs-realized verdict on any watchlist name.** Live ATM IV sits below 20d realized on all six, but every comparison is jump-contaminated (single- or two-day concentration 49–77% of 20d variance). Clean read arrives Dec 3 (AAPL/MSFT) and Dec 4 (SPY/QQQ/TSLA); NVDA stays contingent until ~Dec 22. NVDA Dec 4 IV humps to 84.6% into Dec 1 Huang testimony — avoid selling premium into it.
+4. **Earnings: zero watchlist binary risk before Dec 11.** The tradable earnings risk is adjacent: Dec 1–2 software cluster (MRVL ±13.7%, OKTA ±15.8%, MDB ±16.5%, CRM ±10.6%, SNOW ±14.6%) and Dec 9 AVGO as the AI-demand checkpoint — with the AVGO/ADBE consensus-basis conflict still unresolved (Nasdaq $3.45/$5.11 vs MarketBeat/TipRanks $3.83/$6.33). Do not call a beat/miss on Dec 9 until the release states its basis.
+5. **Quant Lab: run top is #419 (score 59, WATCH)** — concave pre-earnings IV curves predict earnings-day returns; directly checkable on the live Yahoo chain before the next watchlist earnings. 9 new rows (#416–#424), no TEST/INTEGRATE movement.
 
 ---
 
 ## 1. Earnings Event desk
 
-**Verdict: No watchlist earnings in the next 2 weeks — nothing material.**
+**Verdict: No watchlist earnings Nov 28 – Dec 11, 2026 — verified afresh, not carried forward.** [FACT] Nasdaq earnings calendar API queried for every date in the window (Nov 28, 30, Dec 1–4, 7–11, plus weekend Dec 5–6) — each returned 200 with rows for other companies and no watchlist symbol among them. No release exists in-window, so no statement teardown was possible (CFA rule: read the release itself — there is none to read).
 
-**Window:** Fri Nov 27 – Fri Dec 11, 2026. Nasdaq earnings calendar API returned HTTP 200 with live rows on every date checked — 253 rows total — and **zero watchlist symbols on any of them**. [FACT — Nasdaq earnings calendar API, live pull Fri 2026-11-27 ~13:30 PT] SPY and QQQ are ETFs and report no earnings. No options-implied expected move or historical earnings-day move is computable — none exists inside the window; both are not applicable, not estimated.
+### Next watchlist reports (all beyond the window — estimates, UNVERIFIED)
 
-**Next report per watchlist name (all outside the window; all estimates, not company-confirmed — treat as UNVERIFIED):**
-
-| Symbol | Next report | Timing | Consensus EPS |
-|---|---|---|---|
-| MSFT | Tue Jan 26, 2027 | After close (est.) | ~$4.86–4.87 (carried from 2026-11-26 package, not re-verified) |
-| AAPL | Jan 27 – Feb 4, 2027 | After close (est.) | ~$2.91–2.96 (carried, not re-verified) |
-| TSLA | Jan 26 – Feb 3, 2027 | After close (est.) | ~$0.51 (carried, not re-verified) |
-| NVDA | Feb 23–24, 2027 | After close (est.) | ~$2.87–2.88 (carried, not re-verified) |
-
-Estimator disagreement widened since yesterday: AAPL was Jan 27–28, now Jan 27 (summitcapnews) vs Feb 4 (TradingView); TSLA was Jan 27, now Jan 26 vs Feb 3; NVDA Feb 23 vs Feb 24. MSFT is the only name with a single-date consensus (Jan 26). No company has confirmed any of these dates. [INFERENCE]
-
-**Last watchlist print (context):** NVDA Q3 FY2027, Tue Nov 17 after close — revenue $115.84B vs ~$109.28B expected; EPS $2.68 vs ~$2.49 expected; $130B Q4 guide. Shares fell 2.89% the next session ($155.46 → $150.96). [FACT — carried from prior verified runs] No statement teardown this run: no watchlist release exists in the window to read.
-
-**Adjacent (outside watchlist, in window — verified at the Nasdaq feed this run):**
-
-| Date | Symbol | Timing | Consensus EPS (Nasdaq feed) | Note |
+| Symbol | Next report | Timing | Consensus EPS | Revenue est. |
 |---|---|---|---|---|
-| Tue Dec 1 | MRVL | After close | $0.79 (12 est.; last yr $0.62) | AI-chip read-through |
-| Tue Dec 1 | OKTA / MDB | After close | $0.43 / $0.08 | Software |
-| Wed Dec 2 | CRM | After close | $2.41 (13 est.; last yr $2.66 — forecast *below* last year) | Enterprise software / AI spend |
-| Wed Dec 2 | SNOW | After close | ($0.32) (11 est.; last yr ($0.84)) | Data/AI spend |
-| Wed Dec 9 | AVGO | After close | $3.45 (10 est.; last yr $1.61) | $1.4T — the week's anchor print |
-| Wed Dec 9 | ADBE | After close | $5.11 (12 est.; last yr $4.55) | Same evening as AVGO |
-| Thu Dec 10 | COST | After close | $4.89 (11 est.; last yr $4.34) | Consumer bellwether |
-| Thu Dec 10 | CIEN | Pre-market | $1.77 (8 est.; last yr $0.64) | Optical/AI networking |
+| MSFT | Wed Jan 27, 2027 | TBA | $4.85 (range $4.82–$4.97) | $96.70B |
+| TSLA | Wed Jan 27, 2027 | TBA | $0.50 (range $0.36–$0.88) | $29.28B |
+| AAPL | Thu Jan 28, 2027 | TBA | $2.91 (range $2.83–$3.18) | $156.43B |
+| NVDA | Tue Feb 24, 2027 | After close | $2.87 (Zacks) / $2.88 (TipRanks) | ~$130.80B |
 
-**Basis conflict flagged (do not resolve by picking one):** MarketBeat/TipRanks quote AVGO $3.83 and ADBE $6.33 for Dec 9 — materially above the Nasdaq feed's $3.45 / $5.11. [INFERENCE] The gap is consistent with a GAAP vs adjusted-non-GAAP basis difference (Nasdaq's AVGO last-year EPS is $1.61 vs the $3.32 actually reported Sep 2 on an adjusted basis), but the basis of each feed was not confirmed at source, so both figures stay source-attributed and neither is cited as the consensus.
+Sources: Yahoo `quoteSummary` calendarEvents (live, cookie+crumb); Yahoo flags MSFT/TSLA dates as estimates, AAPL not flagged — all treated as UNVERIFIED until company-confirmed via IR. NVDA: Yahoo still shows only the Nov 17 report; Feb 24 per TipRanks/Zacks, "estimated / TBA (Not Confirmed)". TipRanks NVDA consensus drifted $2.80 → $2.88 across crawls — not settled. Nasdaq calendar returned no rows for Jan 26–28 / Feb 3–4 / Feb 23–24 [FACT] — consistent with dates too far out for Nasdaq's calendar.
 
-**What would change it:** a watchlist company confirming (8-K / IR notice) or advancing a report date into Nov 27–Dec 11, or a Nasdaq calendar update adding a watchlist symbol to any date in the window. The late-January cluster enters the 2-week window around Jan 12–13, 2027.
+### Adjacent prints in window (the actual earnings risk)
 
-**Sources:** Nasdaq earnings calendar API (`https://api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD`, all 11 dates Nov 27–Dec 11). Next-date estimates: summitcapnews.com, tradingview.com, smartcalendars.ai (search, 2026-11-27). AVGO/ADBE consensus conflict: MarketBeat, TipRanks.
+Consensus EPS and timing: Nasdaq calendar [FACT, pulled today]. Implied move = nearest-Friday-expiry ATM straddle mid ÷ price, Yahoo v7 options, Fri Nov 27 close marks. The straddle spans the report plus two extra days to Friday expiry, so it slightly **overstates** the pure earnings-day move — read as the through-expiry move.
+
+| Date | Symbol | Timing | Nasdaq consensus EPS (# ests) | Implied move (expiry) | ATM IV |
+|---|---|---|---|---|---|
+| Mon Dec 1 | MRVL | After close | $0.79 (12) | **±13.7%** (Dec 4) | ~124% |
+| Mon Dec 1 | OKTA | After close | $0.43 (10) | **±15.8%** (Dec 4) | ~141–145% |
+| Mon Dec 1 | MDB | After close | $0.08 (9) | **±16.5%** (Dec 4) | ~148–151% |
+| Tue Dec 2 | CRM | After close | $2.41 (13) | **±10.6%** (Dec 4) | ~96% |
+| Tue Dec 2 | SNOW | After close | ($0.32) (11) | **±14.6%** (Dec 4) | ~130–134% |
+| Tue Dec 8 | SNPS | After close | $3.09 (6) | **±10.9%** (Dec 11) | ~69–71% |
+| Wed Dec 9 | AVGO | After close | $3.45 (10) — basis conflict | **±12.4%** (Dec 11) | ~78–81% |
+| Wed Dec 9 | ADBE | After close | $5.11 (12) — basis conflict | **±10.5%** (Dec 11) | ~67% |
+| Thu Dec 10 | COST | After close | $4.89 (11) | **±4.7%** (Dec 11) | ~30–33% |
+| Thu Dec 10 | CIEN | Pre-market | $1.77 (8) | **±19.5%** (Dec 11) | ~117–126% |
+
+Also Dec 1 after close: NTAP, consensus $2.14 (8 ests) [FACT] — no implied move computed. Dec 3 (KR, DG, ULTA, VEEV) and Dec 7 (TOL $4.89) outside the flagged set; no watchlist read-through. Historical average earnings-day move: **UNVERIFIED** for every name — no free source verified this run. Single prior print only: AVGO fell 2.4% the day after its Sep 2, 2026 report (reported $3.32 adjusted / $2.68 GAAP vs $3.22 est.) [FACT].
+
+### ⚠️ AVGO / ADBE consensus-basis conflict — unresolved, re-verified today
+
+| Name | Nasdaq consensus EPS | MarketBeat / TipRanks consensus EPS | Gap |
+|---|---|---|---|
+| AVGO (Dec 9) | $3.45 (10 ests) | **$3.83** (rev $34.90B) | 11% |
+| ADBE (Dec 9) | $5.11 (12 ests) | **$6.33** (rev $6.83B) | 24% |
+
+Both $3.83 and $6.33 figures re-verified today across MarketBeat and TipRanks [FACT]. **Do not resolve by picking one.** Working explanation [INFERENCE, not FACT]: Nasdaq's feed carries a GAAP-leaning figure while MarketBeat/TipRanks carry adjusted (non-GAAP). Supporting evidence: AVGO's Q3 FY2026 was reported as "$3.32 adjusted · GAAP 2.68" — the same ~$0.64 wedge pattern as the current $3.45 vs $3.83 gap. Nasdaq's own prior-year EPS also differs from MarketBeat's (AVGO $1.61 vs $1.95; ADBE $5.50 per MarketBeat) [FACT] — the feeds disagree on history too, corroborating a basis mismatch rather than a typo. The Dec 9 release itself settles which basis the company reports against.
+
+### Value-lens read [INFERENCE]
+No premium-into-a-binary-event trap for any watchlist name in the next two weeks. The Dec 1–2 cluster is the sentiment proxy: all five price double-digit moves; MDB ±16.5% and OKTA ±15.8% are the widest software straddles; a soft guide from any reads across to MSFT's cloud print in January. Dec 9 is the AI-demand checkpoint: AVGO's AI revenue guide is the closest proxy for NVDA demand read-through before NVDA reports Feb 24. CIEN ±19.5% is the widest straddle in the window — optical/AI-networking volatility; a CIEN blowout or miss moves the NVDA-adjacent tape. COST ±4.7% is the calm print — the only single-digit implied move; its read is on the consumer, not tech multiples.
+
+**What would change it:** a company-confirmed watchlist date inside Dec 11; the Dec 9 releases settling the AVGO/ADBE basis; AAPL's Jan 28 date gaining/losing company confirmation, or NVDA's Feb 24 estimate moving.
+
+Sources: Nasdaq earnings calendar API (`api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD`, all window dates + Jan/Feb spot-checks); Yahoo `quoteSummary` + v7 options (cookie+crumb, Fri Nov 27 close marks); TipRanks NVDA earnings page; Zacks NVDA earnings calendar; MarketBeat AVGO/ADBE Dec 9 reports; TipRanks AVGO/ADBE pages; arincen AVGO earnings history.
 
 ---
 
 ## 2. Dividend Opportunity desk
 
-**As-of:** Fri 2026-11-27 ~13:30 PT. **Window:** Nov 27 – Dec 25, 2026 (4 weeks). Sources: Nasdaq dividends calendar API (per-date pull, full row detail), Yahoo v7 quote (cookie+crumb, this session), issuer announcements. The two bases agree on every ex-date below.
+**As-of:** Sat 2026-11-28 ~13:30 PT. **Window:** Nov 28 – Dec 25, 2026 (4 weeks). Sources: Nasdaq dividends calendar API (per-date pull, all 28 dates, live this session), Yahoo v7 quote (cookie+crumb, this session), issuer announcements. The two bases agree on every ex-date below. **Prices are Fri Nov 27 half-day closes — identical to yesterday's package; yields unchanged.** [FACT]
 
 ### Upcoming ex-dividend dates in window
 
@@ -62,248 +74,303 @@ Estimator disagreement widened since yesterday: AAPL was Jan 27–28, now Jan 27
 |---|---|---|---|---|---|---|---|
 | NVDA | **Wed Dec 2, 2026** | $0.25/qtr ($1.00/yr) | Dec 2, 2026 | Dec 23, 2026 | 0.66% ($1.00 on $150.49) | None — re-declared at unchanged rate | UNVERIFIED (third-party figures only; not issuer-verified this run) |
 
-[FACT — Nasdaq calendar row (announced 11/17/2026) + Yahoo v7 quote (exDividendDate 2026-12-02, divRate 1.00)]
+[FACT — Nasdaq calendar row (announced 11/17/2026) + Yahoo v7 quote (exDividendDate 2026-12-02, divRate 1.00) + MarketBeat corroborating announcement 11/17, ex 12/2, payable 12/23.] The Nasdaq scan returned live rows on 20 of 28 dates (251 rows total) and **exactly one watchlist hit: NVDA, Dec 2**. No SPY, QQQ, AAPL, MSFT, or TSLA row appears on any scanned date Nov 28–Dec 25. [FACT]
 
 ### Increases, cuts, specials
-- **No new increase, cut, or special dividend announced in this window.** [FACT — Nasdaq calendar scan Nov 27–Dec 25]
-- **NVDA — re-declared, NOT a new increase:** the Nov 17, 2026 earnings release declared the $0.25 quarterly dividend at the **unchanged** rate. The actual increase was May 2026: $0.01 → $0.25. [FACT] Do not report the Nov 17 declaration as a raise.
-- **MSFT — increase already in effect, not new:** Sep 15, 2026 board raise $0.91 → $0.98 (+$0.07, ~7.7%); ex-date was Thu Nov 19 — now outside this window. First payment at the new rate Dec 10, 2026. [FACT, Microsoft newsroom]
-- **MSFT streak-count conflict, resolved per desk standard:** third-party screeners disagree — Pluang/WiseVoter/Finbold say "25 consecutive years," AlgoDip says 20. The standardized definition (`dividend-count-standard.md`, issuer-verified Oct 5) is **24 consecutive annual increases** (incl. the Sep 2026 raise; initiated 2003; count increments on announcement date). [FACT] Do not drift to the screener figures.
+- **No new increase, cut, or special dividend announced.** [FACT — Nasdaq calendar scan + news search for watchlist dividend announcements Nov 27–28, which surfaced no new declaration]
+- **NVDA — re-declared, NOT a new increase:** the Nov 17, 2026 earnings release declared the $0.25 quarterly dividend at the **unchanged** rate. The actual increase was May 2026: $0.01 → $0.25. [FACT] Do not report the Nov 17 declaration as a raise. NVDA's TTM dividends paid are $0.52 (two $0.01 quarters + two $0.25 quarters) vs $1.00 forward — the step-up is already fully in the forward rate. [FACT — financecharts dividend history]
+- **MSFT — increase already in effect, not new:** Sep 15, 2026 board raise $0.91 → $0.98 (+$0.07, ~7.7%); ex-date was Thu Nov 19 — outside this window. **First payment at the new rate lands Thu Dec 10, 2026** ($0.98/share) — a payment date inside the window, not an ex-date event; no action attached. [FACT, Microsoft newsroom + MarketBeat]
+- **MSFT streak-count conflict, resolved per desk standard:** MarketBeat today says "23 Years" of consecutive growth; other screeners have said 25. The standardized definition (`dividend-count-standard.md`, issuer-verified Oct 5) is **24 consecutive annual increases** (incl. the Sep 2026 raise; initiated 2003; count increments on announcement date). [FACT] Do not drift to the screener figures — MarketBeat's 23 evidently counts on a payment-year basis, which the standard rejects.
+- **AAPL streak count:** MarketBeat and financecharts both show 14 years of consecutive increases this session — but per the desk standard a count is not cited as FACT until verified against Apple IR, so it stays **UNVERIFIED** (third-party agreement noted, not adopted).
 
 ### Names with nothing in the window
-- **SPY — nothing in window; December distribution not yet declared.** [FACT] Last distribution $1.889, ex Sep 18, 2026. Next quarterly distribution expected ~Dec 18 (third Friday) — INFERENCE from cadence, not yet declared: no SPY row on the Nasdaq calendar Dec 18, and no SPY row on any scanned date Nov 27–Dec 25. Trailing yield 0.78% ($5.662/yr on $728.32). [FACT, Yahoo v7 quote]
-- **QQQ — nothing in window; December distribution not yet declared.** [FACT] Last distribution $0.751, ex Sep 21, 2026. Next expected ~Dec 21–22 — INFERENCE, not yet declared. Trailing yield 0.27% ($1.77/yr on $650.99). [FACT, Yahoo v7 quote]
-- **AAPL — nothing in window; went ex two weeks ago.** [FACT] $0.27/qtr, ex-date Thu Nov 12, 2026, paid Nov 16, 2026. Next expected ~Feb 2027 (INFERENCE from quarterly cadence). Forward yield 0.30% ($1.08/yr on $358.54). AAPL's consecutive-increase count remains **UNVERIFIED** per desk standard — not checked against Apple IR this run; payment history confirms annual May raises ($0.25→$0.26 May 2025, $0.26→$0.27 May 2026).
+- **SPY — nothing in window; December distribution not yet declared.** [FACT] Last distribution $1.889, ex Sep 18, 2026. Next quarterly distribution expected ~Dec 18 (third Friday) — INFERENCE from cadence, not yet declared: no SPY row on the Nasdaq calendar Dec 18 (8 rows that day, none SPY), and no SPY row on any scanned date. Trailing yield 0.78% ($5.662/yr on $728.32). [FACT, Yahoo v7 quote] Note: Yahoo's `dividendYield` field for SPY reads 1.0, inconsistent with its own trailing rate — trailing figure used; the 1.0 is treated as a Yahoo field quirk, not a yield. [INFERENCE]
+- **QQQ — nothing in window; December distribution not yet declared.** [FACT] Last distribution $0.7514, ex Sep 21, 2026, paid Oct 8. Next expected ~Dec 21–22 — INFERENCE, not yet declared. Trailing yield 0.27% ($1.77/yr on $650.99). [FACT]
+- **AAPL — nothing in window; went ex two weeks ago.** [FACT] $0.27/qtr, ex-date Thu Nov 12, 2026, paid Nov 16, 2026. Next expected ~Feb 2027 (INFERENCE from quarterly cadence). Forward yield 0.30% ($1.08/yr on $358.54).
 - **TSLA — no dividend.** [FACT] (Yahoo quote: dividendYield 0.0.)
 
-### Price context for the yield math — sharp rebound since last Friday
-[FACT, Yahoo v7 quote closes, Nov 27 vs Nov 20] SPY 728.32 (+5.6% from 689.81), QQQ 650.99 (+7.0% from 608.45), AAPL 358.54 (+4.7% from 342.56), MSFT 492.85 (+1.7% from 484.52), NVDA 150.49 (+19.9% from 125.53), TSLA 400.00 (+15.7% from 345.82). Yields are mechanically lower than last week's on the higher prices; that is arithmetic, not a dividend change. NVDA's rebound follows the Nov 23 board reinstatement of Huang as President/CEO (verified at NVIDIA Newsroom Nov 23) — context only; the dividend facts are unchanged.
+### Price context for the yield math — unchanged from yesterday (Saturday, no trading)
+[FACT, Yahoo v7 quote, Fri Nov 27 half-day close] SPY 728.32, QQQ 650.99, AAPL 358.54, MSFT 492.85, NVDA 150.49, TSLA 400.00.
 
-| Symbol | Close Nov 27 | Forward yield (today) | Forward yield (Nov 20) |
+| Symbol | Close (Fri Nov 27) | Forward yield (today) | Forward yield (Nov 27) |
 |---|---|---|---|
-| MSFT | $492.85 | 0.80% ($3.92/yr) | 0.81% |
-| NVDA | $150.49 | 0.66% ($1.00/yr) | 0.80% |
-| AAPL | $358.54 | 0.30% ($1.08/yr) | 0.32% |
-| SPY | $728.32 | 0.78% trailing | 0.79% trailing |
+| MSFT | $492.85 | 0.80% ($3.92/yr) | 0.80% |
+| NVDA | $150.49 | 0.66% ($1.00/yr) | 0.66% |
+| AAPL | $358.54 | 0.30% ($1.08/yr) | 0.30% |
+| SPY | $728.32 | 0.78% trailing | 0.78% trailing |
 | QQQ | $650.99 | 0.27% trailing | 0.27% trailing |
 | TSLA | $400.00 | 0.00% | 0.00% |
 
 ### Value-lens read [INFERENCE]
-Yields remain thin (MSFT 0.80%, NVDA 0.66%, AAPL 0.30%) — none is an income opportunity at current prices; the dividend signal here is balance-sheet strength, not margin of safety. The only dated dividend event in the next four weeks is NVDA's Dec 2 ex-date — a routine $0.25 payment, not a catalyst.
+Yields remain thin (MSFT 0.80%, NVDA 0.66%, AAPL 0.30%) — **none is an income opportunity at current prices**; the dividend signal here is balance-sheet strength, not margin of safety. The only dated dividend event in the next four weeks is NVDA's Dec 2 ex-date — a routine $0.25 payment, not a catalyst. The MSFT Dec 10 payment at the new $0.98 rate is the only other dated cash event in the window, and it is already priced into the forward yield.
 
 **Verdict:** One routine ex-date in the window (NVDA, Dec 2, unchanged $0.25). No increases, cuts, or specials announced. SPY's December distribution is the item to watch — expected ~Dec 18, not yet declared; QQQ's ~Dec 21–22 likewise undeclared. **What would change this verdict:** an SPY/QQQ December distribution declaration, or any issuer announcement of a raise/cut/special.
 
-**Sources:** Nasdaq dividends calendar API (per-date Nov 27–Dec 25, 2026); Yahoo v7 quote (cookie+crumb, Fri Nov 27 half-day close); Microsoft newsroom Sep 15, 2026; NVDA Q3 FY2027 release Nov 17, 2026; desk standard `~/workspace/hedge-desk-research/dividend-count-standard.md`.
+Sources: Nasdaq dividends calendar API (`api.nasdaq.com/api/calendar/dividends?date=YYYY-MM-DD`, all 28 dates Nov 28–Dec 25, live pull Sat Nov 28 ~13:30 PT); Yahoo v7 quote (cookie+crumb — prices are Fri Nov 27 close); MarketBeat dividend tables; financecharts NVDA/AAPL dividend histories; Microsoft newsroom Sep 15, 2026; NVDA Q3 FY2027 release Nov 17, 2026; desk standard `~/workspace/hedge-desk-research/dividend-count-standard.md`.
 
 ---
 
 ## 3. Overnight Premium desk (IV)
 
-### IV-inputs freshness — FRESH (guard passed)
-- **File:** `~/workspace/hedge-desk-research/nightly/2026-11-26-iv-inputs.json`, `as_of` **2026-11-26T14:54:30-07:00** — **23.5h old** at run start (13:26 PT), inside the 26h guard. **Printed 6/6** — breaks the recent null streak. [FACT]
-- **Why it printed:** Nov 26 was Thanksgiving (market closed), so the Nov 27 expiry's 16:00 ET death moment had not passed at pull time; the guard never tripped. [INFERENCE]
-- **Data vintage — label this:** the file's quotes and realized window (Oct 29–Nov 25) are effectively **Nov 25 close data**, not Nov 26. Do not present as Nov 26 data. [FACT]
-- **File caveat:** `failures` notes the repo failover module was unavailable, so this is the **legacy Yahoo-only pull**. [FACT]
+**As-of:** Sat 2026-11-28 ~13:27 PT. Markets closed (Saturday). All IVs below are **live Yahoo pulls made this session** (cookie+crumb handshake, v7 options) — Friday Nov 27 close marks (half-day session), not live Saturday quotes. [FACT]
 
-### Per-symbol snapshot
+### IV-inputs file status
+`~/workspace/hedge-desk-research/nightly/2026-11-27-iv-inputs.json`, as_of 2026-11-27T14:54:29-07:00 — ~22.5h old at run start, **within the 26h guard: usable as the realized-vol basis**. Its atm_iv is NULL 6/6 (Nov 27 pull failed closed on the dead Nov 27 expiry) — **those nulls are NOT today's levels and are not presented as such**. The live pull below supersedes them. The nearest expiry Yahoo now lists is Mon Nov 30 (live), so no pull-switch/rollover decision arose — the default chain *is* the Nov 30 chain.
 
-| Symbol | ATM IV, Nov 26 file (1 DTE, exp Nov 27) | Realized 20d (Oct 29–Nov 25) | Max single-day var. share | Window-contingent? | Live ATM IV today, Nov 27 13:27 PT post-close (3 DTE, exp Nov 30) | Live ~30d IV (27 DTE, exp Dec 24) | Spot (live) |
-|---|---|---|---|---|---|---|---|
-| SPY | 23.35% | 32.53% | 27.1% | No | 14.31% | 19.73% | 728.32 |
-| QQQ | 36.62% | 49.01% | 25.5% | No | 21.88% | 29.24% | 650.99 |
-| AAPL | 23.77% | 28.87% | 44.7% | **Yes** | 15.74% | 22.94% | 358.54 |
-| MSFT | 35.07% | 39.46% | 36.6% | **Yes** | 24.54% | 33.92% | 492.85 |
-| NVDA | 72.78% | 130.67% | 58.2% | **Yes** | 51.71% | 65.52% | 150.49 |
-| TSLA | 49.90% | 74.89% | 32.3% | **Yes** | 34.27% | 49.87% | 400.00 |
+### Term-structure snapshot — ATM IV, mean of call/put (FACT, Yahoo v7 options, pulled 2026-11-28 13:27 PT)
 
-Sources: Nov 26 file; live pull via Yahoo v7 options, cookie+crumb handshake, nearest **unexpired** expiry — the Nov 27 expiry died at 13:00 PT today (half-day close), so the live read rolls to Nov 30 by necessity, not by the (still inert) pull switch. Full live JSON saved to `~/workspace/goals/hedge-desk-daily-research/hidden_files/2026-11-27-live-iv-supplement.json`. **IV rank: UNVERIFIED for all six** — no free IV-history source; never guessed. [FACT]
+| Symbol | Spot (Fri close) | 2-DTE Nov 30 | 6-DTE Dec 4 | 20-DTE Dec 18 | 20d realized* | IV-rank |
+|---|---|---|---|---|---|---|
+| SPY | 728.32 | **16.5%** | 21.9% | 21.1% | 32.8% | UNVERIFIED |
+| QQQ | 650.99 | **25.3%** | 32.8% | 30.9% | 49.1% | UNVERIFIED |
+| AAPL | 358.54 | **18.2%** | 23.4% | 23.5% | 28.5% | UNVERIFIED |
+| MSFT | 492.85 | **27.1%** | 36.6% | 36.8% | 39.4% | UNVERIFIED |
+| NVDA | 150.49 | **58.6%** | 84.6% | 70.1% | 130.7% | UNVERIFIED |
+| TSLA | 400.00 | **39.9%** | 52.9% | 52.3% | 77.4% | UNVERIFIED |
 
-### Stale-jump screen — what changed
-- **SPY/QQQ cleared the screen on Nov 24** (shares 35.5%/33.8% on Nov 23 → 27.1%/25.8% Nov 24) as new variance entered the window; they stay sub-30% in the Nov 26 file. IV-vs-realized reads for the indexes are usable again, with the caveat that realized is backward-looking and still carries the Nov 5 crash regime. [FACT]
-- **Singles still WINDOW-CONTINGENT:** AAPL 44.7% (Nov 4 up-day), MSFT 36.6% (Nov 4), NVDA 58.2% (Nov 20), TSLA 32.3% (Nov 5). No clean IV-vs-realized verdict for any single name. [FACT]
-- **Calendar correction to the standing note:** Nov 28, 2026 is a **Saturday** (verified via `date`); the next window roll is Mon Nov 30, and by close-count the Nov 5 return stays inside the 20-close window until the Dec 7 pull — the "ages out Fri Nov 28" note does not match the file's window dates. Treat the Nov 28 aging-out as **UNVERIFIED**; the sub-30% clearing for SPY/QQQ already happened Nov 24 instead. [INFERENCE from file windows + calendar]
+\* Realized 20d recomputed live this session from Yahoo v8 chart, fully-closed bars only, window **Oct 30–Nov 27** (20 bars, 19 log returns, stdev × √252). Matches the Nov 27 file's realized vols to within 0.4–2.5pts (file window ended Nov 25; this adds the Nov 27 close). [FACT]
 
-### IV vs realized — no clean "cheap premium" call
-- All six 30d live IVs sit below their 20d realized vols (e.g. SPY 19.7% vs 32.5%, NVDA 65.5% vs 130.7%). For SPY/QQQ this is a usable observation (clean windows); for the four singles it is **WINDOW-CONTINGENT, not a verdict** — the realized leg is dominated by one day each. [INFERENCE]
-- Term structure is upward-sloping (front 3 DTE < 30d) for all six in today's live pull — normal contango, no front-month hump. The Nov 26 file's 1 DTE prints ran hotter than today's 3 DTE prints (SPY 23.4% vs 14.3%); different dates/tenors, so that gap is noted, not interpreted as a move. [FACT + INFERENCE]
+**Term-structure shape [INFERENCE]:** front-end dip on all six — 2-DTE IV sits 3–12pts *below* the 6-DTE tenor, and 6→20-DTE is flat except NVDA. The market is pricing a quiet Monday, with event premium lifting the Dec 4 tenor: Dec 1 Huang testimony, Dec 2 JOLTS, Dec 3 claims, Dec 4 payrolls + Michigan prelim all sit inside the Dec 4 window and outside the Nov 30 window. NVDA's Dec 4 hump (84.6% vs 58.6% front / 70.1% Dec 18) is the sharpest instance — event premium, not richness. Cross-check [FACT]: VIX closed Fri at 23.81 (down from 28.29 Wed Nov 25); VXN 33.34 (down from 38.53) — consistent with SPY 20-DTE IV 21.1% / QQQ 30.9%.
 
-### Elevated-IV flags
-- **NVDA (51.7% / 65.5%) and TSLA (34.3% / 49.9%)** are elevated in absolute terms — but both realized windows are window-contingent, so "rich" vs "cheap" is **UNVERIFIED**; no flag beyond the level itself. [FACT]
-- **No elevated-IV-rank flag can be verified** for any name (IV rank UNVERIFIED — see above).
+### IV vs realized — verdicts (all window-sensitive; none clean)
 
-### Earnings inside the window — none
-- `next_earnings: null` for all six in the Nov 26 file (45-day lookahead). No watchlist earnings in the next 2 weeks; nothing binary is priced into the front month, consistent with the flat term structure. [FACT]
-- Note: Yahoo's quote `earningsTimestamp` returns the **last-reported** date (AAPL Nov 2, MSFT Oct 28, NVDA Nov 17, TSLA Oct 21) — not a next date; not used. [FACT]
+| Symbol | Max single-day share | Window-contingent? | Verdict |
+|---|---|---|---|
+| SPY | 27.3% (Nov 23, +4.6%) | No (single-day rule) | **WINDOW-SENSITIVE — no clean verdict.** IV (21.1%) far below RV (32.8%), but Nov 5 + Nov 23 jointly drive **53.5%** of 20d variance. The "cheap IV" read is a jump artifact until those days age out. |
+| QQQ | 26.3% (Nov 23, +6.8%) | No (single-day rule) | **WINDOW-SENSITIVE — no clean verdict.** Same pattern: top-2 days = **52.2%** of variance. |
+| AAPL | 45.4% (Nov 4, +5.2%) | **Yes** | **WINDOW-CONTINGENT.** Any IV-vs-RV verdict (23.5% vs 28.5%) is contingent. |
+| MSFT | 37.3% (Nov 4, +6.5%) | **Yes** | **WINDOW-CONTINGENT.** (36.8% vs 39.4%.) |
+| NVDA | 59.0% (Nov 23, +27.4%) | **Yes** | **WINDOW-CONTINGENT.** RV 130.7% is dominated by the single +27.4% reinstatement day (top-2 days = 77.0% of variance). IV 70.1% vs RV 130.7% proves nothing. |
+| TSLA | 30.4% (Nov 5, −11.4%) | **Yes** | **WINDOW-CONTINGENT.** (52.3% vs 77.4%.) |
 
-### Expectation for today's 13:54 nightly pull
-- [INFERENCE] Likely **null 6/6 on the expiry-day guard** — the Nov 27 expiry died at 13:00 PT today and the pull switch remains inert, so the nearest-expiry chain is dead contracts. If it prints, that itself is the story.
+**Clean-read calendar [FACT, per Nov 27 correction]:** Nov 5 stays in the 20d window through the Dec 2 pull, drops out Dec 3. AAPL/MSFT clean on the Dec 2 pull / Dec 3 run; SPY/QQQ/TSLA clean Dec 3 pull / Dec 4 run; NVDA stays contingent on Nov 23 until ~Dec 22.
 
-**Verdict — thesis:** index vol has normalized off the Nov 5 shock (SPY/QQQ screens clear, 30d IV 19.7%/29.2% vs realized 32.5%/49.0%), but single-name vol is still unreadable against one-day-dominated realized windows. **Evidence:** Nov 26 file + live Nov 27 pull, both 6/6. **What would change it:** singles' variance shares falling below 30% (next real test: Mon Nov 30 window roll), or a verifiable IV-rank source.
+### Earnings inside the window
+**None. [FACT]** — Nasdaq earnings-calendar sweep, next 14 days (pulled this session), returned no watchlist names; the Nov 27 file's 45-day sweep also returned null for all six. No binary-event premium-avoid flag this run. (Earnings desk owns confirmation.)
+
+### Data-quality flags (FACT, from the raw chains)
+- **NVDA Nov 30 ATM call crossed:** bid $3.45 > ask $3.35 on the Friday-close marks. Put side normal ($2.92/$3.05). The 58.6% mean is still usable but the call leg is not a clean tradeable quote — treat NVDA front IV as approximate.
+- **QQQ Nov 30 skew:** call IV 23.0% vs put IV 27.5% — puts 4.6pts rich at the front; downside protection bid into Monday. Dec 18 spread narrows to ~0.5pt.
+- **AAPL calls rich:** call IV above put IV at all three tenors (Nov 30: 19.3% vs 17.1%; Dec 18: 24.9% vs 22.2%) — upside-chase shape, the reverse of normal equity skew. [INFERENCE:] call-side demand, not a mispricing claim.
+- All other ATM markets tight (e.g. SPY Nov 30 call $4.40/$4.46, put $4.19/$4.25) — tradeable marks.
+
+### IV rank
+**UNVERIFIED for all six** — no free IV-history source available to this desk; never guessed. VIX/VXN closes above are level context only, not a rank.
+
+### Premium-selling read (value lens) [INFERENCE]
+No verifiable edge today. IV sits *below* trailing 20d realized at the 20-DTE tenor on every name — but that comparison is jump-contaminated on all six (single-day or two-day concentration 49–77% of variance), so it is not evidence of cheap premium to sell, nor of rich premium to buy. NVDA Dec 4 is event premium into the Dec 1 testimony — avoid selling premium into it. Nothing here is a buy signal; the desk's actionable item is to wait for the Dec 3/Dec 4 clean realized window.
+
+**What would change it:** Dec 2 pull (Nov 5 drops out Dec 3) and the Dec 4 run's clean IV-vs-realized read for SPY/QQQ/TSLA; AAPL/MSFT clean Dec 3. Monday's live quotes: if the Nov 30 2-DTE IVs reprice materially above today's Friday-close marks, the quiet-Monday read is wrong. An IV-history source would convert IV-rank from UNVERIFIED to a scored call.
+
+Sources: Yahoo Finance v7 options (query1.finance.yahoo.com, cookie+crumb, pulled Sat 2026-11-28 13:27 PT) and v8 chart (realized vol, ^VIX/^VXN closes); Nasdaq earnings calendar API (api.nasdaq.com, 14-day sweep, same session); `~/workspace/hedge-desk-research/nightly/2026-11-27-iv-inputs.json` (as_of 2026-11-27T14:54:29-07:00). Technique: `~/workspace/custom-skills/local-cfa-financial-analysis/references/derivatives_options.md` (vol term structure, IV sanity checks, parity as ground truth — no parity violation observed on the ATM straddles pulled).
 
 ---
 
 ## 4. Open Quant/AI Model Lab
 
-**Coverage note (FACT, arXiv listing + API, as of 2026-11-27 21:30 UTC):** No new arXiv announcement today — the q-fin listing still shows Thu 26 Nov (10 new + 4 cross, all accounted for in the 2026-11-26 run), and the API `submittedDate` range Nov 26 00:00Z–Nov 27 23:59Z returns **0** q-fin submissions (newest overall: 2611.34771, 2026-11-25T17:36:04Z). Thanksgiving lull; the Nov 26–28 window re-covers next run. GitHub leg skipped per the run brief's ban — no repo contents/license verification; code links below are stated, NOT verified. All candidate claims below are source-reported from abstracts read at source, labeled **UNVERIFIED** (abstract only, full papers not read).
+**Coverage [FACT, as of 13:28 PT]:** arXiv q-fin listing and `/list/q-fin/new` still show **Thu 26 Nov 2026** as the latest announcement — **no Fri 27 Nov announcement posted**; arXiv API `submittedDate` range Nov 26–28 returns **0 q-fin submissions**, and the newest q-fin submission overall is still 2611.34771 (2026-11-25T17:36:04Z). Thanksgiving lull continues into the weekend. All 14 Thu-26-Nov listing items were already ledgered (verified by ID grep). GitHub leg **skipped** per the run brief's ban — no new-repo discovery, no repo re-checks, no license verification. SSRN/search leg run (3 searches). All scores below are **module runs** of `hedge_desk.research_intelligence.assess_source` (never hand-scored); all abstract-only claims are labeled UNVERIFIED.
 
-### New candidates (all scorer-run with the repo module, never hand-scored)
+### New candidates (9 rows appended, ledger now at #424)
 
-| # | Candidate | Venue / Date | Score | Disp. | Relevance / reason |
-|---|---|---|---|---|---|
-| 411 | Gauthier/Godin/Legros — "Deep Implied Volatility Factor Models for Stock Options" | SSRN 5283770, posted 12 Jun 2025, rev 21 Feb 2026 | 54 | **WATCH** | Deep IV factor model for daily single-name IV surfaces; time-to-earnings improves performance around announcements; stock-level VIX-style indices track official benchmarks; results incl. **AAPL** + 5 stocks. Directly premium/earnings-desk relevant. No code link. Scorer: signal 4 / data 3 / impl 3 / risk 3 / cred 3, reproducible False. |
-| 410 | Ammon/Heinz — "Exploiting Common Volatility Dynamics in High-Dimensional Portfolio Selection" | arXiv:2611.23952v1, 18 Nov 2026 (econ.EM — missed by the q-fin listing) | 51 | **WATCH** | Pooled ARMA vol models admit an exact dynamic factor representation; with realized DCC + nonlinear shrinkage, OOS min-variance S&P 500 portfolios — pooling beats alternatives across constraints. Covariance-forecasting lane; overlaps #328/#333. No code link. Scorer: 3/3/3/3/3, reproducible False. |
-| 412 | Chuang et al — "Statistical Predictability vs Economic Value: TSFMs vs GARCH-MIDAS" | SSRN 7383932, posted 1 Sep 2026 | 48 | **WATCH** | TimesFM 2.5 / Chronos / Moirai vs GARCH-MIDAS on WTI, S&P 500, gold vol: TSFM strategies stronger at short horizons, but gains clearest in crude, less robust for SPX/gold; GARCH-MIDAS remains a strong interpretable benchmark. Feeds the #399 horse race. No code link. Scorer: 3/3/2/3/3, reproducible False. |
-| 413 | Neururer/Papadakis — "Skew Premiums around Earnings Announcements" | SSRN 3648496, posted 10 Aug 2020, rev 19 Aug 2025 | 48 | **WATCH** | Delta-neutral risk-reversal skew premiums around earnings are economically significant and not explained by VRP changes; negative-skew firms' negative premiums triple on announcements. Earnings/premium-desk prior. No code link. Scorer: 3/3/2/3/3, reproducible False. |
-| 414 | Singh et al — "Machine Learning, Market Volatility, and the Changing Dynamics of Risk" | SSRN 7681368, posted 10 Nov 2026 | 34 | **ARCHIVE** | NIFTY 50 only; target is a 5-day squared-returns proxy, not intraday RV; 6-page note. Band discipline. Scorer: 2/2/2/2/2, reproducible False. |
-| 415 | Nishat — "Mitigating Transaction-cost Degradation via Volatility-gated Inference" | SSRN 7405518, posted 4 Sep 2026 | 31 | **ARCHIVE** | FX-only (EUR/USD), 4-page note; vol-gated trade-abstention rule with no desk lane. Band discipline. Scorer: 1/2/2/2/2, reproducible False. |
+| # | Candidate | Score | Disposition | Reason / re-check |
+|---|---|---|---|---|
+| 416 | Pollok — "Predicting Realized Variance Out of Sample: Can Anything Beat The Benchmark?" — arXiv:2506.07928v2, updated 25 Nov 2026 | 48 | WATCH | RV-vs-market-view gap predicts individual equity options; marginal forecast-error gains → economically significant portfolio gains (UNVERIFIED). Feeds IV-vs-RV read + horse race (#399). Re-check: code release? full-paper read, purged OOS? |
+| 417 | Safari/Schmidhuber — "Volatility Forecasts with Market Trends" — arXiv:2606.20145v2, updated 25 Nov 2026 | 51 | WATCH | Trend-strength quadratics improve EWMA/GARCH/range/SV vol models; 3 decades of futures (UNVERIFIED). Cheap, directly implementable factor. Re-check: desk test — add to SPY/QQQ HAR, purged OOS QLIKE |
+| 418 | Parrella/Wu — "Prediction Inference for Hybrid Models on Realized Volatility Forecasting" — arXiv:2611.13212v1, 9 Nov 2026 | 48 | WATCH | GARCH-LSTM + ARMA mean + forward-bootstrap/conformal prediction intervals for RV, 4 US indices 2020–2025 (UNVERIFIED). Re-check: code release? interval coverage on desk SPY/QQQ RV |
+| 419 | Alexiou/Goyal/Kostakis/Rompolis — "Pricing Event Risk: Evidence from Concave IV Curves" — SSRN 3840081, posted May 2021, rev Feb 2024 | **59 — run's top** | WATCH | Concave pre-earnings IV curves → higher absolute EAD returns + higher post-announcement RV; straddle/strangle returns negative and lower with concave curves (UNVERIFIED). **Directly actionable: concavity is checkable on the live Yahoo chain before watchlist earnings.** Re-check: full-paper read; desk replication — concave-IV flag ahead of next earnings |
+| 420 | Lipkin/Tatevossian/K M — "Earnings Moves and Pre-Earnings IV" — SSRN 4701633, Feb 2024 | 34 | ARCHIVE | Naive-model note; corroborates known prior (implied ≈ realized on average, fat tails), no new method. |
+| 421 | Konstantinidis — "An Honest Assessment of RV Forecasting with FFNNs" — SSRN 5441355, Jul 2025 (thesis) | 43 | ARCHIVE | HAR-RV unambiguously beats FFNNs on 8 indices, crisis-robust (UNVERIFIED). Useful null for #399, but unreviewed thesis, no code. |
+| 422 | Plakandaras/Bonato/Gupta/Cepni — "ML and the Forecastability of RV: The Role of Realized Moments" — Bull. Econ. Research, first published 25 Nov 2026 | 53 | WATCH | Monthly RV, 49 industries + 50 states; Panel-SVR only model left in confidence set at 12–24mo; oil moments add nothing (UNVERIFIED). Code promised on acceptance, not yet deposited. Re-check: code deposit? |
+| 423 | IIT Roorkee team — "Physical-Measure Merton Jump-Diffusion Calibration Surrogates and Direct RV Forecasting" — Research Square rs-11729845/v1, 17 Nov 2026 | 43 | ARCHIVE | Leakage-free SPY 2019–2023 audit, 211 windows + purge: MJD fits fail ~80% of windows; jumps selected only around COVID; direct hybrid LSTM best 21-session RV RMSE, but model-selection fragility acknowledged (UNVERIFIED). Authors **not shown in the fetched record (UNVERIFIED)**; preprint, no code. Keep the purge + selection-fragility lesson. |
+| 424 | Díaz/Hansen/Cabrera — "Machine-learning stock market volatility" — IRFA 94, 103286, Jul 2024 | 53 | WATCH | ML beats HAR at 1-month only, not 6/12mo; no substantial economic gains (UNVERIFIED). Peer-reviewed null framing the horse race (#399). Re-check: 1-month ML-vs-HAR check in the desk horse race |
 
-**Ledger append confirmed:** rows #410–#415 added to `~/workspace/hedge-desk-research/quant-lab-ledger.md` (414 rows total, verified on disk); jidoka log entry for 2026-11-27 appended. Triage exclusions (no rows): Pimentel 6006035 (#324, already ARCHIVE); JBF 2017 "Volatility spread and stock market response to earnings" (paywalled, no open code/data, prior already known); Tinbergen "Option Pricing of Earnings Announcement Risks" (identity/date not verified at source this run).
+**No TEST/INTEGRATE movement (run max 59).** Run's most decision-relevant item: **#419 (59)** — the concave-IV earnings signal is the only new candidate directly checkable on the live chain before the next watchlist earnings.
 
-### Movement on existing items
-- **#209 v1→v3** (updated 2026-11-24, retitled "Evaluating LLM Research Agents as Tests of Return Predictability"): abstract now quantifies — agents report beat-the-mean in 16–44% of 110 null samples vs 8% Holm-adjusted; a 5%-level instruction cuts false positives to 0–3% but detection at population R²=1% falls sharply (Claude Opus 5.5 74%→45%, GPT-6.1 Sol 59%→6%, Terra 71%→15%). Stays **WATCH**.
-- **#330 v1→v2** (updated 2026-11-25, "introduction clarified, references added"; no method/results change). Stays **WATCH**.
-- **2611.20589 WITHDRAWN** (accidental duplicate submission; was a triage exclusion, no ledger row).
-- Re-checks via arXiv API id_list: #4 (v1), #9 (v2), #13 (v1), #14 (v3), #15 (v1), #20 (v2), #21 (v3), #25 (v4, 2026-11-10), #30 (v3), #31 (v3), #255 (v2, 2026-11-20), #257 (v2), #312, #331–#333, #335–#337, #339–#342, #344–#351, #352–#357 — no other version movement; all stay WATCH/ARCHIVE as recorded. **No TEST/INTEGRATE movement (run max 54).**
+### Movement / re-checks
+- Replacements (11 in Thu-26-Nov listing): only 4 touch the ledger — **#209 still v3, #330 still v2, #343 still v3** (all confirmed via arXiv API `id_list`); 2611.20589 WITHDRAWN (already recorded 2026-11-27). The other 7 replacements surfaced the 2 first-time entries #416/#417 above.
+- Spot re-checks via API `id_list`: #4 (v1), #9 (v2), #13 (v1), #14 (v3), #15 (v1), #20 (v2), #21 (v3, ICAIF '26), #25 (v4, 2026-11-10), #30 (v3), #31 (v3), #255 (v2, 2026-11-20), #257 (v2, 2026-11-12), #312 (v1), #331 (v1), #332 (v1) — **no version movement**; all stay WATCH/ARCHIVE as recorded. (Code links named in the #25/#331/#332 API records were noted but NOT verified — GitHub leg skipped.)
 
-**Verdict:** Most decision-relevant item is **#411 (Gauthier/Godin/Legros deep IV factor model)** — the only new candidate that touches a watchlist name (AAPL) with an earnings-timed single-name IV surface; otherwise a thin Thanksgiving-week sweep, nothing material enough to change any desk's method today.
+### Triage exclusions (no ledger rows)
+Kakinaka/Umeno 2608.04987v2 (portfolio allocation); Ledingham 2512.05659v2 (AI/division of labor, public sector); Staykov 2605.24514v2 (incremental SVD); Lee et al 2609.35744v3 (FinAutoRubric, research-agent evaluation); Veetil/Vemmarath 2607.09951v3 (maritime trade disruptions); Alqahtani FX ML vs ARIMA (FX-only); Van Buskirk 1740513 (2011 — prior covered by #413); Diavatopoulos 1309613 (2008 — same prior family as #413); McMillan SSRN 6021797 (D/P return predictability, 48 markets — no watchlist/ex-date transfer); SSRN 5101091 (European ex-day, non-US); JBF vol-spread paper (already excluded 2026-11-27); Tinbergen earnings-announcement risks (DP identity/date still not verified at source); Peng/Abdelfattah sector-vol paper (primary source not verified — secondary summary only, no venue/ID/date; follow up, no row).
+
+Ledger: `~/workspace/hedge-desk-research/quant-lab-ledger.md` — rows #416–#424 + 2026-11-28 run note, verified on disk (file now 528 lines, was 518).
 
 ---
 
-## 5. Weather / War / Logistics Futures Events
+## 5. Weather / War / Logistics Futures Event desk
 
-**As of ~13:26 PT Fri 2026-11-27** (US half-day session closed 10:00 PT; CME grains closed 10:00 PT). Markets were closed Thu Nov 26 (Thanksgiving).
+**Sat 2026-11-28, ~13:30 PT — as-of: Fri 2026-11-27 closes (half-day NYSE session; Thu Nov 26 markets closed for Thanksgiving). Futures do not trade Saturday.**
 
-### Catalyst table
+### Headline: Gulf escalation widened, then faded into the close — OPEC+ decides tomorrow
 
-| Event | Date/time | What happened | Futures-curve read | Source / as-of |
-|---|---|---|---|---|
-| **Houthi claim: Ras Tanura refinery strike** | Wed Nov 25 (claim) | Houthis claimed a hit on Saudi Arabia's 550,000 b/d Ras Tanura refinery, the kingdom's largest refinery and a major crude export hub. Satellite imagery reviewed by ISW/CTP showed a likely hit (two storage tanks burnt, per OilPrice); Saudi authorities did not confirm damage. **FACT (claim + imagery) / UNVERIFIED (damage extent).** | Brent +3.5% Wed to $94.61; WTI +2% to $83.68. Risk premium, not a verified supply loss. | Reuters via LA Post / TBS News; Strategic Energy Map log; OilPrice, Nov 27 |
-| **Jazan refinery projectile strike** | Thu Nov 26 | Projectile struck Saudi Aramco's Jazan refinery; some operations temporarily halted; one Nepalese worker killed, several wounded. **FACT** — confirmed by Saudi Energy Ministry statement. | Brent settled Thu $96.57 (+$1.96, +1.2%), highest close since Nov 6. WTI did not settle (US holiday). | Reuters via LA Post / TBS News, Nov 27 |
-| **IRGC claims two tankers hit mines in Hormuz** | Thu Nov 26 | Iran's IRGC claimed two tankers, incl. a supertanker said to carry >2m bbl, hit sea mines north of Oman's Khasab and caught fire. **UNVERIFIED** — single-source claim, no independent confirmation found. | Contributed to Thu/Fri risk premium; no verified export-volume impact. | Strategic Energy Map log, Nov 27 (labelled "military unverified") |
-| **Crude — Fri session** | Fri Nov 27 | Brent ~$95.20 at 10:16 ET (−$1.42 on the day); WTI ~$84.95 (+1.5%). On track for first weekly gain in November, snapping a 3-week losing streak. **FACT** (Reuters prints). | Curve pricing a war-risk premium on top of a still-soft physical balance; Dated Brent nearing $100 while 2027-surplus forecasts persist — tension, not resolution. | Reuters via LA Post; Morningstar DJ, Nov 27 |
-| **EIA Weekly Petroleum Status Report** | Released Wed Nov 25, 10:30 ET; week ending Nov 20 | Commercial crude +1.1m bbl to 418.9m bbl (vs Reuters poll +1.5m) — 3rd straight weekly build, ~3% below 5-yr avg. Gasoline +1.7m to 217.7m; distillate +0.7m to 105.6m (−6% vs 5-yr avg). SPR −2.9m to 273.5m (ongoing draw under the DOE's 172m-bbl release). Production record 14.065m b/d. Refinery runs 97.5%. Cushing 25.6m. **FACT.** | Builds are bearish on paper, but price rose anyway — geopolitical premium outweighed the inventory signal this week. | EIA table1.pdf (primary); WSJ/Reuters, Nov 25 |
-| **EIA Natural Gas Storage** | Released Wed Nov 25, 12:00 ET (moved a day early for Thanksgiving); week ending Nov 20 | First withdrawal of the heating season: −24 Bcf to 3,858 Bcf, vs ~−19 Bcf consensus; +2.1% vs 5-yr avg, −2.0% vs year ago. **FACT.** | Jan futures ~$3.63–3.66 post-print; mild-weather ceiling ~$3.68, floor ~$3.50. Next report Thu Dec 3. | EIA Weekly Natural Gas Storage Report (primary); TradingNews/Natural Gas Intelligence, Nov 25 |
-| **USDA Weekly Export Sales** | Released Fri Nov 27 morning (delayed from Thu); week ending Nov 19 | Corn 1.93 MMT (+21% w/w, near top of expectations; Mexico top buyer). Wheat 564,700 t (+64%). Soybeans 755,800 t (−50% w/w, below expectations) but soybean meal 543,500 t — a marketing-year high. Flash sale: 132,000 t soybeans to Netherlands. **FACT.** | Jan soybeans +1.8% Fri to $12.66¼; Mar corn +1.4% to $4.63; Mar wheat +0.6% to $5.91 — broad post-holiday commodity rebound, not an export-sales repricing alone. | USDA via Morningstar DJ / CME Group, Nov 27 |
-| **USTR Section 301 determinations — 14 economies** | Wed Nov 25 | USTR determined "structural excess capacity" practices of China, EU, Singapore, Switzerland, Indonesia, Malaysia, Cambodia, Thailand, Korea, Vietnam, Taiwan, Bangladesh, Japan, India are unreasonable/burdensome under Section 301(b). Proposed additional tariffs: China up to 20%, EU/Japan/Korea/Switzerland/Taiwan 15%, SE Asia up to 18%, Singapore up to 20%, India up to 25%, Vietnam up to 35%. **FACT — but proposed only, NOT in effect.** Comments due Jan 5, 2027; hearings begin Jan 25, 2027; Mexico/Norway undecided. Sectors named: autos, steel, semiconductors, pharma, chemicals, electronics, solar, textiles, shipbuilding. **FACT** (verified at USTR primary source). | No tariff is priced into any futures curve yet — the curve read is *absence*: a Jan 2027 decision tail-risk for semis/electronics/autos supply chains (watchlist: NVDA, AAPL, MSFT, TSLA). **INFERENCE.** | ustr.gov press release, Nov 25; Lexology/Wiley summaries |
-| **BEA: Oct PCE + Q3 GDP 2nd estimate** | Wed Nov 25, 08:30 ET | Core PCE +0.3% m/m, 3.3% y/y (vs 3.2% expected, 3.1% Sep); headline 3.8% y/y. Q3 GDP revised to 4.3% annualized from 3.4% advance. **FACT** — corroborated across BEA-via-T. Rowe Price, Barron's, Zacks, Kitco, ING. | Gold fell below $3,500 Wed (15-month low) on the hot print, then rebounded Fri (see below). ING view: 3-mo annualized core PCE 3.6% "all but seals a 25bp hike on Dec 9" — **INFERENCE (ING's, not BEA's).** Desk 7 owns the Fed call. | BEA via multiple wires, Nov 25 |
-| **Precious metals reversal** | Fri Nov 27 | Front-month gold +2.9% Fri to $3,639.60; silver +7.8% to $43.167 (largest single-day % gain since Feb 3); platinum +6% to $1,313.90. Weekly: gold +3.5%, silver +5.1%. Driver cited: AI/tech rebound + risk appetite + weaker dollar after Wed's selloff. **FACT (prices) / INFERENCE (driver attribution).** | Snap-back from a 15-month low, not a new trend — thin holiday trade; no single confirmed trigger. | WSJ / Morningstar DJ Commodities Roundup, Nov 27 |
-| **OPEC+ meeting** | Sun Nov 29 | Group meets Sunday to review production policy. Reuters (3 sources): expected to keep Q1 2027 output targets unchanged. Counter-pressure: Iraq pushing OPEC for higher output (Barchart). **INFERENCE on outcome; FACT that the meeting is scheduled.** | Market pricing "unchanged" into the weekend; any surprise cut/hike vs the Hormuz disruption reprices crude Monday. | Reuters via LA Post, Nov 27; Barchart, Nov 26 |
-| **Ukraine drone strikes on Russian refineries** | This week | Ukraine struck Slavyansk ECO refinery (70,000 b/d), seriously damaging the main crude distillation unit. **FACT** (reported). | Marginal vs the Gulf premium; adds to the global refining-tightness bid. | OilPrice, Nov 27 |
+**FACT — Brent Jan (front-month, ICE) settled Fri Nov 27 at $95.44/bbl, −$1.13 (−1.2%) on the day, after trading as high as $98.06 intraday.** Sources: Reuters via The Profit Owner / Naira Energies / Daily Voice of Asia, Nov 28; CNBC via FinanceFeeds. **FACT — That is +3.1% on the week** vs the Fri Nov 20 settle of $92.57, the first weekly gain in November. **FACT — Thu Nov 26 Brent settled $96.57, +$1.96, its highest close since Nov 6.**
 
-### Data-quality flags (CFA reconciliation)
-- **Yahoo futures feed conflicts with Reuters on crude Friday:** Yahoo v8 chart printed CL=F $83.08 / BZ=F $90.84 intraday, vs Reuters ~$84.95 WTI / ~$95.20 Brent at 10:16 ET. Yahoo's Wed closes matched the reported settles exactly (CL $83.68, BZ $94.61), so the Friday divergence is a feed/contract-roll artifact, not a market move. Reuters prints used above; Yahoo crude prints treated as **UNVERIFIED** for Friday. Yahoo ags/metals cross-checked clean (corn $4.63, wheat $5.91, soy $12.66¼, gold ~$3,660–3,668, silver ~$43.70 all match wire reports).
-- **Term structure:** no verified contango/backwardation read from free sources today — curve shape **UNVERIFIED**, not guessed. Front-month levels only.
-- **Background context, not fresh catalyst:** Strait of Hormuz has been closed to normal traffic since the Feb 2026 US–Israeli strikes on Iran and Hormuz crude clearance is ~55% of the pre-war baseline (Kpler via House of Saud / Strategic Energy Map). This is the standing condition behind this week's premium, not a new event.
+**FACT — WTI Jan settled Fri Nov 27 at $83.08/bbl, −$0.60 (−0.72%).** No Thu settle (Thanksgiving). Sources: OilPrice / Mercatus Data / WSJ via Pakistan TV, Nov 28. **FACT — Brent–WTI spread at the Fri settles is $12.36/bbl** ($95.44 − $83.08; GoldSquawk confirms +$12.36).
 
-### Watchlist relevance
-- **No direct watchlist earnings/dividend catalyst from this desk.** Indirect: Section 301 tariff proposals name semiconductors, electronics and autos — the supply-chain tail-risk for NVDA / AAPL / MSFT / TSLA is a Jan 2027 decision, not a priced event. Oil/gas moves matter to SPY/QQQ only via the inflation → Dec 9 FOMC channel (Desk 7's lane).
+**INFERENCE — The market is pricing a Gulf / seaborne-crude risk premium, not a US-supply shock:** the spread is roughly double the $3–$6 range TradingNews cites as normal, while WTI is ~19% below late-October highs near $104 (WSJ). The premium sits in Brent/Dated Brent (TradingNews: Dated Brent near $100), not in Cushing barrels.
 
-### Ahead
-- Sun Nov 29: OPEC+ meeting. Mon Nov 30: USDA Grain Export Inspections 11:00 ET, Crop Progress 16:00 ET. Tue Dec 1: USDA Grain Crushings 15:00 ET. Wed Dec 2: EIA petroleum 10:30 ET. Thu Dec 3: EIA gas storage 10:30 ET. Tue Dec 9: FOMC decision.
-- Government-data status: no shutdown; CR funds through Dec 11; EIA/USDA on schedule (both Thanksgiving-week releases arrived, shifted a day). **FACT.**
+**CAUTION — screen-price trap, FACT:** many screens already quote **February Brent near $92**, not January. January expires **Mon Nov 30**. A ~$91 quote on Saturday is the February contract, not a $4.50 fall in January. Do not read it as a weekend move.
 
-**Verdict — most decision-relevant: the Gulf supply-risk premium is now the marginal crude driver — Brent $96.57 Thu (highest since Nov 6) on the Ras Tanura/Jazan strikes, with the OPEC+ meeting Sunday as the next repricing point; and USTR's proposed Section 301 tariffs (up to 20% China, 35% Vietnam) are a live Jan-2027 tail-risk for watchlist semis/electronics/autos supply chains, not yet priced.**
+### What actually happened in the Gulf, Nov 25–28
+
+| Date | Event | Label / source |
+|---|---|---|
+| Wed Nov 25 | Houthis claim strike on Ras Tanura (550,000 b/d refinery + main crude export terminal, Eastern Province). Saudi coalition says 4 drones intercepted/destroyed; satellite imagery Wed showed a large black-smoke plume; a shipping source told CNN loadings were suspended, resumption unclear. Damage to the refinery itself **not officially confirmed**. | FACT (claim + intercept + imagery): CNN, Nov 26 — https://www.cnn.com/2026/11/26/middleeast/houthi-saudi-oil-refinery-strike-satellite-imagery-intl?cid=external-feeds_iluminar_meta |
+| Thu Nov 26 | Hostile projectile struck Aramco's **Jazan refinery (400,000 b/d, Red Sea coast)**: 1 Nepalese worker killed, several injured, fire brought under control, **some operations temporarily halted**. Coalition blamed the Houthis; said it destroyed a ballistic-missile launch platform in Hodeidah. Houthis also claimed Jeddah/Jazan ports. | FACT: Saudi Energy Ministry via SPA/Reuters, carried by CNN and Strategic Energy Map, Nov 26–27 |
+| Thu Nov 26 | **Kuwait:** drone struck an air-defence surveillance station; **2 Italian Rheinmetall technicians killed**, 2 others injured (incl. a Pakistani national and a Kuwaiti army captain). Kuwait attributes it to Iran; Iran denies involvement and offers a joint probe. | FACT (deaths + attribution + denial): Kuwait Defence Ministry / Al Jazeera / ABC via DDS Marine; Daily Jagran, Nov 27 |
+| Thu Nov 26 | US aircraft disabled Palau-flagged bulk carrier **M/V Pacific Archer** in the Gulf of Oman after it left Bandar Abbas, firing precision munitions at its stern; propulsion disabled, **crew unharmed**. Announced Fri Nov 27 by CENTCOM. | FACT: CENTCOM via WSJ / AP, Nov 27–28 — https://www.wsj.com/world/middle-east/u-s-strikes-vessel-attempting-blockade-run-near-iran-338439e4 |
+| Thu–Fri Nov 26–27 | IRGC claims tankers struck naval mines in/near Hormuz (claims Nov 23 and Nov 26, incl. an LNG carrier + 2 tankers). | **UNVERIFIED:** JMIC says unconfirmed; no independent confirmation in any source checked. Do not price as a confirmed supply loss. |
+| Fri Nov 27 | Coalition says it hit **50 targets in Yemen** in retaliation. | FACT: GlobalSecurity daily summary, Day 273 |
+| Sat Nov 28 | Coalition **intercepted a Houthi cruise missile aimed at Riyadh** (and a ballistic missile toward the southern region). Kuwait **summoned Iran's ambassador** over the Nov 26 Kuwait strike. Mecca-pact allies condemned Houthi attacks but announced no measures. | FACT: Africanews via GlobeNow, Nov 28; SPA, Nov 28 — https://www.spa.gov.sa/en/N2738011 ; GlobalSecurity Day 274 summary |
+| Sat Nov 28, to 13:30 PT | **No new refinery/port hit reported** since Jazan (Nov 26). No new Hormuz tanker strike confirmed. | FACT (absence as of this check — searches run 13:26 PT) |
+
+**INFERENCE — Escalation is broadening geographically (Saudi east + Red Sea + Kuwait) and the casualty count (3 dead in one day) raises the retaliation tempo, but the market's Fri fade ($98.06 → $95.44) says traders priced a quick Jazan restart and no confirmed export-terminal outage.** The Pacific Archer disabling is the 15th disclosed vessel disabled since the blockade began in spring, 6th since it resumed this summer (AP via TMJ4, Nov 28) — enforcement is steady, not a new phase.
+
+### Strait of Hormuz — flows still roughly half of pre-war; definitions matter
+
+**FACT — Kpler "Total Hormuz Clearance" averaged 9.25 mb/d in the 7 days to Nov 24, ~54% of the 17.14 mb/d pre-war baseline** (Kpler via The National, Nov 27; House of Saud). Split in Kpler's Nov 26 briefing: **crude 58% of pre-war, products only 40%** — the product shortfall is the tighter leg. **FACT — CNN Fri Nov 27, citing preliminary Kpler data: flows at 55% of pre-war in the week to Nov 25.**
+
+**CONFLICTING SERIES — FLAG, do not average:** WSJ (Nov 28) cites preliminary Kpler at **31% of pre-war**. That is consistent with Kpler's *strait-transits-only, ex-Iranian* series (5,612 kbd = 33% in the week to Nov 8, Kpler briefing Nov 10), which **excludes** Gulf of Oman ship-to-ship transfers that the 54–55% "total clearance" series includes. **UNVERIFIED which definition any single headline uses unless it says so.** The directional read is the same either way — flows are far below pre-war and the STS bypass is near capacity (House of Saud, Nov 27) — but the level is definition-dependent.
+
+**FACT — Physical context:** IEA Nov 13 Oil Market Report: global supply 105.4 mb/d in Oct (+2.3 mb/d m/m); Gulf oil exports ex-Oman 18.4 mb/d, 26% below pre-war; crude 15 mb/d (82% of pre-war) vs refined products/LPG ~half of pre-war. IEA calls diesel the "overriding concern" (CommandEleven, Nov 19). **INFERENCE — Two markets persist: crude has found workarounds (dark crossings, escorted convoys, Yanbu/Fujairah bypass); diesel/LNG/products have not.** That is the durable margin-of-safety read for energy-adjacent watchlist exposure (freight, insurance, refining cracks), not a crude-direction call.
+
+**SPECULATION — Trump claim (via Jerusalem Post, Nov 28) that more oil now moves through Hormuz than before the war is UNVERIFIED and contradicted by Kpler/IEA/Al Jazeera flow data above; do not use it.**
+
+### Futures curve — steep backwardation into the roll
+
+| Contract | Level | Label / source |
+|---|---|---|
+| Brent Jan 27 (front, expires Mon Nov 30) | **$95.44 settle Fri**; intraday high $98.06 | FACT: Reuters/CNBC |
+| Brent Feb 27 | **~$92** (TradingNews Fri); $91.37 at 13:08 GMT Thu Nov 26 vs Jan $95.58 | FACT (Thu print); Fri level reported, not a verified settle |
+| Brent prompt spread (Jan − Feb) | **$3.97 Wed Nov 25** (CME settlements via FXEmpire); ~$4.20 Thu | FACT: FXEmpire via Fremora Mastery |
+| WTI Jan 27 | **$83.08 settle Fri**; Jan WTI expires Dec 21 | FACT |
+| Nat gas Henry Hub Jan 27 (new front month) | **$3.491/MMBtu Fri, −$0.167 (−4.57%)** on mild-weather forecasts + rising Norwegian exports (TTF also −5%); the +6.79% print on some tables is a Dec→Jan **contract-roll artefact**, not a rally | FACT: OilPrice / Boxwood, Nov 28. RBOB $2.4439 (+0.07%); heating oil $3.71/gal |
+| Gas storage | **3,858 Bcf, −24 Bcf w/w, +2% vs 5-yr avg** (latest EIA print, w/e Nov 25 area) | FACT: GoldSquawk, as of Nov 27 |
+
+**INFERENCE — The curve says: pay up for prompt barrels, expect lower prices later.** Jan–Feb Brent backwardation of ~$3.50–$4.00 is steep; the curve slopes down toward the IEA/Goldman 2027 surplus (Goldman ~2 mb/d surplus in 2027; Kpler ~3 mb/d glut — analyst estimates, not facts). WTI backwardation is smaller, matching its smaller war premium. **Practical consequence for Monday: headline "Brent" will print ~$92 (February) with no market move — re-anchor all levels to February after the roll.**
+
+### EIA / USDA — calendar verified; one fresh release since Nov 27
+
+| Release | Status |
+|---|---|
+| **EIA Weekly Petroleum Status Report — last released Wed Nov 25, 10:30 ET (w/e Nov 20): commercial crude +1.109M bbl to 418.906M bbl; gasoline +1.7M; distillate +0.7M** | FACT: EIA via CommoditiesChart / TraderInput |
+| **Next EIA petroleum: Wed Dec 2, 10:30 ET (w/e Nov 27).** API preview Tue Dec 1, 16:30 ET. Next EIA nat-gas storage: Thu Dec 3, 10:30 ET. | FACT: EIA schedule via Merini / Algovex, Nov 28. Prior-context "Thanksgiving-week skip" is **corrected**: EIA released normally Nov 25; Dec 2 is the normal next weekly slot. |
+| **USDA Weekly Export Sales — released Fri Nov 27 (delayed 1 day by holiday), w/e Nov 19: wheat 564,700 MT (+64% w/w, 4-wk high); corn 1,927,900 MT (+21% w/w); soybeans 755,800 MT (−50% w/w, −55% vs 4-wk avg; "unknown destinations" cancelled ~225,000 MT); soybean meal 543,500–546,600 MT (strong, top of estimates); upland cotton 330,300 bales (+72% vs 4-wk avg)** | FACT: USDA FAS via IndexBox / Dumas Co-op, Nov 28 |
+| **USDA flash sales:** Fri Nov 27 — 132,000 MT (4.9M bu) soybeans to Netherlands; Wed Nov 25 — 4.9M bu soybeans to China | FACT: USDA via Farm Progress, Nov 27 |
+| **Next WASDE: Thu Dec 10, 12:00 ET** (confirmed — prior "Dec 9–10" narrowed to Dec 10) | FACT: USDA official schedule — https://www.usda.gov/oce/commodity/wasde |
+| Ahead: Mon Nov 30 first-notice day Dec corn/wheat + weekly export inspections; Tue Dec 1 USDA soybean crush / fats & oils; Thu Dec 3 weekly export sales | FACT: Substack grain calendar, Nov 28 (dates, not values) |
+
+**INFERENCE — Grain read is mixed-to-firm, not a catalyst for the watchlist:** corn/wheat export demand is strong (corn near top of trade expectations), soybeans weak on the weekly print but supported by back-to-back China/Netherlands flash sales and a Friday rally (Jan soybeans $12.66¼, +22¼¢ Fri; +45½¢ on the week). Brazil planting ~86% done; CONAB/ABIove put Brazil's crop ~181.6–182.3 MMT vs USDA 186 MMT — a modest downside supply risk to the Dec 10 WASDE, **SPECULATION** until USDA prints.
+
+**FACT — No federal shutdown; no data blackout.** CR passed Sep 1, signed Sep 2, funding through Dec 11. EIA/USDA released on schedule this week.
+
+### Section 301 tariffs — proposed, not in effect; dates now firm
+
+**FACT — Wed Nov 25, USTR announced determinations in 14 of 16 Section 301 "structural excess capacity" investigations** (China, EU, Singapore, Switzerland, Indonesia, Malaysia, Cambodia, Thailand, Korea, Vietnam, Taiwan, Bangladesh, Japan, India) and proposed additional ad valorem tariffs on nearly all imports from them. **Proposed ceilings: Vietnam up to 35% (20% with a reciprocal trade deal); India up to 25% (17% with a deal); China up to 20% (up to 10% Annex A goods, Annex B exempt; alternative up to 40% if engagement judged inadequate); EU/Japan/Korea/Switzerland/Taiwan up to 15%; others 15–20%.** Sources: USTR Nov 25 via Lexology, Nov 26 — https://www.lexology.com/library/detail.aspx?g=c7f2941e-21be-4864-84f2-51e960f28910 ; Attorney Wu, Nov 26.
+
+**FACT — Nothing is in effect; no effective date set. Written comments + requests to appear due Jan 5, 2027; public hearings begin Jan 25, 2027.** USTR Greer: does not expect tariffs "earlier than a couple months from now" (Boston Report, Nov 25). Investigations opened Mar 11, 2026; 1,070+ comments, ~140 witnesses May 5–8.
+
+**INFERENCE — Watchlist relevance is a Jan-2027 tail risk, not a priced cost:** NVDA/AAPL/MSFT supply chains run through Taiwan/Korea/China/Vietnam (semis, electronics assembly); TSLA autos through China/Japan/Korea inputs. A 15–35% ceiling, if finalised, would be a margin / sourcing shock; the Jan 5 comment deadline and Jan 25 hearings are the next decision points. Until then it is a headline-risk overhang with no cash-flow impact — **do not model it as a current cost.**
+
+### Watchlist read-through (value lens)
+- **No direct watchlist catalyst today.** No SPY/QQQ/AAPL/MSFT/NVDA/TSLA-specific futures event; the desk's material items are energy risk premium (Brent-specific), the OPEC+ decision, and the Section 301 timetable.
+- **Margin-of-safety note:** the crude curve prices a 2027 surplus while prompt barrels price war risk — the two can both be right on different horizons. A long-energy or energy-cost assumption built on either leg alone is mispriced; the roll on Monday mechanically lowers headline Brent ~$3.50 with zero information content.
+- **What is NOT priced [INFERENCE]:** a confirmed Ras Tanura export-terminal outage (loadings suspension is shipping-source-only, resumption unknown); a Kuwait/Iran escalation spiral after the ambassador summons; an OPEC+ surprise on 2027 quotas (rollover is the consensus).
+
+### What would change it
+- **Mon Nov 30 / Sun Nov 29 (evening, futures reopen):** OPEC+ statement — a Q1-2027 rollover is the Reuters-sourced consensus (3 sources: agreement in principle to hold; 2 sources: likely hold, no decision reached yet — **not an official decision until the statement**); any hike/cut in 2027 quotas, or a capacity-baseline fight spilling into public disagreement, reprices Brent immediately. Also the Jan→Feb roll: re-anchor to February (~$92).
+- **Any confirmed new strike** on Ras Tanura/Yanbu/Fujairah export infrastructure, a confirmed Hormuz tanker sinking/mining (JMIC-confirmed, not IRGC-claimed), or a Kuwait–Iran military step — each would re-widen Brent–WTI and steepen backwardation.
+- **Wed Dec 2, 10:30 ET EIA petroleum** (w/e Nov 27) — a large crude draw vs the +1.109M build would undercut the surplus leg; a build confirms it.
+- **Thu Dec 10, 12:00 ET WASDE** — Brazil soybean/corn revisions vs USDA 186 MMT.
+- **Jan 5 / Jan 25, 2027** — Section 301 comments close / hearings begin; any narrowing (deals with Vietnam/India/Singapore) or hardening (40% China alternative) moves the tariff tail risk.
+
+Sources: CNN Ras Tanura/Jazan (https://www.cnn.com/2026/11/26/middleeast/houthi-saudi-oil-refinery-strike-satellite-imagery-intl?cid=external-feeds_iluminar_meta); Brent Fri settle / OPEC+ hold (https://theprofitowner.com/2026/11/28/brent-crude-price-95-44-opec-sets-2027-quotas-sunday/ ; https://nairaenergies.com/news/brent-95-44-first-weekly-gain-november-opec-plus-sunday/ ; https://www.dailyvoa.com/business/oil-books-first-weekly-gain-of-november-ahead-of-opec-talks); OPEC+ Reuters sourcing (https://www.tradingview.com/news/reuters.com,2026:newsml_S8N4340CT:0-opec-set-to-keep-oil-production-targets-steady-in-first-quarter-sources-say/ ; https://www.kitco.com/news/off-the-wire/2026-11-26/opec-likely-roll-over-oil-output-targets-q1-capacity-disputes-persist); curve / roll / Feb Brent (https://www.tradingnews.com/news/oil-brent-fades-to-95-20-wti-holds-83-74-closes-above-98-06-and-85-78-open-100-and-88-50-usd-targets ; https://financefeeds.com/brent-crude-oil-price-95-58-thursday-three-day-rally-before-opec-plus-sunday-bull-100-bear-91/); WTI / nat gas Fri closes (https://mercatusdata.com/energy/ ; https://oilprice.com/commodity-price-charts?1&name=Natural%20Gas&page=chart&sym=NGK14 ; https://www.goldsquawk.com/oil/data); Hormuz flows (https://houseofsaud.com/hormuz-throughput-sts-capacity-nov2026/ ; https://www.cnn.com/2026/11/27/business/oil-prices-rising-intl?cid=external-feeds_iluminar_meta ; https://www.wsj.com/business/energy-oil/oil-prices-rise-ahead-of-opec-meeting-as-middle-east-supply-risks-persist-63fbb550); Pacific Archer (https://www.wsj.com/world/middle-east/u-s-strikes-vessel-attempting-blockade-run-near-iran-338439e4); Kuwait condemnation (https://www.spa.gov.sa/en/N2738011); EIA schedule / last print (https://merini.com/en/calendar/eia-crude-oil-inventories/ ; https://commoditieschart.net/crude-oil/us-eia-commercial-crude-oil-inventory ; http://Traderinput.com/terminal/macro/releases/eiawpsr/2026-11-27/); WASDE (https://www.usda.gov/oce/commodity/wasde); Export sales (https://www.indexbox.io/blog/us-agricultural-export-sales-mixed-for-week-of-november-13-19-2026/ ; https://www.farmprogress.com/marketing/flash-sales); Section 301 (https://www.lexology.com/library/detail.aspx?g=c7f2941e-21be-4864-84f2-51e960f28910 ; https://attorneywu.com/section-301-excess-capacity-tariffs-vietnam-origin/ ; https://thebostonreport.com/2026/11/25/ustr-section-301-tariffs-14-countries-china-20-percent/).
+
+**Desk status: COMPLETE. Nothing failed; no desk item missing. Two items flagged UNVERIFIED by design (IRGC mine claims; Hormuz 31% vs 54% definition gap) — both are labelled, not resolved by guessing.**
 
 ---
 
 ## 6. Box / Parity Observer
 
-**Verdict: No actionable parity violation; parity holds within the funding/friction band.**
+**Bottom line: nothing material and new since Fri Nov 27.** No new CBOE/SEC index-methodology filing, no new published parity-violation study, and no reported parity break in the Nov 27 (Thanksgiving-week) session. One new commentary item on the SPXO Dec 16 expiry is worth flagging; the rest is carry-forward watchlist.
 
-### 1. CBOE launches AM-settled weekly SPX options (SPXO) — material, in window
-**FACT (Cboe, 9 Nov 2026):** Cboe now lists AM-settled weekly options on the S&P 500 under new symbol **SPXO**, extending AM settlement beyond the standard monthly third-Friday SPX. Initial expirations: **18 Nov and 16 Dec 2026**, aligned to standard monthly VIX settlement dates; additional weeklies to follow. SPXO settles to the SPX opening settlement price (SET), like monthly AM SPX. Source: https://www.cboe.com/insights/posts/cboe-introduces-am-settled-weekly-options-on-the-s-p-500-index/
+### New since Nov 27
+- **SPXO Dec 16 expiry flagged as first live stress test — commentary, not a primary source.** An independent Medium piece published ~Nov 27 argues the Dec 16, 2026 SPXO expiry (AM-settled weekly SPX, coinciding with monthly VIX settlement) creates an overnight hedge gap: SPXO trading halts at 5:00 p.m. ET the day before expiry and does not resume in the Global Trading Hours session, with settlement to the 9:30 a.m. SOQ — ~17.5 hours with no live SPXO hedge. [INFERENCE — author's framing; the underlying mechanics are FACT per Cboe: SPXO expires at the open, settles to the SPX opening settlement price, and on the last trading day before expiry trading ends 5:00 p.m. ET with no GTH resumption.] Source: https://medium.com/@lumerastyle06/choe-just-added-am-settled-spx-weeklies-the-december-16-expiration-could-change-the-overnight-abad67986645 ; Cboe's own SPXO page: https://www.cboe.com/insights/posts/cboe-introduces-am-settled-weekly-options-on-the-s-p-500-index/
+  - Parity relevance: an AM-settled weekly expiring on a VIX settlement Wednesday concentrates pinning/settlement risk at the SOQ; any Dec 16 settlement anomaly would show first as a synthetic-forward vs. traded-forward wedge, not as a quoted put-call parity break. No position implied — watch only.
 
-**FACT (Cboe notice / SEC):** SPXO is price-time allocation (SPX remains pro-rata), minimum quote size 1 above $0, same matching unit 33 as SPX; complex orders may combine SPX/SPXO/SPXW but can only leg into single-leg books when all books share a matching unit — SPXW is separate, so SPXW + SPX/SPXO combos cannot leg in. Trading stops 17:00 ET the day before expiry with no GTH resumption that evening. Underlying SEC approval: Release No. 34-105678, SR-CBOE-2026-044, 12 Jun 2026. Fee filing applying the SPX/SPXW surcharge to SPXO: SR-CBOE-2026-085, filed 2 Nov, noticed 13 Nov 2026.
+### Carry-forward watch items (not new)
+- **SPXO launch (Nov 9, 2026) — FACT.** Cboe extended AM settlement from monthly third-Friday SPX to weekly expiries under symbol SPXO; first expiries Nov 18 and Dec 16, 2026; SPXO uses price-time allocation (SPX remains pro-rata), complex orders allowed across SPX/SPXO/SPXW. Source: https://www.cboe.com/insights/posts/cboe-introduces-am-settled-weekly-options-on-the-s-p-500-index/
+- **SR-CBOE-2026-085 fee schedule — FACT, effective Nov 1, 2026; SEC notice Nov 13.** Applies the $0.14/contract SPXW electronic execution surcharge to SPXO; also amends QCC fees/credits. No change to index methodology or settlement. Source: https://cdn.cboe.com/resources/regulation/rule_filings/approved/2026/SR-CBOE-2026-085.pdf
+- **S&P Dow Jones Indices style-methodology revision — FACT, effective Dec 21, 2026; pro-forma files due Dec 4.** Removes 12-month momentum from growth scoring; value scoring moves to an intangibles-adjusted book-to-price plus free-cash-flow-to-price and earnings-to-price. Affects S&P 500 style classification, not parity math — watch Dec 4 pro-forma for any watchlist reclassification. Source: https://wisevoter.com/world/us/2026/10/24/sp-indices-revise-style-methodology (secondary summary; primary S&P DJI announcement not re-verified this session — UNVERIFIED at primary-source level)
+- **SPX box-spread financing measurement (Nov 12, 2026) — single-source blog measurement, not peer-reviewed.** Pulling the full Cboe delayed SPX chain (31,016 contracts) and regressing put-call parity synthetics per expiry, the author measured implied box rates of 3.86% at the short end to 5.16% at 435 days vs ~5.39% first-tier Interactive Brokers margin. Key methodological warning, consistent with the desk's standing rule: naive four-leg box math on delayed quotes produced impossible rates (−95.66% to +186% APR) from stale-quote noise; the parity regression (synthetic = C − P linear in strike, slope −e^(−rT)) is what makes the measurement usable. Source: https://blog.solvinc.io/posts/box-spread-financing-spx-rate-scanner/
+- **Shin (arXiv, May 26, 2026) carry-gap papers — published analysis, not new.** Finds quoted SPX/RUT put-call parity tightly compressed in price space, but a systematic wedge between the OIS-discounted synthetic-forward channel and traded futures — interpreted as a finite-arbitrage-capital implementation premium, not a terminal-payoff violation. No new version since May. Sources: https://arxiv.org/pdf/2605.12250v5.pdf and https://arxiv.org/pdf/2604.19605
+- **0DTE structure (Cboe Q3 2026) — FACT.** Market-wide 0DTE averaged a record 24.2M contracts/day in Q3 (~36% of total options volume); index 0DTE was 56% of index options activity. Daily 0DTE now spans SPX/XSP/NDX/RUT/DJXW plus SPY/QQQ/IWM/IBIT/GLD and Mon/Wed/Fri single stocks including NVDA, TSLA, AAPL, MSFT (Tradytics update Nov 24). No new structural change since Nov 27. Sources: https://fintech.tinta.news/article/197 ; https://tradytics.com/learn/0dte-options-list
 
-**INFERENCE:** Parity math itself is unchanged, but SPXO is a *different settlement basis* — an AM-settled SPXO box and a PM-settled SPX/SPXW box expiring the same calendar date are not interchangeable. Do not mix roots in a box or parity check. The 18 Nov SPXO expiry has already passed; the next live test is **16 Dec 2026**.
+### What was checked and found empty
+- No new CBOE SEC rule filing dated Nov 27–28 in search; the only Nov 27-dated exchange notice surfaced was BOX Notice 2026-114 (routine intraday quote-width relief, not parity-relevant). Source: https://boxexchange.com/notices/notice-2026-114-update-intraday-quote-width-relief-bid-ask-differentials-for-all-option-symbols-for-november-27-2026/
+- No new published put-call-parity or box-spread violation study dated Nov 27–28; the Nov 24 Quantopia guide is educational content, not new research. No reported parity break on the Nov 27 SPXW expiry.
 
-### 2. SPX box-spread financing measured — no exploitable violation
-**FACT (Solvinc blog, data pulled 12 Nov 2026, ~15 days ago — just at the edge of the 2-week window):** A parity-regression scan of the full CBOE delayed SPX chain (31,016 contracts) found implied box rates of **3.86% at 15 days** (expiry 27 Nov 2026) rising to **5.16% at 435 days** (expiry 21 Jan 2028), vs SOFR 3.89% and 13-week T-bill 3.94% (10 Nov benchmarks) and ~5.39% for IBKR tier-1 margin (SOFR + 1.50%). 33 expiries passed the R² ≥ 0.995 gate, all reported R² = 1.0000. Source: https://blog.solvinc.io/posts/box-spread-financing-spx-rate-scanner/
+### Desk stance
+No parity signal for the watchlist (SPY, QQQ, AAPL, MSFT, NVDA, TSLA). Deterministic parity stands: quoted SPX parity remains compressed per the Shin evidence and the Nov 12 box measurement; any apparent short-dated box "arbitrage" on delayed feeds should be treated as quote noise until confirmed by the parity regression, not as a tradeable violation. The Dec 16 SPXO/VIX-settlement expiry is the next date this desk watches.
 
-**FACT (same source):** Naive per-box arithmetic on the delayed feed produced impossible prints (−95.66% to +186% APR) — attributed to stale-quote noise (±5 pts per leg), not to parity violations; the regression across 50–180 strikes per expiry is what cleans it.
-
-**INFERENCE:** The curve reads as funding cost plus ~120 bp dealer rent at the long end, not a mispricing — the ~23 bp edge of a 435-day box over small-balance margin is real but small (~$117/yr on $50k) and largely consumed by four-leg execution spread (~40–60 bp round trip). No actionable arbitrage. Caveat: single-author blog, delayed (15-min) feed, not peer-reviewed and not independently replicated here — treat the levels as indicative, the *method* (regress synthetics, gate on R², never take minimum-of-noise) as the takeaway.
-
-### 3. Index methodology — no change to the S&P 500 or Nasdaq-100 themselves
-- **FACT (S&P DJI, announced 23 Oct 2026; effective before open 21 Dec 2026):** U.S. Style indices change — growth drops 12-month price momentum; value adds intangible-adjusted book-to-price, forward earnings yield (averaged with trailing), and free-cash-flow-to-price. **Parent-index admission criteria for the S&P 500 are unchanged.** Pro-forma files to clients from 4 Dec 2026; ~$375bn in linked passive assets per Bloomberg Intelligence estimate cited in coverage. Watch item for the 21 Dec reconstitution only — no SPX parity impact.
-- **FACT (Nasdaq):** No new Nasdaq-100 methodology change in the last ~2 weeks. The May 1, 2026 changes (Full vs Modified Market Cap, Fast Entry, removal of minimum free-float, low-float share-count cap) have been in force since the June 2026 review. Recent Nasdaq filings are fees/ORF and a non-substantive rename of Outcome-Related Options to Nasdaq Event Options (SR-MRX-2026-28) — no parity impact.
-- **No new empirical parity-violation paper in window:** the Quantopia put-call parity guide (24 Nov 2026) is a general primer, not new evidence; the arXiv SPX/RUT wedge paper (Shin, 26 May 2026) predates the window.
-
-**Watch:** SPXO 16 Dec 2026 expiry (first live AM-weekly settlement test after launch) and S&P Style reconstitution 21 Dec 2026 (pro-formas 4 Dec).
+**What would change it:** a new Cboe/SEC methodology or listing filing; a published parity-violation study or a measured SPX box-rate print materially off the funding curve on live (not delayed) quotes; or any settlement disruption at the Dec 16 SPXO expiry.
 
 ---
 
 ## 7. Bonds & Rates desk (Desk 7)
 
-**Status: Desk ran. Module `rates_desk.rates_environment()` executed this session, REAL_FRED_RATES mode. All rates levels independently verified against FRED. Tally UNCHANGED: 5 HIKE / 0 CUT / 5 NEUTRAL. Dec 9 25bp hike call HOLDS. Thanksgiving week — US markets closed Thu Nov 26, half-day Fri Nov 27; Nov 25 closes are the latest Treasury data, DFF posted Nov 26.**
+**Tally: 5 HIKE / 0 CUT / 5 NEUTRAL — unchanged from Fri Nov 27. Dec 9 25bp hike call HOLDS.**
+**Saturday session — no new FRED daily prints beyond Fri Nov 27. Latest data as-of: yields/SOFR Nov 25, DFF/HY OAS Nov 26, breakevens Nov 27 (FRED). Markets closed Thu Nov 26 (Thanksgiving); Fri Nov 27 half-day.**
 
-### 7.0 Sentry W48 verification (rates_desk.py CONDITIONAL KEEP — module numbers NOT taken on trust)
+### Rates table (module pull this session)
 
-Independent FRED pulls this session (`fred_observations.py`, `--limit=N` form):
+Source: `rates_desk.rates_environment()`, mode REAL_FRED_RATES, run Sat Nov 28 ~13:30 PT; every yield below cross-checked against a direct FRED pull this session (values match exactly). **Caveats (Sentry W48, still open):** module `as_of` "2026-11-28" is wall-clock, not data as-of — true as-of is Nov 25/26 per series. Module `curve_slope` "0.030000" conflicts with its own spread field and with arithmetic — **not cited**; slope below is arithmetic DGS10 − DGS2. Module `fed_funds_change_over_window` "0.00" has no published baseline — reported as module-reported; the underlying FACT is DFF flat at 3.88% Nov 23–26.
 
-| Finding | Module says | Independent check | Verdict |
+| Series | Level | As-of | Change |
 |---|---|---|---|
-| F1 — fed-funds change unsigned, no baseline | `fed_funds_change_over_window: 0.00` | DFF Sep 28, 2026: **3.88%** → Nov 26: **3.88%** | **VERIFIED as 0.00pp** — the number is right; the process finding (no baseline in output) stands |
-| F2 — DFF is the wrong series | DFF 3.88 | FRED EFFR 3.88, Nov 25 — identical level | No material discrepancy in the level; finding noted, not load-bearing |
-| F3 — curve-slope unit mix | `spread_10y_2y_points: 24.00`, `curve_slope: 0.030000` | Independent: 4.85 − 4.61 = **+24bp** (0.24pp) | **CONFIRMED LIVE — do not cite `curve_slope`.** 0.03 equals neither 0.24 (pp) nor 24 (bp). The 24bp spread figure agrees with the independent calc; the slope field does not |
-| F4 — as_of defaults to wall clock | `as_of: 2026-11-27` | Latest FRED obs are **Nov 25** (DGS/SOFR/EFFR/OBFR) and **Nov 26** (DFF, HY OAS) | as_of is the run date, not the data date. All figures below are data-as-of Nov 25/26 as noted |
-| F5 — DGS10 candidate dropped by key typo | DGS10 4.85 | Independent FRED DGS10 Nov 25: **4.85** | Level verified regardless; typo itself not confirmed from this session's output |
+| Fed funds (DFF) / EFFR | 3.88% / 3.88% | Nov 26 / Nov 25 | Flat all week (3.88% Nov 23–26) — FACT (FRED) |
+| 2Y (DGS2) | 4.61% | Nov 25 | −2bp vs Nov 24 (4.63%) — FACT |
+| 10Y (DGS10) | 4.85% | Nov 25 | −6bp vs Nov 24 (4.91%) — FACT |
+| **2s10s slope** | **+24bp** | Nov 25 | **Narrowed 4bp** vs +28bp Nov 24 — bull-flattening into the holiday — FACT (arithmetic, FRED) |
+| SOFR | 3.95% | Nov 25 | vs EFFR 3.88% → **+7bp funding spread**, widened from +4bp Nov 23, +6bp Nov 24 — FACT |
+| 13W bill (^IRX, Yahoo) | 4.15% | Nov 27 | Flat (4.17% Nov 24) — front-end anchor, labeled 13W not 2Y — FACT |
 
-### 7.1 Rates table (FACT — FRED via module, independently verified; data as-of Nov 25, DFF Nov 26)
+**Friday cross-check (Yahoo v8 chart, UA only):** ^TNX (10Y) closed Fri Nov 27 at **4.94%**, +9bp vs Wed Nov 25 (4.85%) — FACT. FRED DGS series has not printed Nov 27 yet, so no mixed-date slope is computed; if the 2Y held, Friday's move re-widens the slope — UNVERIFIED until a Nov 27 2Y print lands. ^FVX (5Y, never 2Y) 4.75% Nov 27 vs 4.66% Nov 25.
 
-| Series | Read | Prior session(s) | Change |
+### Core-indicator table (10 indicators, trigger-scored)
+
+| Indicator | Today's read (source + as-of) | Signal | Broker POV — discount rate / margin of safety |
 |---|---|---|---|
-| Fed funds effective (DFF) | **3.88%** | 3.88% Nov 21–26 | 0.00 — flat 60+ days |
-| Treasury 2Y (DGS2) | **4.61%** | 4.63% Nov 20, 23, 24 | −2bp vs Nov 24 |
-| Treasury 10Y (DGS10) | **4.85%** | 4.91% Nov 24; 4.92% Nov 20, 23; 5.04% Nov 19 | −6bp vs Nov 24; −19bp since Nov 19 |
-| **2s10s slope (independent calc)** | **+24bp** | +28bp Nov 24; +29bp Nov 20 & 23 | **−4bp d/d — flattening, still upward-sloping, no inversion** |
-| SOFR | **3.95%** | 3.94% Nov 24; 3.92% Nov 23 | +1bp d/d |
-| EFFR / OBFR | **3.88% / 3.88%** | Flat | — |
-| **SOFR–EFFR funding spread** | **+7bp** | +6bp Nov 24; +4bp Nov 23 | Narrow; no funding stress (INFERENCE) |
+| Core PCE (PCEPILFE, BEA via FRED) | **Oct: y/y +3.26%, m/m +0.29%** (131.312; Sep revised 130.929, was 130.902; Oct-25 base 127.165) — FACT, FRED pull this session | **HIKE** | Hotter, not softer: y/y up from Sep's +3.14% (revised). Anchor the discount rate to the higher regime; the target variable is moving away from 2%, not toward it. |
+| Breakevens (T5YIE / T10YIE, FRED) | **2.16% / 2.15%** Nov 27 (vs 2.13%/2.12% Nov 25) — FACT | NEUTRAL | Anchored; no credibility crisis. Room for 25bp, not a forced 50bp. Tripwire stays 2.75%. |
+| Michigan expectations (MICH, U-M) | **Nov final 3.7%** yr-ahead (manual U-M read, verified Nov 24; FRED MICH still lags at Oct 4.7% — FACT on the lag) | **HIKE** | Only 20bp above the 3.5% tripwire. A Dec 4 prelim below 3.5% flips this NEUTRAL — the single most flippable HIKE line. |
+| Payrolls 3-mo avg (PAYEMS, BLS via FRED) | **+137k** (Aug +186k, Sep +60k, Oct +165k; levels 158,882 / 159,068 / 159,128 / 159,293) — FACT | NEUTRAL | Rule as written: below the +150k HIKE line. One +165k print is noise; the average is the signal. Next print Dec 4. |
+| Initial claims 4-wk avg (ICSA, DOL via FRED) | **196k** (w/e Nov 21: 189k; Nov 14: 202k; Nov 7: 202k; Oct 31: 191k) — FACT | NEUTRAL | No deterioration; the fast labor signal is quiet. Watch line is 300k. Next print Dec 3. |
+| Job openings (JTSJOL, BLS via FRED) | **7,523k, Sep 2026** (Jul 7,335k → Sep +188k over 3 mo) — FACT, no new print | **HIKE** | Demand has not rolled over; rules out the "labor is cracking" hold case. Oct JOLTS ~Dec 2. |
+| Real GDP (GDPC1, BEA via FRED) | **Q3 +4.3% annualized** (24,665.201 vs Q2 24,408.011) — FACT, Nov 25 revision confirmed | **HIKE** | Above-trend growth removes the "restraint is biting" objection. Backdrop, not trigger. |
+| Housing starts (HOUST, Census via FRED) | **Oct 1,309k, +9.9% m/m** (Sep 1,191k revised, Aug 1,280k, Jul 1,369k); **Jul→Oct −4.4%** — FACT | NEUTRAL | **Borderline hold of the Nov 18 flip:** the −4.4% 3-mo change sits just 60bp inside the −5% CUT tripwire, and Oct rebounded hard. A weak Nov print or a downward Oct revision flips this back to CUT — the hold argument's only live evidence. |
+| HY OAS (BAMLH0A0HYM2, ICE BofA via FRED) | **3.77% Nov 26** (flat vs Nov 25; 3.72% Nov 24) — FACT | NEUTRAL | **The line to watch, unchanged:** still +57bp since Nov 12 (3.20%). No stress yet (tripwire 5.00%), but the drift is the only credit deterioration in the set. |
+| FOMC vote & guidance | Oct 28: held 3.75–4.00%, **10–2, Cook + Hammack dissenting for +25bp**; "Inflation remains elevated" — FACT, no new guidance since Nov 27 | **HIKE** | Weight the vote above any single print: two dissents for an immediate hike is the Committee stating its lean. Nov 18 minutes already read (hawkish). |
 
-Module shape call "UPWARD_SLOPING" agrees with the independent +24bp. Target range 3.75–4.00% (FACT, Oct 28 FOMC hold, federalreserve.gov).
+### Market pricing vs the indicator read
+- **Kalshi, DIRECT API pull this session** (`KXFEDDECISION-26DEC`, Sat Nov 28 ~13:30 PT): 25bp hike **$0.93** (bid/ask 0.93/0.94, prev 0.93); >25bp **$0.03**; hold **$0.04** (prev 0.05, −1¢); cuts $0.01 each. **Total hike $0.96** (vs $0.97 Nov 27) — essentially flat, 1¢ softer on the last. Sum of lasts $1.02 (2¢ over-round) — FACT.
+- **CME FedWatch: UNVERIFIED by direct read** (embedded app, no public text API). Secondhand via predictionmarketspicks tracker (FedWatch method on fed funds futures, updated Nov 28 4:00 PM ET): 25bp hike **98.6%** — inside the prior ~97–99% range. **Disagreement named:** futures price the exact 25bp outcome ~5–6pp hotter than Kalshi's $0.93; both agree on direction (hike), neither prices a hold above 4% or any cut above 1%. No indicator rule distinguishes 25bp from 50bp, and the market's 50bp tail ($0.03) agrees — size is the open question, not direction.
+- **Indicators vs markets: agree.** 5 HIKE / 0 CUT / 5 NEUTRAL, Kalshi total hike $0.96, futures ~99% — direction consensus, size unresolved.
 
-### 7.2 Core-indicator table — today's read + broker POV
+### Verdict
+- **Thesis:** 25bp hike Dec 9. The target variable (core PCE, y/y 3.26%, m/m +0.29%) is hot and getting hotter; labor shows no deterioration on any kept read (claims 196k, payrolls +137k, openings +188k over 3 mo); growth runs 4.3%; the Committee already has two dissents for an immediate hike. Markets price it at $0.93–0.99.
+- **Evidence:** the table above — every number pulled this session with source + as-of; the two fresh prints since Nov 27 (Oct PCE, Oct starts) both confirm the call, PCE by heating up, starts by rebounding off the CUT tripwire.
+- **What would change it:** (1) Michigan prelim Dec 4 below 3.5% — flips a HIKE line to NEUTRAL; (2) claims 4-wk avg above 300k (Dec 3 print) — the fast labor signal turning; (3) Oct JOLTS ~Dec 2 rolling over hard (Sep→Oct negative 3-mo change); (4) Nov starts (mid-Dec) re-flipping housing to CUT; (5) HY OAS breaking 5.00%. Nov CPI lands Dec 10, after the decision — cannot change December.
+- **Graham lens (arithmetic, not opinion):** at g = 3.00%, the Gordon multiple 1 ÷ (r − g) is **54.1x at the Nov 25 10Y of 4.85%**, up from 50.5x at the Nov 10 anchor of 4.98% — the market re-priced the same earnings stream ~7% richer as the long rate fell. Friday's Yahoo 10Y close (4.94%) would put it at ~51.5x. Duration ≈ 8 puts the Nov 10→25 −13bp move at about +1.0% on a 10-year position. The margin of safety is thinner than at the Nov 10 anchor on the Friday read — re-anchor to the live print, not the Wednesday one.
+- **Next decisive prints:** Oct JOLTS ~Dec 2; claims Dec 3; Nov payrolls + Michigan prelim Dec 4.
 
-| Indicator | Trigger rule | Today's read (source, as-of) | Call | Broker POV — discount rate / margin of safety |
-|---|---|---|---|---|
-| Core PCE (PCEPILFE, BEA) | HIKE if y/y > 2.5% or m/m > +0.25% | **Oct y/y +3.26%, m/m +0.29%**; index 131.312 vs Sep 130.929 vs Oct 2025 127.165 — recomputed from FRED levels this session (m/m +0.293%, y/y +3.261%), matches the Nov 25 release. No new print today | **HIKE** | Anchor the discount rate to the higher regime. The decision variable rose and consensus missed low — no re-anchor down. Next PCE (Nov, Dec 23) is after the decision and cannot change December. |
-| Breakevens (T5YIE / T10YIE, FRED) | HIKE if > 2.75%; CUT if < 1.75% | **2.13% / 2.12%, Nov 25** (unchanged from Nov 24: 2.11%/2.12% — 5Y +2bp, 10Y flat; 2.31%/2.24% Nov 12) | NEUTRAL | Anchored and ~20bp below Nov 12: no credibility crisis, room for 25bp, not a forced 50bp. Tripwire remains a break above 2.75%. |
-| Michigan expectations (U-M, manual) | HIKE if yr-ahead > 3.5% | **FINAL Nov yr-ahead 3.7%** (prelim 4.3%, Oct 4.7%), rel. Nov 20; 5–10yr 3.3% (Oct 3.5%). FRED MICH cross-check: Oct 4.7 — lagging as usual, confirms the lag, not the level. No new print today | **HIKE** | Still fires, but barely: 20bp above the tripwire. The household-vs-market gap is 3.7% vs 2.13% breakeven = 1.57pp. Dec 4 prelim is the flip watch — below 3.5% turns this line NEUTRAL. Do not average with breakevens. |
-| Payrolls, 3-mo avg (PAYEMS, BLS/FRED) | HIKE if > +150k; CUT if < +50k | **+137k** (Oct +165k, Sep +60k, Aug +186k; levels Oct 159,293k, Sep 159,128k, Aug 159,068k — recomputed this session: (165+60+186)/3 = 137k). No new print; Nov payrolls due Dec 4 | NEUTRAL | Rule as written: NEUTRAL. One +165k print does not override the average. Note the margin: 13k below the HIKE tripwire — a strong Nov print flips this line. |
-| Initial claims, 4-wk avg (ICSA, DOL/FRED) | CUT if > 300k; NEUTRAL < 250k | **196k** (w/e Nov 21: 189k; Nov 14: 202k; Nov 7: 202k; Oct 31: 191k — (189+202+202+191)/4 = 196k, matches the Reuters/DOL table's 196,000). **Correction to the Nov 26 package: the w/e Nov 21 release came out Wed Nov 25 (Thanksgiving-week shift), not Fri Nov 27; next release Dec 3.** Continuing claims 1.697M, down 95k | NEUTRAL | No action. Claims are drifting DOWN, away from the 300k tripwire. Next read Dec 3 — it turns first. |
-| Job openings (JTSJOL, BLS/FRED) | HIKE if 3-mo change positive | **7,523k, Sep 2026** (Jul 7,335k → Sep +188k). No new print (Oct JOLTS expected ~Dec 2) | HIKE | Demand has not rolled over; rules out the "labor is cracking" case for a hold. |
-| Real GDP (GDPC1, BEA/FRED) | HIKE if > 2.5% ann.; CUT if < 1.0% | **Q3 second estimate +4.3% annualized** (advance 3.4%, cons 3.5%), BEA Nov 25. FRED levels confirm: 24,665.201 vs 24,408.011 = +4.28% ann. No new print today | **HIKE** | Above-trend growth removes the "restraint is biting" objection. Note the split: growth revised UP while the deflator revised DOWN (1.8% vs 2.3% exp) — real strength, less price pressure — which argues for 25bp, not 50bp. |
-| Housing starts (HOUST, Census/FRED) | CUT if −5% over 3 months | **Oct 1,309k** (Sep revised 1,221k → 1,191k); Jul→Oct **−4.4%** (1,309 vs 1,369). No new print today | NEUTRAL | Confirms the Nov 18 flip: the −5% CUT tripwire no longer fires. Single-month rebound, 3-mo trend still negative — NEUTRAL, not HIKE. The strongest hold argument in the set has faded. |
-| HY OAS (BAMLH0A0HYM2, ICE BofA/FRED) | CUT if > 5.00%; NEUTRAL < 4.00% | **3.77%, Nov 26** (3.77% Nov 25; 3.72% Nov 24; 3.20% Nov 12) | NEUTRAL | No stress at the level, but **+57bp widening since Nov 12** is the largest move in the set — watch. A break above 5.00% is the tripwire; at the current pace that is not imminent (INFERENCE). |
-| FOMC vote & guidance (federalreserve.gov) | HIKE if dissents favor tightening / hawkish language | Oct 28: held 3.75–4.00%, **10–2, Cook + Hammack dissenting for +25bp**; statement: "Inflation remains elevated." Nov 18 minutes already digested Nov 23 (nearly all judged further hikes likely appropriate; several said >25bp could be justified in Dec if inflation data unfavorable). **No new guidance Nov 26–27** (Thanksgiving; no speakers). Carried: Williams (Mon Nov 23) "inflation too high," "more work to do" (secondhand); Waller remains the lone 50bp voice (would consider 50bp if Oct core CPI ≥ +0.3% — it printed +0.3% Nov 10, yet the tail sits at $0.03; markets did not follow him) | **HIKE** | Weight the vote above any single print: two dissents for an immediate hike is the Committee stating its lean. No hold-leaning Fed voice has emerged. |
-
-**Tally: 5 HIKE / 0 CUT / 5 NEUTRAL — unchanged from Nov 23, Nov 25, and Nov 26.**
-
-### 7.3 Market pricing vs the indicator read
-- **Kalshi, direct API pull this session (~13:30 PT Nov 27, Dec-2026 `KXFEDDECISION-26DEC`):** 25bp hike **$0.94** (bid/ask 0.93/0.94, prev $0.93, +1¢; 24h vol ~332.5k, OI ~3.25M); >25bp **$0.03** (bid/ask 0.02/0.03, prev $0.03, flat); hold **$0.04** (bid/ask 0.04/0.05, prev $0.05, −1¢); cuts $0.01 each. Sum of lasts $1.03 (3¢ over-round). **Total hike $0.97 — up from $0.95 Nov 26 and $0.96 Nov 24.** The >25bp tail stays collapsed at $0.03 (was $0.12 on Nov 13).
-- **CME FedWatch (secondhand — CME's own tool not directly readable; converging reads):** FrenzyCap /ZQ replication, **live Nov 27, 11:59 AM ET: 99% for 25bp, 1% hold, 0% for >25bp**, expected +25bp, EFFR after 4.127%. Other secondhand reads today: FXStreet 99% (citing CME FedWatch); wallstreetconservative 98.9%; TMGM 97%. Range **~97–99%**, up from ~96% Nov 26.
-- **Agreement:** markets and indicators agree on direction (25bp hike) and size (tail ~$0.03 / 0%). One measurement gap, not a directional disagreement: futures-implied 25bp (~98.6% per predictionmarketspicks cross-venue table, Nov 27 1:00 PM ET) sits ~5pp above Kalshi's 93.5–94% — futures price the hike slightly harder than the prediction market; both agree it happens. Polymarket 25bp ~94.5%.
-- **Jan 2027 is the live question, and it did not move:** Kalshi Jan H25 **$0.57** (bid/ask 0.56/0.57, prev $0.57 — flat vs Nov 26) vs hold $0.41 (was $0.43); >25bp $0.02. Total Jan hike $0.59. The Dec decision is priced; the January follow-through is not settled.
-
-### 7.4 Verdict — thesis / evidence / what would change it
-- **Thesis:** 25bp hike on Dec 9. **Holds.**
-- **Evidence:** Core PCE re-anchored hotter (y/y 3.26% vs 3.2% cons, up from 3.1%; m/m +0.29% still above the +0.25% trigger); Q3 GDP revised up to +4.3%; the Oct 28 vote already leans hike (10–2 with two hawkish dissents); markets price it at ~97–99% / $0.94. The two dovish-leaning moves — Michigan final expectations falling to 3.7% and breakevens to ~2.12% — narrow the case for 50bp, they do not touch the case for 25bp. Housing's CUT signal is gone. Yields fell into the holiday (10Y −6bp, 2Y −2bp; 2s10s flattened 4bp to +24bp) without moving any trigger. Nothing printed today to move any line.
-- **What would change it:** (a) November core PCE (Dec 23) is after the decision — cannot change December; (b) initial claims 4-wk avg above 300k — currently 196k and falling; next read Dec 3; (c) November payrolls (Dec 4) — the decisive pre-meeting print: a strong month flips the 3-mo avg above +150k (HIKE, strengthening the call), a weak one leaves it NEUTRAL; (d) Michigan Dec 4 prelim below 3.5% flips one HIKE line to NEUTRAL but would not alone overturn a 5–0 tally with markets at ~99%; (e) Oct JOLTS (~Dec 2) — a negative 3-mo change flips the JOLTS line; (f) a named speaker arguing for a hold, or the Dec 9 statement softening — none verified this session. The live 50bp voice is Waller alone; his stated CPI condition was met Nov 10 and the tail still sits at $0.03 — a second voter joining him plus a hot Nov CPI (Dec 10, after the decision) would matter for January, not December.
-- **UNVERIFIED items:** CME FedWatch direct read (secondhand range only); Williams "too high" remark (secondhand press reports — INFERENCE-grade for guidance); earnings-yield vs bond-yield spread (no primary earnings-side source this session).
-
-### 7.5 Graham lens (arithmetic from verified yields)
-10Y **4.85%** (Nov 25) vs 4.91% (Nov 24) vs 4.98% (Nov 10) vs 4.86% (Nov 6). At assumed perpetual growth g = 3.00%, Gordon multiple 1 ÷ (r − g): **54.05x today** (1 ÷ 0.0185), up from 52.36x yesterday — **+3.23%**. Re-anchor to 4.85%. Duration ≈ 8 puts the −6bp move at ≈ **+0.48%** on a 10-year position. The margin of safety is slightly wider at the same prices on the bond side — but the bond side still pays ~4.9% on a contractual claim, so equity risk must be compensated from price; a wider required discount, not a chase for yield. Earnings-yield vs bond-yield spread: UNVERIFIED (no S&P earnings-yield figure from a primary source this session; no spread asserted).
-
-**Sources:** FRED (fred-public CSV via `rates_desk.rates_environment()`, module run this session; independently re-pulled via `fred_observations.py` skill-CLI route): DFF, DGS2, DGS10, SOFR, EFFR, OBFR, PCEPILFE, T5YIE, T10YIE, MICH, PAYEMS, ICSA, JTSJOL, GDPC1, HOUST, BAMLH0A0HYM2 — data as-of Nov 25 (daily series), Nov 26 (DFF, HY OAS); monthly/quarterly series as noted. BEA, Personal Income and Outlays, October 2026 (released Nov 25, 8:30 ET): https://bea.gov/news/2026/personal-income-and-outlays-october-2026 ; BEA, GDP Second Estimate Q3 2026 (released Nov 25): https://bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026 . U-M Surveys of Consumers, final November results (released Nov 20): yr-ahead 3.7%, 5–10yr 3.3% — carried from the Nov 24 verification; FRED MICH still shows Oct 4.7 (lagging). DOL, Unemployment Insurance Weekly Claims, Nov 25 release (w/e Nov 21, 189k; 4-wk avg 196k): https://www.dol.gov/index.php/newsroom/releases/eta . Kalshi trade API v2, `KXFEDDECISION-26DEC` and `KXFEDDECISION-27JAN` event tickers, direct pull Nov 27 ~13:30 PT. CME FedWatch: secondhand converging reads — FrenzyCap /ZQ replication (live Nov 27, 11:59 AM ET, https://www.frenzycap.com/fedwatch/2026-12-09), FXStreet, wallstreetconservative, TMGM, predictionmarketspicks cross-venue table — labeled as such; CME tool itself not directly readable. Desk 7 consolidated deliverable: ~/workspace/hedge-desk-research/desk7-core-indicators.md (Nov 13 snapshot; today's reads supersede it line by line above). Prior-day Desk 7 section: ~/workspace/hedge-desk-research/2026-11-26.md §7.
-
-**Desk 7 summary: no new indicator print today (Thanksgiving week); tally unchanged 5 HIKE / 0 CUT / 5 NEUTRAL; Dec 9 25bp hike call holds; Kalshi 25bp $0.94 (total hike $0.97), FedWatch ~97–99%; 10Y fell 6bp to 4.85%, 2s10s flattened to +24bp; Jan 2027 hike lean flat at $0.57. Next decisive prints: Oct JOLTS ~Dec 2, claims Dec 3, Nov payrolls + Michigan prelim Dec 4.**
+**Desk status: COMPLETE. No failures.** Module ran clean (REAL_FRED_RATES); all 10 indicators scored from this session's FRED pulls; Kalshi direct; FedWatch secondhand only (labeled). Module caveats applied: slope and fed-funds change cited only as cross-checked arithmetic / module-reported, never as module FACT.
 
 ---
 
-## Cross-desk notes / corrections carried forward
-
-- **Claims schedule correction:** the Nov 26 package said the next claims release was Fri Nov 27 — wrong. The w/e Nov 21 claims (189k, 4-wk avg 196k) were released Wed Nov 25 (Thanksgiving-week shift, confirmed at DOL + Reuters table); next release is Dec 3. The 4-wk avg (196k) is unchanged — only the schedule was wrong.
-- **Nov 5 aging-out correction:** Nov 28, 2026 is a Saturday; the next 20-day window roll is Mon Nov 30, and by close-count the Nov 5 return stays inside the 20-close window until the Dec 7 pull. The standing "ages out Fri Nov 28" note is UNVERIFIED; SPY/QQQ already cleared the stale-jump screen Nov 24 instead.
-- **Sentry F3 (rates_desk.py):** module `curve_slope: 0.030000` discarded a third straight session; use the independent +24bp 2s10s spread. F1 verified this session with a named baseline (DFF Sep 28 3.88% → Nov 26 3.88% = 0.00pp). Do not cite the module's fed-funds change or curve slope as FACT.
-- **No desk failed.** All seven desks delivered; no retries needed. Quant Lab ledger rows #410–#415 appended (414 rows total). Live IV supplement saved to `~/workspace/goals/hedge-desk-daily-research/hidden_files/2026-11-27-live-iv-supplement.json`.
+## Run notes
+- All 7 desks delivered; no desk FAILED. Two subagent exec calls returned nonzero exit codes inside their own work (Earnings, Quant Lab) — both desks still delivered complete reports and the Quant ledger was verified on disk, so no retry was needed.
+- IV-inputs file `2026-11-27-iv-inputs.json` as_of 2026-11-27T14:54:29-07:00, ~22.5h old at run start — within the 26h guard; atm_iv null 6/6 by the expiry-day guard, superseded by the live Yahoo pull in §3.
+- Quant ledger: rows #416–#424 appended, now at #424 (file 528 lines). Pre-existing gap — row #246 absent (245→247) — not renumbered.
+- GitHub leg skipped per the run brief's ban on GitHub operations.
+- No federal shutdown; no data blackout (CR through Dec 11). EIA released normally Nov 25; next Dec 2.
