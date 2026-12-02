@@ -38,7 +38,17 @@ Transport = Callable[[str], Tuple[int, bytes]]
 
 
 def _single_attempt_transport(url: str) -> Tuple[int, bytes]:
-    req = urllib.request.Request(url, headers={"User-Agent": "hedge-desk/1.0"})
+    # cdn.cboe.com enforces a Referer check: without
+    # "Referer: https://www.cboe.com/" the host returns 403 for every UA
+    # (verified 2026-12-02: browser UA, hedge-desk/1.0 UA, SPY and QQQ all
+    # 403; the same request with the Referer returns 200 with live data).
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "hedge-desk/1.0",
+            "Referer": "https://www.cboe.com/",
+        },
+    )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return resp.status, resp.read()

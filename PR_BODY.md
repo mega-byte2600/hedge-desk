@@ -1,19 +1,32 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# PR title
+fix(cboe): send Referer header so the delayed-quotes chain stops 403ing
 
-## What changed
+# PR body
+## Problem
+`cdn.cboe.com/api/global/delayed_quotes/options/{SYMBOL}.json` returns 403
+for every request without a Cboe `Referer` header, regardless of UA or
+symbol (verified 2026-12-02: browser UA, `hedge-desk/1.0` UA, SPY and QQQ
+all 403). The premium desk's live Cboe chain has been dark since at least
+2026-11-25; the Dec 1 batch reported "No premium candidates tonight" on
+this failure.
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+## Change
+- `hedge_desk/cboe_chain.py`: `_single_attempt_transport` sends
+  `Referer: https://www.cboe.com/` alongside the existing UA. One header;
+  fail-closed behavior on non-200 / empty payload is unchanged.
+- `tests/test_cboe_chain.py`: deterministic test asserting the Referer (and
+  UA) are sent, via a stubbed `urlopen`. No network in tests.
 
-## Validation
+## Verification (local, 2026-12-02)
+- `pytest tests/test_cboe_chain.py`: 11 passed (incl. new test).
+- Full suite `pytest tests/`: 1,365 passed, 0 failed.
+- Live through the patched transport: SPY HTTP 200, 12,224 contracts,
+  current price 738.17; `real_chain_income("SPY")` returns 40 income
+  structures / 18-contract premium universe. QQQ also live (10,880
+  contracts).
 
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
-
-## Review focus
-
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+## Notes for reviewer
+- No risk-model or sizing change; this restores a data feed only.
+  Delayed-chain probabilities remain `REFERENCE_ONLY_DELAYED_DATA`
+  (ADR-0008).
+- Does not touch the Desk 7 Nov 13 snapshot or any batch artifact.
