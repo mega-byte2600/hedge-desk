@@ -22,7 +22,8 @@ One deterministic, versioned engine, `hedge_desk/options/bsm.py` (model `bsm-pde
    **American puts** use projected SOR or a penalty method, which gives the **early-exercise
    boundary** and the early-exercise premium.
 3. **PDE residual check:** at any (S, t) the engine verifies
-   Θ + rSΔ + ½σ²S²Γ − rV ≈ 0 to a stated tolerance. This is the equation, used as a test.
+   Θ + (r − q)SΔ + ½σ²S²Γ − rV ≈ 0 (the Merton form with dividend yield q; q = 0 gives the
+   cited equation) to a stated tolerance. This is the equation, used as a test.
 4. **Reference cases** (exact, deterministic): Hull (*Options, Futures, and Other Derivatives*,
    cited by example number only, not reproduced), put–call parity, the Greek identities, and
    the American put ≥ European put with convergence under grid refinement.
