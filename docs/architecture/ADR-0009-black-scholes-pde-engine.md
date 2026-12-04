@@ -62,3 +62,14 @@ horizon in the real price history (Yahoo end-of-day, already ingested). Report t
 sample's excess kurtosis. If the empirical tail is heavier than the model's, the desk says so in
 plain words next to the candidate ("the model understates this tail by ×N"). This is a
 reference-only, delayed-data output (ADR-0008 C3). It never feeds a gate or the Risk of Ruin.
+
+### Model-risk check: as built (E4, after independent review, 2026-12-04)
+- **The verdict uses realized volatility, not the strike's IV.** IV mixes the variance risk premium,
+  today's volatility and drift, so a ratio against it cannot say whether the *shape* is wrong. The
+  IV probability is shown next to it for reference and is never worded as "understates".
+- The history's own drift is removed and replaced with the model's r − q − σ²/2 before counting;
+  otherwise a stock that trended strongly reads as fat-tailed on one side.
+- The effective sample size comes from a Newey–West long-run variance of the hit series (lag at
+  least max(h, 20)), because windows overlap and volatility clusters.
+- A ratio above 1 is worded as "happened ×N as often as a constant-volatility model predicts", with
+  the caveat that time-varying volatility or fat tails can cause it; the check does not separate them.
