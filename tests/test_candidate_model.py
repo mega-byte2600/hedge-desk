@@ -7,9 +7,11 @@ import copy
 import math
 import random
 import unittest
+from unittest.mock import patch
 
 from hedge_desk import premium_score as PS
 from hedge_desk.options import bsm, bsm_pde
+from hedge_desk.options import candidate_model as CM
 from hedge_desk.options.candidate_model import model_reference
 
 SPOT, K, DTE, IV, R, Q = 500.0, 450.0, 35, 0.18, 0.043, 0.012
@@ -113,6 +115,123 @@ class ScoreUntouched(unittest.TestCase):
         put = next(r for r in out["income_structures"] if r["contract_id"].startswith("SPY270108P"))
         self.assertEqual(put["model"]["greeks"]["reason"], "OK")
         self.assertEqual(put["model"]["assignment"]["reason"], "OK")
+
+
+def gbm_closes(n, seed=4, sigma=0.18):
+    rng = random.Random(seed)
+    closes = [500.0]
+    for _ in range(n):
+        closes.append(closes[-1] * math.exp(rng.gauss(-0.5 * sigma ** 2 / 252,
+                                                      sigma / math.sqrt(252))))
+    return closes
+
+
+def strip_model(out):
+    out = copy.deepcopy(out)
+    for key in ("income_structures", "gated_income_structures", "premium_universe"):
+        for row in out.get(key) or []:
+            row.pop("model", None)
+    return out
+
+
+class ReviewRound1(unittest.TestCase):
+    """E5 independent review: each test kills a mutant that survived before."""
+
+    def chain(self):
+        rows = []
+        for strike, iv, credit in ((450, 0.18, "0.95"), (460, 0.17, "1.40"), (440, 0.19, "0.60"),
+                                   (470, 0.16, "1.90")):
+            rows.append({"contract_id": f"SPY270108P00{strike}000--SPY270108P00{strike - 5}000",
+                         "days_to_expiration": 35, "net_credit": credit,
+                         "maximum_loss": str(5 - float(credit)), "short_leg_iv": iv})
+        return {"symbol": "SPY", "underlying_bid": "499.9", "underlying_ask": "500.1",
+                "income_structures": rows}
+
+    def test_order_and_ranking_identical_without_the_block(self):
+        with_block = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17)
+        with patch.object(PS, "_model_block", lambda *a, **k: {}):
+            without = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17)
+        self.assertEqual(strip_model(with_block), strip_model(without))
+        ids = [r["contract_id"] for r in with_block["income_structures"]]
+        self.assertEqual(len(set(ids)), 4)
+        self.assertNotEqual(ids, [r["contract_id"] for r in self.chain()["income_structures"]],
+                            "fixture must be reordered by the ranking, or order is not tested")
+
+    def test_two_legs_never_share_a_cached_result(self):
+        out = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17)
+        q = PS.DEFAULT_DIVIDEND_YIELD["SPY"]
+        for row in out["income_structures"]:
+            strike = PS.parse_occ(row["contract_id"].split("--")[0])["strike"]
+            iv = row["short_leg_iv"]
+            ref = bsm_pde.assignment_risk(500.0, strike, 35 / 365, R, iv, q,
+                                          n_space=CM.ASSIGNMENT_GRID[0], n_time=CM.ASSIGNMENT_GRID[1])
+            self.assertEqual(row["model"]["assignment"]["exercise_boundary_today"],
+                             CM._sig3(ref["exercise_boundary_today"]), strike)
+            self.assertIsNotNone(row["model"]["assignment"]["spot_above_boundary_pct"])
+
+    def test_dividend_yield_reaches_the_block(self):
+        a = model_reference(SPOT, K, False, DTE, IV, R, 0.0)["greeks"]["delta_shares"]
+        b = model_reference(SPOT, K, False, DTE, IV, R, 0.03)["greeks"]["delta_shares"]
+        self.assertNotEqual(a, b)
+        out = PS.rank_chain_income(self.chain(), 0.12, R, 0.03, 0.17)
+        row = out["income_structures"][0]
+        strike = PS.parse_occ(row["contract_id"].split("--")[0])["strike"]
+        g = bsm.greeks(500.0, strike, 35 / 365, R, row["short_leg_iv"], "put", 0.03)
+        self.assertAlmostEqual(row["model"]["greeks"]["delta_shares"], round(-g.delta * 100, 2))
+
+    def test_closes_flow_through_ranking_and_rescore_keeps_the_verdict(self):
+        closes = gbm_closes(1000)
+        out = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17, closes)
+        mr = out["income_structures"][0]["model"]["model_risk"]
+        self.assertEqual(mr["reason"], "OK")
+        self.assertEqual(mr["returns_available"], 1000)
+        again = PS.rank_chain_income(out, 0.12, R, None, 0.17)            # no closes: re-score
+        self.assertEqual(again["income_structures"][0]["model"]["model_risk"], mr)
+
+    def test_in_the_money_put_is_not_a_tail(self):
+        mr = model_reference(SPOT, 520.0, False, DTE, IV, R, Q, closes=gbm_closes(1000))["model_risk"]
+        self.assertEqual(mr["reason"], "STRIKE_NOT_IN_TAIL")
+
+    def test_iv_ratios_values_and_labels(self):
+        ivr = model_reference(SPOT, K, False, DTE, 0.20, R, Q, realized_vol_annual=0.16,
+                              atm_iv_benchmark=0.15)["iv_vs_realized"]
+        self.assertEqual(ivr["short_leg_iv_over_rv"], 1.25)
+        self.assertEqual(ivr["atm_iv_over_rv"], round(0.15 / 0.16, 3))
+        self.assertIn("score uses", ivr["atm_label"])
+
+    def test_model_risk_labels_caveat_and_ratio_only_with_a_difference(self):
+        mr = model_reference(SPOT, K, False, DTE, IV, R, Q, closes=gbm_closes(1000))["model_risk"]
+        self.assertEqual(mr["probability_basis"], "REFERENCE_ONLY_DELAYED_DATA")
+        self.assertIn("does not separate", mr["caveat"])
+        self.assertTrue(mr["plain"])
+        self.assertIn("model_probability_at_realized_vol", mr)
+        if mr["verdict"] == "CONSISTENT":
+            self.assertIsNone(mr["ratio"])
+        short = model_reference(SPOT, K, False, DTE, IV, R, Q, closes=gbm_closes(400))["model_risk"]
+        self.assertEqual(short["reason"], "INSUFFICIENT_HISTORY")
+        self.assertEqual(short["returns_required"], CM.required_returns(24))
+        self.assertIn(str(CM.required_returns(24)), short["note"])
+        self.assertIn("caveat", short)
+
+    def test_extreme_inputs_never_raise(self):
+        for args in ((SPOT, K, False, 3650, 50.0), (SPOT, SPOT, False, 1e-6, 1e-12),
+                     (SPOT, K, True, 3650, 50.0)):
+            m = model_reference(*args, R, Q)
+            self.assertEqual(m["basis"], "REFERENCE_ONLY_DELAYED_DATA")
+
+    def test_any_block_error_becomes_model_error_not_a_crash(self):
+        def boom(*a, **k):
+            raise ZeroDivisionError
+        with patch.object(PS, "_model_block", boom):
+            out = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17)
+        m = out["income_structures"][0]["model"]
+        self.assertEqual((m["reason"], m["trade_authorized"], m["affects_score"]),
+                         ("MODEL_ERROR", False, False))
+
+    def test_unparseable_leg_is_still_reference_only(self):
+        m = PS._model_block({"contract_id": "garbage"}, 500.0, 0.12, R, 0.0, None)
+        self.assertEqual((m["basis"], m["trade_authorized"], m["affects_score"]),
+                         ("REFERENCE_ONLY_DELAYED_DATA", False, False))
 
 
 if __name__ == "__main__":

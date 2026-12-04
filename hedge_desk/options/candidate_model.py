@@ -5,7 +5,8 @@ short option the desk would sell:
 
 * **Greeks** for one short contract (x100, seller's sign): theta per day in USD (positive = the
   seller collects decay), delta in shares, gamma in shares per $1, vega per vol point in USD.
-* **IV versus realized volatility** (the vol edge the score already uses, shown as a ratio).
+* **IV versus realized volatility**, two labelled ratios: the short leg's own (skewed) IV over
+  realized, and the ATM benchmark (VIX for SPY) over realized, which is the one the score uses.
 * **Assignment risk** for a short put: the American early-exercise boundary today, how far spot
   is above it, and the early-exercise premium (``bsm_pde.assignment_risk``).
 * **Model-risk check** (``model_risk``): history versus a constant-volatility model at the strike,
@@ -19,14 +20,21 @@ check uses trading days (dte x 252 / 365).
 from __future__ import annotations
 
 import math
-from typing import Dict, Optional, Sequence, Tuple
+from functools import lru_cache
+from typing import Optional, Sequence
 
 from hedge_desk.options import bsm, bsm_pde, model_risk
 
 BASIS = "REFERENCE_ONLY_DELAYED_DATA"
 MULTIPLIER = 100
-ASSIGNMENT_GRID = (200, 100)      # 0.05 s per solve; boundary within ~0.1 of a 400x400 grid
-_ASSIGN_CACHE: Dict[Tuple, dict] = {}
+# 0.05-0.07 s per solve. Against an 800x800 grid over 216 wheel cases (review, E5): boundary
+# error up to ~0.17% of spot at IV <= 0.25 and ~0.33% at IV 0.6; premium error <= 4.5e-4/share.
+# Displayed values are rounded to match (boundary 3 significant figures, distance 1 decimal).
+ASSIGNMENT_GRID = (200, 100)
+CAVEAT = ("Compares history with a constant-volatility model at the history's average volatility. "
+          "A difference can come from volatility that changes over time or from fat tails; this "
+          "check does not separate them. Reference only, delayed data.")
+_ERRORS = (ValueError, RuntimeError, ArithmeticError)
 
 
 def _num(x) -> bool:
@@ -49,48 +57,67 @@ def _greeks_block(spot, strike, is_call, t, iv, rate, q) -> dict:
     }
 
 
+def _sig3(x: float) -> float:
+    return round(x, 2 - int(math.floor(math.log10(abs(x))))) if x else 0.0
+
+
+@lru_cache(maxsize=1024)
+def _assignment_cached(spot, strike, t, iv, rate, q) -> tuple:
+    a = bsm_pde.assignment_risk(spot, strike, t, rate, iv, q,
+                                n_space=ASSIGNMENT_GRID[0], n_time=ASSIGNMENT_GRID[1])
+    return (a["exercise_boundary_today"], a["spot_above_boundary_pct"],
+            a["early_exercise_premium"], a["model"])
+
+
 def _assignment_block(spot, strike, t, iv, rate, q) -> dict:
-    key = (round(spot, 2), round(strike, 2), round(t, 6), round(iv, 4), round(rate, 5), round(q, 5))
-    if key not in _ASSIGN_CACHE:
-        a = bsm_pde.assignment_risk(spot, strike, t, rate, iv, q,
-                                    n_space=ASSIGNMENT_GRID[0], n_time=ASSIGNMENT_GRID[1])
-        boundary = a["exercise_boundary_today"]
-        _ASSIGN_CACHE[key] = {
-            "reason": "OK" if boundary is not None else "NO_EXERCISE_REGION",
-            "exercise_boundary_today": None if boundary is None else round(boundary, 2),
-            "spot_above_boundary_pct": (None if a["spot_above_boundary_pct"] is None
-                                        else round(a["spot_above_boundary_pct"], 2)),
-            "early_exercise_premium": round(a["early_exercise_premium"], 4),
-            "model": a["model"],
-            "note": ("A rational holder exercises below this price; it is not a forecast of "
-                     "assignment."),
-        }
-    return dict(_ASSIGN_CACHE[key])
+    boundary, pct, premium, model = _assignment_cached(spot, strike, t, iv, rate, q)
+    return {
+        "reason": "OK" if boundary is not None else "NO_EXERCISE_REGION",
+        "exercise_boundary_today": None if boundary is None else _sig3(boundary),
+        "spot_above_boundary_pct": None if pct is None else round(pct, 1),
+        "early_exercise_premium": round(premium, 4),
+        "model": model,
+        "grid": list(ASSIGNMENT_GRID),
+        "note": "A rational holder exercises below this price; it is not a forecast of assignment.",
+    }
+
+
+def required_returns(horizon: int) -> int:
+    """Daily returns needed for a verdict at this horizon (30 x h windows, and MIN_RETURNS)."""
+    return max(model_risk.MIN_RETURNS, 30 * horizon + horizon - 1)
 
 
 def _model_risk_block(closes, strike, spot, is_call, dte_days, rate, q) -> dict:
-    if not closes or len(closes) < model_risk.MIN_RETURNS + 1:
-        return {"reason": "INSUFFICIENT_HISTORY",
-                "note": (f"Needs at least {model_risk.MIN_RETURNS} daily returns; "
-                         f"{max(len(closes or ()) - 1, 0)} available.")}
+    horizon = max(1, round(dte_days * 252 / 365))
+    need = required_returns(horizon)
+    base = {"probability_basis": BASIS, "caveat": CAVEAT, "horizon_trading_days": horizon,
+            "returns_required": need, "returns_available": max(len(closes or ()) - 1, 0),
+            "model": f"{model_risk.MODEL_ID} {model_risk.MODEL_VERSION}"}
     m = strike / spot
     side = "up" if is_call else "down"
     if (side == "down") != (m < 1):
-        return {"reason": "STRIKE_NOT_IN_TAIL", "note": "Strike is on the other side of spot."}
-    horizon = max(1, round(dte_days * 252 / 365))
+        return dict(base, reason="STRIKE_NOT_IN_TAIL", note="Strike is on the other side of spot.")
+    if base["returns_available"] < need:
+        return dict(base, reason="INSUFFICIENT_HISTORY",
+                    note=(f"Needs at least {need} daily returns for a {horizon}-trading-day "
+                          f"horizon; {base['returns_available']} available."))
     tc = model_risk.tail_check(model_risk.log_returns(closes), side, m, horizon, rate, q)
-    return {"reason": "OK" if tc.verdict != "INSUFFICIENT_HISTORY" else "INSUFFICIENT_HISTORY",
-            "verdict": tc.verdict, "plain": tc.plain,
-            "history_frequency": tc.empirical, "model_probability": tc.model_at_realized,
-            "ratio": tc.ratio_at_realized, "horizon_trading_days": horizon,
-            "model": f"{model_risk.MODEL_ID} {model_risk.MODEL_VERSION}"}
+    if tc.verdict == "INSUFFICIENT_HISTORY":
+        return dict(base, reason="INSUFFICIENT_HISTORY", note=tc.plain)
+    return dict(base, reason="OK", verdict=tc.verdict, plain=tc.plain,
+                history_frequency=tc.empirical,
+                model_probability_at_realized_vol=tc.model_at_realized,
+                # A ratio is shown only with a verdict that a difference exists (and its caveat).
+                ratio=(tc.ratio_at_realized if tc.verdict in ("UNDERSTATES", "OVERSTATES")
+                       else None))
 
 
 def model_reference(spot: float, strike: float, is_call: bool, dte_days: float,
                     iv: Optional[float], rate: float = 0.0, q: float = 0.0,
                     realized_vol_annual: Optional[float] = None,
-                    closes: Optional[Sequence[float]] = None) -> dict:
-    """The reference model block for one short leg. Never raises; each part fails closed."""
+                    closes: Optional[Sequence[float]] = None,
+                    atm_iv_benchmark: Optional[float] = None) -> dict:
+    """The reference model block for one short leg. Each part fails closed with a reason."""
     out: dict = {"basis": BASIS, "trade_authorized": False,
                  "affects_score": False}
     if not (_num(spot) and _num(strike) and _num(dte_days) and spot > 0 and strike > 0
@@ -105,7 +132,7 @@ def model_reference(spot: float, strike: float, is_call: bool, dte_days: float,
     else:
         try:
             out["greeks"] = _greeks_block(spot, strike, is_call, t, iv, rate, q)
-        except ValueError as exc:
+        except _ERRORS as exc:
             out["greeks"] = {"reason": "MODEL_REFUSED", "note": str(exc)}
         if is_call:
             out["assignment"] = {"reason": "NOT_APPLICABLE_CALL",
@@ -114,19 +141,27 @@ def model_reference(spot: float, strike: float, is_call: bool, dte_days: float,
         else:
             try:
                 out["assignment"] = _assignment_block(spot, strike, t, iv, rate, q)
-            except (ValueError, RuntimeError) as exc:
+            except _ERRORS as exc:
                 out["assignment"] = {"reason": "MODEL_REFUSED", "note": str(exc)}
-    if _num(iv) and iv > 0 and _num(realized_vol_annual) and realized_vol_annual > 0:
-        out["iv_vs_realized"] = {"reason": "OK", "iv": round(iv, 4),
-                                 "realized_vol_annual": round(realized_vol_annual, 4),
-                                 "ratio": round(iv / realized_vol_annual, 3)}
+    rv_ok = _num(realized_vol_annual) and realized_vol_annual > 0
+    if rv_ok and _num(iv) and iv > 0:
+        ivr = {"reason": "OK", "realized_vol_annual": round(realized_vol_annual, 4),
+               "short_leg_iv": round(iv, 4),
+               "short_leg_iv_over_rv": round(iv / realized_vol_annual, 3),
+               "short_leg_label": "short-leg IV / realized (includes skew)"}
+        if _num(atm_iv_benchmark) and atm_iv_benchmark > 0:
+            ivr.update({"atm_iv": round(atm_iv_benchmark, 4),
+                        "atm_iv_over_rv": round(atm_iv_benchmark / realized_vol_annual, 3),
+                        "atm_label": "ATM (VIX) / realized, the ratio the score uses"})
+        out["iv_vs_realized"] = ivr
     else:
         out["iv_vs_realized"] = {"reason": "IV_OR_RV_UNAVAILABLE"}
     try:
         out["model_risk"] = _model_risk_block(closes, strike, spot, is_call, dte_days, rate, q)
-    except ValueError as exc:
-        out["model_risk"] = {"reason": "MODEL_REFUSED", "note": str(exc)}
+    except _ERRORS as exc:
+        out["model_risk"] = {"reason": "MODEL_REFUSED", "note": str(exc),
+                             "probability_basis": BASIS, "caveat": CAVEAT}
     return out
 
 
-__all__ = ["BASIS", "model_reference"]
+__all__ = ["BASIS", "CAVEAT", "model_reference", "required_returns"]
