@@ -7,18 +7,26 @@ assumptions fail (Weatherall, *The Physics of Finance*). For each strike this mo
 * the probability the model gives to finishing beyond the strike over the horizon, and
 * the frequency with which the real history moved that far over the same horizon,
 
-and reports the ratio, a Wilson interval on the empirical frequency, and the sample's excess
-kurtosis, in plain words ("the model understates this tail by x2.3").
+and reports the ratio, a Wilson interval on the empirical frequency, and the sample's daily
+excess kurtosis, in plain words.
 
 Two model probabilities are shown, because they answer different questions:
 
-* ``at_iv``: Black-Scholes at the strike's own implied vol. This is risk-neutral, so it includes
-  the variance risk premium; it is what the option's price implies.
-* ``at_realized``: Black-Scholes at the history's own realized vol. The vol level is matched, so
-  the ratio isolates the **shape** of the tail (fat tails), which is the model risk.
+* ``at_realized`` (the verdict): constant-volatility Black-Scholes at the history's average
+  (realized) volatility. The history's own drift is removed first and replaced with the model's
+  drift r - q - sigma^2/2, so a stock that simply went up a lot is not read as a fat tail
+  (review, E4). A ratio above 1 means moves this large happened more often than a constant-vol
+  lognormal model predicts. That can come from **volatility that changes over time** or from
+  **fat tails**; this check does not separate the two, and it says so.
+* ``at_iv``: Black-Scholes at the strike's own implied vol, shown for reference only. It mixes the
+  variance risk premium, today's volatility and drift, so it is never worded as "understates".
 
-Overlapping horizon windows are used for the frequency (unbiased), but the interval uses the
-effective sample size n / horizon, because overlapping windows are not independent.
+The interval: overlapping windows are not independent, and volatility clusters, so the
+effective sample size comes from a Newey-West (Bartlett) long-run variance of the 0/1 hit series
+with lag max(h, 20). The estimation error in realized volatility itself is not carried into the
+interval. At long horizons the check has little power: "no clear difference" is not proof of
+a thin tail. Horizons are trading days, t = h / 252 (option IVs quoted on a 365-day year differ
+by about 1% at 30 days).
 
 Reference-only research output on delayed data (ADR-0008 C3). It never feeds a gate, never
 authorizes a trade and never computes, estimates or substitutes the Risk of Ruin value.
@@ -39,15 +47,24 @@ BASIS = "REFERENCE_ONLY_DELAYED_DATA"
 Z95 = 1.959963984540054
 
 
+RATIO_DISPLAY_CAP = 100.0
+MODEL_FLOOR = 1e-6           # below this the model gives the move essentially zero probability
+
+
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
 def log_returns(closes: Sequence[float]) -> List[float]:
     """Daily log returns from closes in date order. Fails closed on a non-positive close."""
-    out = []
-    for a, b in zip(closes, closes[1:]):
-        if not (isinstance(a, (int, float)) and isinstance(b, (int, float))) or a <= 0 or b <= 0 \
-                or not (math.isfinite(a) and math.isfinite(b)):
-            raise ValueError("closes must be finite and positive")
-        out.append(math.log(b / a))
-    return out
+    if any(not _num(c) or c <= 0 for c in closes):
+        raise ValueError("closes must be finite positive numbers")
+    return [math.log(b / a) for a, b in zip(closes, closes[1:])]
+
+
+def _upper_tail(x: float) -> float:
+    """1 - N(x) without cancellation (accurate far into the tail, unlike 0.5 * (1 + erf))."""
+    return 0.5 * math.erfc(x / math.sqrt(2.0))
 
 
 def excess_kurtosis(xs: Sequence[float]) -> float:
@@ -67,6 +84,8 @@ def excess_kurtosis(xs: Sequence[float]) -> float:
 def realized_vol(daily: Sequence[float]) -> float:
     """Annualized sample standard deviation of daily log returns."""
     n = len(daily)
+    if n < 2:
+        raise ValueError("need at least 2 returns")
     m = sum(daily) / n
     return math.sqrt(sum((x - m) ** 2 for x in daily) / (n - 1) * TRADING_DAYS)
 
@@ -105,7 +124,7 @@ class ModelRiskReport:
     reason: str                     # OK | INSUFFICIENT_HISTORY
     as_of: Optional[str]
     n_returns: int
-    excess_kurtosis: Optional[float]
+    excess_kurtosis: Optional[float]   # of DAILY log returns
     realized_vol: Optional[float]
     tails: Tuple[TailCheck, ...]
     basis: str = BASIS
@@ -116,16 +135,33 @@ class ModelRiskReport:
 def _model_prob(side: str, moneyness: float, t: float, r: float, q: float, sigma: float) -> float:
     """Black-Scholes (risk-neutral) probability that S_T is beyond K = moneyness * S."""
     _, d2 = bsm._d1_d2(1.0, moneyness, t, r, sigma, q)
-    return bsm._ncdf(-d2) if side == "down" else bsm._ncdf(d2)
+    return _upper_tail(d2) if side == "down" else _upper_tail(-d2)
 
 
-def _verdict(emp: float, lo: float, hi: float, model: float) -> Tuple[str, Optional[float]]:
-    ratio = emp / model if model > 0 else None
+def _n_effective(hits: Sequence[int], horizon_days: int) -> float:
+    """Effective sample size for the mean of a dependent 0/1 series (Newey-West, Bartlett)."""
+    n = len(hits)
+    p = sum(hits) / n
+    if p in (0.0, 1.0):
+        return n / horizon_days                    # no variance to estimate; overlap-only bound
+    dev = [h - p for h in hits]
+    gamma0 = sum(d * d for d in dev) / n
+    lag = min(max(horizon_days, 20), n - 1)
+    lrv = gamma0
+    for k in range(1, lag + 1):
+        gk = sum(dev[i] * dev[i + k] for i in range(n - k)) / n
+        lrv += 2 * (1 - k / (lag + 1)) * gk
+    if lrv <= 0:
+        return n / horizon_days
+    return n * gamma0 / lrv
+
+
+def _verdict(emp: float, lo: float, hi: float, model: float) -> str:
     if lo > model:
-        return "UNDERSTATES", ratio
+        return "UNDERSTATES"
     if hi < model:
-        return "OVERSTATES", ratio
-    return "CONSISTENT", ratio
+        return "OVERSTATES"
+    return "CONSISTENT"
 
 
 def tail_check(daily: Sequence[float], side: str, moneyness: float, horizon_days: int,
@@ -137,37 +173,58 @@ def tail_check(daily: Sequence[float], side: str, moneyness: float, horizon_days
         raise ValueError("bad moneyness or horizon")
     if (side == "down") != (moneyness < 1):
         raise ValueError("a down tail needs moneyness < 1, an up tail > 1")
+    if not (_num(r) and _num(q)):
+        raise ValueError("r and q must be finite numbers")
+    if any(not _num(x) for x in daily):
+        raise ValueError("returns must be finite numbers")
     t = horizon_days / TRADING_DAYS
+    n_win = len(daily) - horizon_days + 1
+    if len(daily) < MIN_RETURNS or n_win < 30 * horizon_days:
+        return TailCheck(side, moneyness, horizon_days, None, None, None, None, float("nan"),
+                         None, None, "INSUFFICIENT_HISTORY", "Not enough history to judge this tail.",
+                         max(n_win, 0), max(n_win, 0) / horizon_days)
     rv = realized_vol(daily)
     m_rv = _model_prob(side, moneyness, t, r, q, rv)
-    m_iv = _model_prob(side, moneyness, t, r, q, iv) if iv is not None else None
-    # Overlapping h-day log returns.
+    m_iv = _model_prob(side, moneyness, t, r, q, iv) if (_num(iv) and iv > 0) else None
+    # Remove the history's own drift and use the model's (review, E4): otherwise a strong past
+    # trend reads as a fat tail on one side and hides it on the other.
+    mean = sum(daily) / len(daily)
+    model_drift = (r - q - 0.5 * rv * rv) / TRADING_DAYS
     cum = [0.0]
     for x in daily:
-        cum.append(cum[-1] + x)
-    windows = [cum[i + horizon_days] - cum[i] for i in range(len(daily) - horizon_days + 1)]
-    n_win = len(windows)
-    n_eff = n_win / horizon_days
-    if len(daily) < MIN_RETURNS or n_eff < 30:
-        return TailCheck(side, moneyness, horizon_days, None, None, None, m_iv, m_rv, None, None,
-                         "INSUFFICIENT_HISTORY", "Not enough history to judge this tail.",
-                         n_win, n_eff)
+        cum.append(cum[-1] + x - mean + model_drift)
+    windows = [cum[i + horizon_days] - cum[i] for i in range(n_win)]
     cut = math.log(moneyness)
-    hits = sum(1 for w in windows if (w <= cut if side == "down" else w >= cut))
+    hit_series = [1 if (w <= cut if side == "down" else w >= cut) else 0 for w in windows]
+    hits = sum(hit_series)
     emp = hits / n_win
+    n_eff = _n_effective(hit_series, horizon_days)
     lo, hi = wilson(emp * n_eff, n_eff)
-    verdict, ratio_rv = _verdict(emp, lo, hi, m_rv)
-    ratio_iv = emp / m_iv if m_iv else None
+    verdict = _verdict(emp, lo, hi, m_rv)
+    ratio_rv = emp / m_rv if m_rv >= MODEL_FLOOR else None
+    ratio_iv = emp / m_iv if m_iv is not None and m_iv >= MODEL_FLOOR else None
+    days = "trading day" if horizon_days == 1 else "trading days"
     move = f"{abs(moneyness - 1) * 100:.0f}% {'drop' if side == 'down' else 'rise'}"
-    if verdict == "UNDERSTATES":
-        plain = (f"At matched volatility the model understates a {move} in {horizon_days} trading "
-                 f"days by x{ratio_rv:.1f} (history {emp:.2%}, model {m_rv:.2%}).")
+    span = f"a {move} in {horizon_days} {days}"
+    caveat = ("This can come from volatility that changes over time or from fat tails; "
+              "this check does not separate them.")
+    if verdict == "UNDERSTATES" and ratio_rv is None:
+        plain = (f"Over this history, {span} happened {hits} times in {n_win} windows; a "
+                 f"constant-volatility Black-Scholes model gives it essentially zero probability. "
+                 + caveat)
+    elif verdict == "UNDERSTATES":
+        shown = (f">x{RATIO_DISPLAY_CAP:.0f}" if ratio_rv > RATIO_DISPLAY_CAP
+                 else f"x{ratio_rv:.1f}")
+        plain = (f"Over this history, {span} happened {shown} as often as a constant-volatility "
+                 f"Black-Scholes model at the history's average volatility predicts (history "
+                 f"{emp:.2%}, model {m_rv:.2%}). " + caveat)
     elif verdict == "OVERSTATES":
-        plain = (f"At matched volatility the model overstates a {move} in {horizon_days} trading "
-                 f"days (history {emp:.2%}, model {m_rv:.2%}).")
+        plain = (f"Over this history, {span} happened less often than a constant-volatility "
+                 f"Black-Scholes model predicts (history {emp:.2%}, model {m_rv:.2%}).")
     else:
-        plain = (f"History is consistent with the model for a {move} in {horizon_days} trading "
-                 f"days (history {emp:.2%}, 95% {lo:.2%}-{hi:.2%}; model {m_rv:.2%}).")
+        plain = (f"History shows no clear difference from the model for {span} (history "
+                 f"{emp:.2%}, 95% {lo:.2%}-{hi:.2%}; model {m_rv:.2%}). Absence of evidence is "
+                 f"not proof of a thin tail.")
     return TailCheck(side, moneyness, horizon_days, emp, lo, hi, m_iv, m_rv, ratio_iv, ratio_rv,
                      verdict, plain, n_win, n_eff)
 
