@@ -23,8 +23,12 @@ Two model probabilities are shown, because they answer different questions:
 
 The interval: overlapping windows are not independent, and volatility clusters, so the
 effective sample size comes from a Newey-West (Bartlett) long-run variance of the 0/1 hit series
-with lag max(h, 20). The estimation error in realized volatility itself is not carried into the
-interval. At long horizons the check has little power: "no clear difference" is not proof of
+with lag max(h, 20), capped at n / h (with few, rare hits Newey-West underestimates the
+long-run variance of overlapping windows, and the cap keeps the 21-day interval honest: review,
+E4). When volatility clusters strongly, the 1-day interval is narrower than its stated 95% (it
+missed about 20% of the time in a GARCH(1,1) simulation); the verdict there is still fair,
+because the unconditional tail really is heavier. The estimation error in realized volatility
+itself is not carried into the interval. At long horizons the check has little power: "no clear difference" is not proof of
 a thin tail. Horizons are trading days, t = h / 252 (option IVs quoted on a 365-day year differ
 by about 1% at 30 days).
 
@@ -110,7 +114,7 @@ class TailCheck:
     empirical_low: Optional[float]
     empirical_high: Optional[float]
     model_at_iv: Optional[float]
-    model_at_realized: float
+    model_at_realized: Optional[float]
     ratio_at_iv: Optional[float]    # empirical / model
     ratio_at_realized: Optional[float]
     verdict: str                    # UNDERSTATES | CONSISTENT | OVERSTATES | INSUFFICIENT_HISTORY
@@ -153,7 +157,14 @@ def _n_effective(hits: Sequence[int], horizon_days: int) -> float:
         lrv += 2 * (1 - k / (lag + 1)) * gk
     if lrv <= 0:
         return n / horizon_days
-    return n * gamma0 / lrv
+    return min(n / horizon_days, n * gamma0 / lrv)
+
+
+def recentred(daily: Sequence[float], r: float, q: float, rv: float) -> List[float]:
+    """Daily returns with the history's mean replaced by the model's drift (r - q - rv^2/2)/252."""
+    mean = sum(daily) / len(daily)
+    model_drift = (r - q - 0.5 * rv * rv) / TRADING_DAYS
+    return [x - mean + model_drift for x in daily]
 
 
 def _verdict(emp: float, lo: float, hi: float, model: float) -> str:
@@ -180,7 +191,7 @@ def tail_check(daily: Sequence[float], side: str, moneyness: float, horizon_days
     t = horizon_days / TRADING_DAYS
     n_win = len(daily) - horizon_days + 1
     if len(daily) < MIN_RETURNS or n_win < 30 * horizon_days:
-        return TailCheck(side, moneyness, horizon_days, None, None, None, None, float("nan"),
+        return TailCheck(side, moneyness, horizon_days, None, None, None, None, None,
                          None, None, "INSUFFICIENT_HISTORY", "Not enough history to judge this tail.",
                          max(n_win, 0), max(n_win, 0) / horizon_days)
     rv = realized_vol(daily)
@@ -188,11 +199,9 @@ def tail_check(daily: Sequence[float], side: str, moneyness: float, horizon_days
     m_iv = _model_prob(side, moneyness, t, r, q, iv) if (_num(iv) and iv > 0) else None
     # Remove the history's own drift and use the model's (review, E4): otherwise a strong past
     # trend reads as a fat tail on one side and hides it on the other.
-    mean = sum(daily) / len(daily)
-    model_drift = (r - q - 0.5 * rv * rv) / TRADING_DAYS
     cum = [0.0]
-    for x in daily:
-        cum.append(cum[-1] + x - mean + model_drift)
+    for x in recentred(daily, r, q, rv):
+        cum.append(cum[-1] + x)
     windows = [cum[i + horizon_days] - cum[i] for i in range(n_win)]
     cut = math.log(moneyness)
     hit_series = [1 if (w <= cut if side == "down" else w >= cut) else 0 for w in windows]
@@ -209,7 +218,7 @@ def tail_check(daily: Sequence[float], side: str, moneyness: float, horizon_days
     caveat = ("This can come from volatility that changes over time or from fat tails; "
               "this check does not separate them.")
     if verdict == "UNDERSTATES" and ratio_rv is None:
-        plain = (f"Over this history, {span} happened {hits} times in {n_win} windows; a "
+        plain = (f"Over this history, {span} happened {hits} {'time' if hits == 1 else 'times'} in {n_win} windows; a "
                  f"constant-volatility Black-Scholes model gives it essentially zero probability. "
                  + caveat)
     elif verdict == "UNDERSTATES":
@@ -242,4 +251,4 @@ def model_risk(closes: Sequence[float], strikes: Sequence[Tuple[str, float, Opti
 
 
 __all__ = ["MODEL_ID", "MODEL_VERSION", "ModelRiskReport", "TailCheck", "excess_kurtosis",
-           "log_returns", "model_risk", "realized_vol", "tail_check", "wilson"]
+           "log_returns", "model_risk", "realized_vol", "recentred", "tail_check", "wilson"]

@@ -133,6 +133,23 @@ class TailVerdicts(unittest.TestCase):
                     == "UNDERSTATES" for s in range(60))
         self.assertLessEqual(flags, 4)
 
+    def test_deep_21_day_put_strike_false_alarms_bounded(self):
+        """Review E4 round 2: uncapped Newey-West flagged 16% at 0.85 / 21 days."""
+        flags = sum(M.tail_check(lognormal_returns(2520, seed=s), "down", 0.85, 21).verdict
+                    != "CONSISTENT" for s in range(3000, 3100))
+        self.assertLessEqual(flags, 8)
+
+    def test_recentring_uses_the_model_drift_exactly(self):
+        daily = lognormal_returns(1000)
+        r, q, h = 0.05, 0.01, 21
+        rv = M.realized_vol(daily)
+        rc = M.recentred(daily, r, q, rv)
+        windows = [sum(rc[i:i + h]) for i in range(len(rc) - h + 1)]
+        # Daily mean is exact; the window mean equals h times it up to edge effects, so check daily.
+        self.assertAlmostEqual(sum(rc) / len(rc), (r - q - 0.5 * rv * rv) / 252, places=14)
+        self.assertAlmostEqual(sum(windows) / len(windows), h * (r - q - 0.5 * rv * rv) / 252,
+                               delta=2e-3)
+
     def test_volatility_clustering_is_named_as_a_possible_cause(self):
         tc = M.tail_check(garch_returns(5000, seed=3), "down", 0.96, 1)
         self.assertEqual(tc.verdict, "UNDERSTATES")      # GARCH, normal shocks: clustering only
@@ -191,6 +208,7 @@ class Report(unittest.TestCase):
         tc = M.tail_check(lognormal_returns(300), "down", 0.9, 21)   # n_eff = 13.3 < 30
         self.assertEqual(tc.verdict, "INSUFFICIENT_HISTORY")
         self.assertIsNone(tc.empirical)
+        self.assertIsNone(tc.model_at_realized)                     # JSON-safe, not NaN
         tc = M.tail_check(lognormal_returns(100), "down", 0.96, 1)   # below MIN_RETURNS
         self.assertEqual(tc.verdict, "INSUFFICIENT_HISTORY")
         for short in ([], [0.01]):                                    # no ZeroDivisionError
