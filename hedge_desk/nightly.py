@@ -282,8 +282,11 @@ def run_nightly(
             except (TypeError, ValueError):
                 rate = 0.0
             from hedge_desk.premium_score import atm_benchmark_from_report
+            # E5: the closes already fetched above feed the reference model block (no new call).
+            closes = [float(c) for _, c in sorted((underlying_closes.get(cs) or {}).items())]
             chain_results[cs] = rank_chain_income(
-                chain, rv_annual, rate, None, atm_benchmark_from_report({"vix_regime": vix}, cs))
+                chain, rv_annual, rate, None, atm_benchmark_from_report({"vix_regime": vix}, cs),
+                closes or None)
 
     # Paper Outcome Ledger (GP brief 2026-11-20): record eligible candidates,
     # settle expired ones on the REAL expiry close. No new API calls; paper only.
