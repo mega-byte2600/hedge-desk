@@ -273,9 +273,17 @@ def build_macro_candidate_feed(
     if isinstance(rates, dict) and rates.get("mode") == "REAL_FRED_RATES":
         src = rates.get("data_source", "fred")
         _add("macro-rates-desk", "FEDFUNDS", "Fed funds effective rate",
-             rates.get("fed_funds_effective_rate"), rates.get("as_of"), src, "FEDFUNDS")
+             rates.get("fed_funds_effective_rate"),
+             rates.get("fed_funds_latest_date") or rates.get("as_of"),
+             src, "FEDFUNDS")
         _add("macro-rates-desk", "DGS10", "10Y Treasury yield",
-             rates.get("treasury_10y_yield"), rates.get("as_of"), src, "DGS10")
+             # F5: the module writes "treasury_10y", never
+             # "treasury_10y_yield" — the old key silently dropped the
+             # DGS10 candidate. Fall back to the legacy key so archived
+             # reports still map.
+             rates.get("treasury_10y") or rates.get("treasury_10y_yield"),
+             rates.get("treasury_10y_date") or rates.get("as_of"),
+             src, "DGS10")
     definition = "REAL_FRED_MACRO_OBSERVATIONS" if candidates else "FRED_SECTIONS_BLOCKED"
     feed = {
         "schema_version": _MACRO_SCHEMA,

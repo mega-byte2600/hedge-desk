@@ -329,10 +329,14 @@ def macro_panel(vix: dict, rates: dict, oil: dict, macro: dict) -> str:
             pass
     if rates.get("mode") == "REAL_FRED_RATES":
         cells.append(("Fed funds %", str(rates.get("fed_funds_effective_rate", "-")), "FRED"))
-        if rates.get("treasury_10y_yield"):
-            cells.append(("10Y Treasury %", str(rates["treasury_10y_yield"]), "FRED"))
-        if rates.get("spread_10y_2y_points"):
-            cells.append(("10Y-2Y bp", str(rates["spread_10y_2y_points"]), "FRED"))
+        # F5: the module writes "treasury_10y" / "spread_10y_2y_bp"; the old
+        # "treasury_10y_yield" key never existed, so the 10Y cell was silently
+        # dropped. Legacy keys kept as fallback for archived reports.
+        if rates.get("treasury_10y") or rates.get("treasury_10y_yield"):
+            cells.append(("10Y Treasury %", str(rates.get("treasury_10y") or rates["treasury_10y_yield"]), "FRED"))
+        spread_bp = rates.get("spread_10y_2y_bp") or rates.get("spread_10y_2y_points")
+        if spread_bp:
+            cells.append(("10Y-2Y bp", str(spread_bp), "FRED"))
     if oil.get("mode") == "REAL_YAHOO_WTI" and oil.get("last_close") is not None:
         try:
             cells.append(("WTI oil $", f"{float(oil['last_close']):.1f}", "Yahoo"))

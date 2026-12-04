@@ -7,7 +7,7 @@ and data health reports RED with named sources.
 """
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -53,7 +53,7 @@ def _incident_report():
 # --- data_quality: the false OK ------------------------------------------------
 
 def test_quality_flags_per_symbol_blocked_chain_as_down_not_present():
-    q = quality_report(_incident_report())
+    q = quality_report(_incident_report(), as_of=date(2026, 11, 20))
     by_source = {a["source"]: a for a in q["alerts"]}
     assert by_source["Options/Cboe"]["severity"] == SEV_DOWN
     assert "SPY" in by_source["Options/Cboe"]["detail"]
@@ -63,14 +63,14 @@ def test_quality_flags_per_symbol_blocked_chain_as_down_not_present():
 
 
 def test_quality_names_quarantined_eod_symbols():
-    q = quality_report(_incident_report())
+    q = quality_report(_incident_report(), as_of=date(2026, 11, 20))
     eod = {a["source"]: a for a in q["alerts"]}["EOD"]
     assert eod["severity"] == SEV_DOWN
     assert "LYFT(TRANSPORT_FAILED)" in eod["detail"]
 
 
 def test_quality_per_symbol_all_live_is_ok():
-    q = quality_report(_healthy_report())
+    q = quality_report(_healthy_report(), as_of=date(2026, 11, 20))
     assert q["overall"] == SEV_OK, q["summary"]
 
 

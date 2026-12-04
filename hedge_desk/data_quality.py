@@ -22,7 +22,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Dict, List
 
-QUALITY_VERSION = "hedge-desk-data-quality-1.1.0"
+QUALITY_VERSION = "hedge-desk-data-quality-1.2.0"
 
 # Severity levels, ordered by urgency.
 SEV_OK = "OK"
@@ -47,9 +47,16 @@ def _alert(
 
 
 def _check_fred_section(
-    section: Dict, name: str, label: str
+    section: Dict, name: str, label: str, check_date: date | None = None
 ) -> Dict[str, str]:
-    """Check a FRED-backed section (macro_environment, rates_environment)."""
+    """Check a FRED-backed section (macro_environment, rates_environment).
+
+    F9: a section is OK only when it is present, unblocked, AND its data
+    date is verifiable and fresh — certifying the mode label alone let a
+    section dated tomorrow (F4) or days stale pass as current. A missing or
+    unparseable ``as_of``, a future-dated ``as_of``, or data more than four
+    calendar days old (past a long weekend) is STALE.
+    """
     if not section:
         return _alert(
             label, SEV_MISSING,
@@ -66,8 +73,32 @@ def _check_fred_section(
             f"Reason: {reason}. FRED CSV hangs on this network; "
             "set FRED_API_KEY for the official JSON API fallback.",
         )
-    # OK: has real observations.
+    # OK only with a verifiable, fresh data date.
     as_of = section.get("as_of", "unknown")
+    try:
+        as_of_date = date.fromisoformat(str(as_of))
+    except ValueError:
+        return _alert(
+            label, SEV_STALE,
+            f"{label} as_of {as_of!r} is not a date — freshness unverifiable",
+            "The section reports no usable data date; treat it as stale "
+            "until the batch stamps one.",
+        )
+    today = check_date or date.today()
+    if as_of_date > today:
+        return _alert(
+            label, SEV_STALE,
+            f"{label} as_of {as_of} is in the future (check date {today})",
+            "A future-dated section means the run stamped the wall clock "
+            "instead of the data date; do not trust it as current.",
+        )
+    if (today - as_of_date).days > 4:
+        return _alert(
+            label, SEV_STALE,
+            f"{label} stale: data as of {as_of}, check date {today}",
+            "Data is more than four calendar days old — past a long "
+            "weekend. The batch has not refreshed this section.",
+        )
     return _alert(
         label, SEV_OK,
         f"{label} current as of {as_of}",
@@ -165,6 +196,7 @@ def quality_report(report: Dict, as_of: date | None = None) -> Dict[str, object]
     OK sources are listed quietly.
     """
     check_date = (as_of or date.today()).isoformat()
+    check_day = date.fromisoformat(check_date)
     alerts: List[Dict[str, str]] = []
 
     # FRED-backed sections (the ones that failed on 2026-09-26).
@@ -173,6 +205,7 @@ def quality_report(report: Dict, as_of: date | None = None) -> Dict[str, object]
             report.get("macro_environment", {}),
             "macro_environment",
             "Macro/FRED",
+            check_day,
         )
     )
     alerts.append(
@@ -180,6 +213,7 @@ def quality_report(report: Dict, as_of: date | None = None) -> Dict[str, object]
             report.get("rates_environment", {}),
             "rates_environment",
             "Rates/FRED",
+            check_day,
         )
     )
 

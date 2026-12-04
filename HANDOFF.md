@@ -1,47 +1,75 @@
-# Toby handoff — Desk coverage, SEC, Carpe DATA
+# Handoff — rates_desk.py F1–F9 closure (Sentry W48 autopsy)
 
-Branch: `toby/desk6-all-desk-coverage`
+Branch: `toby/friday-rates-desk-f1-f9-2026-12-04`
+Base: main @ a628eef
+Scope: Monday 2026-11-30 plan fallback target — Build 1 (purged harness)
+still awaits the user's consolidated green-light, so Friday built the
+fallback: closing the rates-desk findings F1–F9, open since Nov 18.
 
-## Changes
+## What changed
 
-- Desk 5 now has a read-only, cached SEC EDGAR submissions path for approved watchlist issuers, issuer filing links, honest loading/blocked/unmapped states, and a filing-backed one-cohort depreciation sensitivity using `Decimal`.
-- The scenario records the exact SEC filing URL and note, distinguishes reported useful-life from a user-entered shorter-life sensitivity, and explicitly avoids claiming an accounting error, a universal Burry formula, cumulative cohorts, replacement capex, DCF, or a short signal.
-- The existing 48-hour Desk 5 task now prioritizes Burry's official Cassandra Unchained posts. Reddit is a lead channel only; claims require authentication and primary-source corroboration.
-- Desk 6 Carpe DATA now includes paced GDELT conflict/shipping media leads, labeled uncorroborated, alongside the existing official weather, hazard, commodity, and positioning feeds. Its board shows live provider states and blocks futures rankings until curve, basis, roll, fees, and contract-spec inputs exist.
-- The mobile Research Desk view now names and routes Desks 5–7 accurately. Removed false generic “Active” and stale “Coming soon” claims. Desk 7 identifies a dated indicator snapshot and warns after two days that it may be stale.
-- Added a seven-desk coverage audit, route/copy/freshness regression checks, and included the new CSS file in the deployment asset allowlist.
+- `hedge_desk/rates_desk.py` (schema `hedge-desk-rates-desk-1.1.0`)
+  - F1: `fed_funds_change_over_window` is now signed (`+0.25` / `-0.25` /
+    `0.00`), with `fed_funds_baseline_date`, `fed_funds_baseline_rate`,
+    `fed_funds_change_pp`, `fed_funds_change_unit: "percentage_points"`.
+  - F2: fetches DFEDTARU/DFEDTARL (best-effort); reports target range,
+    target change, and `policy_move_over_window` (HIKE / CUT / NO_CHANGE /
+    UNKNOWN). A DFF move alone is no longer presentable as a policy move.
+  - F3: units pinned — `spread_10y_2y_bp` (canonical, `basis_points`;
+    `spread_10y_2y_points` kept as a deprecated alias), `curve_slope` now
+    a ratio per year (percents / 100 before the `rates_futures` call, per
+    its ratios contract), `curve_slope_unit: "ratio_per_year"`. NOTE: the
+    live `curve_slope` value changes scale (e.g. 0.035000 → 0.000350);
+    `curve_shape` is unchanged (sign only).
+  - F6: `data_source` is the route that actually served the series
+    (skill-CLI / keyed JSON API / public CSV / cache), recorded per series
+    in `fred_routes`; cache entries now store their route.
+  - F7: DFF vs EFFR cross-check on the latest common date
+    (`dff_effr_cross_check`, `dff_effr_difference_pp`, 0.05pp tolerance);
+    `spread_dates_matched` + `spread_date_warning` when 2y/10y dates
+    differ; dead `_lookback_dates` removed.
+- `hedge_desk/nightly.py` (F4): `rates_environment` now called with
+  `as_of=trading_day` (market time), never the wall clock.
+- `hedge_desk/candidates.py` + `scripts/build_plotly_dashboard.py` (F5):
+  read the real `treasury_10y` key (legacy key kept as fallback for
+  archived reports); candidate dates now use each series' own date.
+- `hedge_desk/am_demo.py` (F7): fed-funds change renders as `+0.25 pp`
+  with its baseline date, not `0.25%`; spread reads the bp key.
+- `hedge_desk/data_quality.py` (F9, version 1.2.0): `_check_fred_section`
+  now validates `as_of` — missing/unparseable, future-dated, or >4
+  calendar days old is STALE, not OK.
 
-## Verification performed
+## What was verified
 
-- Passed: `test_burry_sensitivity.py` (3), `test_short_research_board.py` (6), `test_market_context.py` (3), `test_public_signal_feeds.py` (7), `test_data_integrations.py` (103), `test_desk_coverage_copy.py` (3), `test_desk7_indicators.py` (9), `test_copy_quality.py` (1), `test_public_web_surface.py` (24), `test_web_page_guards.py` (24), and `test_iphone_preview_surface.py` (1).
-- Passed: browser JavaScript syntax check (`node --check` on an `.mjs` copy), Python compile check, `git diff --check`.
-- The complete legacy suite cannot be imported in this environment because `plotly` is not installed (`tests/test_dashboard_build.py`). Do not represent the whole suite as passing.
-- SEC handling is implemented and unit-tested, but a live watchlist fetch and the production `/api/short-research` response have not been verified from this branch. The prior Desk 5 handoff recorded a direct EDGAR timeout from this workspace. After merge/deploy, confirm that the per-symbol statuses move from `LOADING` to `LIVE` in Render logs/board; until then, do not tell the GP that production SEC is fixed.
-- No live browser visual inspection was completed in this environment. `test_iphone_preview_surface.py` checks the packaged mobile preview contract; the narrow-screen visual check remains for the independent reviewer.
+- Full suite: **1,409 passed, 51 subtests passed, 0 failed** (68s).
+  New tests: 11 in `tests/test_rates_desk.py` (signed change, baseline,
+  target HIKE/CUT/UNKNOWN, DFF/EFFR agree/disagree, spread vintage flag,
+  pinned units, as_of), 4 in `tests/test_data_quality.py` (F9),
+  1 in `tests/test_desk_feeds.py` (DGS10 candidate restored), 1 in
+  `tests/test_am_demo.py` (pp suffix + baseline date).
+- One pre-existing test needed a fix, not a weakening:
+  `tests/test_data_health.py` called `quality_report` without `as_of`
+  against a fixture pinned to 2026-11-20, so the new F9 rule correctly
+  flagged it stale against the real today (Dec 4). The test now passes
+  the fixture's fixed date, per the repo's fixed-clock discipline.
+- Live check (real FRED via skill CLI, as_of 2026-12-03): DFF 3.89,
+  target 3.75–4.00, policy NO_CHANGE, DFF/EFFR AGREE (0.00), 2Y 4.86 /
+  10Y 5.07, spread 21bp, slope 0.000263 ratio/yr — all corroborate the
+  Dec 3 research package (10Y 5.07%). `data_source` honestly reports
+  `fred-skill-cli-json-api`.
+- Dashboard `macro_panel` renders the 10Y cell and spread with the new
+  keys (verified directly; the old keys rendered neither).
 
-## Independent review checks before merge
+## Reviewer must check before merge
 
-1. Confirm current production environment provides `MARKET_DATA_USER_AGENT` with an identifiable contact as expected by SEC access policy; check Render logs and actual SEC per-symbol status after deployment.
-2. Review SEC response latency, CIK mapping, and whether all configured symbols receive filings; unsupported mappings must remain explicit.
-3. Review the depreciation formula, assumptions, and UI language independently. It is a sensitivity, not Burry's private model and not accounting advice.
-4. Verify GDELT pacing and fail-closed behavior under 429s; headlines must remain uncorroborated leads.
-5. Inspect Desk 5/6 responsive layouts and the Desk 7 stale snapshot warning on a narrow iPhone viewport.
-6. Confirm Desk 6 remains blocked from candidate ranking until all matched futures and cost inputs are supplied.
-
-No production deployment or merge is performed from this branch.
-
----
-## Batch refresh: commit the Paper Outcome Ledger (2026-11-20)
-From PR #178 on, the nightly writes `artifacts/premium-ledger.jsonl`, the
-append-only paper track record of the premium score. It is **not** ignored by
-git. `scripts/run_nightly_batch.sh` stages it after each run.
-
-**Batch committers (Toby lane):** add it to every "Batch refresh" commit
-alongside `am-demo.html`, `am-report-latest.json` and the dated report:
-
-    git add artifacts/premium-ledger.jsonl
-
-Safety net: each dated `am-report-YYYY-MM-DD.json` also carries that night's
-appended ledger rows (`premium_ledger.appended_rows`), so
-`hedge_desk.premium_ledger.rebuild_from_reports` can rebuild the full ledger
-from committed reports if the `.jsonl` is ever lost.
+1. The `curve_slope` scale change (percent/yr → ratio/yr) is intended
+   and labeled, but confirm no downstream reader divides it by 100
+   again. `grep curve_slope` shows only `rates_desk` + tests.
+2. `policy_move_over_window` derives HIKE/CUT from the DFEDTARU upper
+   limit only — confirm that matches the desk's definition of a policy
+   move (it is the target-range move, not the EFFR drift).
+3. The 4-calendar-day STALE tolerance in `_check_fred_section`: Friday
+   data checked Tuesday is OK; anything older is STALE. Confirm the
+   tolerance fits the nightly cadence.
+4. No RoR touched; no trades; paper-only. No main writes from this
+   branch — review + merge stay with Sol / the push lane.

@@ -208,10 +208,13 @@ def run_nightly(
                                   chain_transport)] = ("chain", cs)
             else:
                 futures[ex.submit(_safe, real_chain_income, cs, cutoff)] = ("chain", cs)
+        # F4: pass the run's data date (the market trading day) as as_of so
+        # the rates section is dated to the close it reports, never to the
+        # wall clock — the 20:54 PT run lands after midnight UTC.
         if rates_transport:
-            futures[ex.submit(_safe, rates_environment, transport=rates_transport)] = ("rates", None)
+            futures[ex.submit(_safe, rates_environment, as_of=trading_day, transport=rates_transport)] = ("rates", None)
         else:
-            futures[ex.submit(_safe, rates_environment)] = ("rates", None)
+            futures[ex.submit(_safe, rates_environment, as_of=trading_day)] = ("rates", None)
         if vix_transport:
             futures[ex.submit(_safe, vix_regime, cutoff, vix_transport)] = ("vix", None)
         else:

@@ -128,6 +128,31 @@ class MacroFeedTests(unittest.TestCase):
                 self.assertFalse(c["trade_authorized"])
             self.assertIn("4.20%", feed["candidates"][0]["method"])
 
+    def test_rates_section_maps_dgs10_from_treasury_10y_key(self):
+        # F5 regression: the module writes "treasury_10y"; the old
+        # "treasury_10y_yield" read silently dropped the DGS10 candidate.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = _write_report(
+                tmp,
+                rates_environment={
+                    "mode": "REAL_FRED_RATES",
+                    "data_source": "fred-public-csv-http-200",
+                    "fed_funds_effective_rate": "3.88",
+                    "fed_funds_latest_date": "2026-09-17",
+                    "as_of": "2026-09-17",
+                    "treasury_10y": "4.94",
+                    "treasury_10y_date": "2026-09-17",
+                },
+            )
+            feed = build_macro_candidate_feed(path)
+            symbols = [c["symbol"] for c in feed["candidates"]]
+            self.assertEqual(symbols, ["FEDFUNDS", "DGS10"])
+            dgs10 = next(
+                c for c in feed["candidates"] if c["symbol"] == "DGS10"
+            )
+            self.assertIn("4.94%", dgs10["method"])
+            self.assertIn("2026-09-17", dgs10["method"])
+
     def test_blocked_macro_yields_empty_feed_with_reason(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = _write_report(tmp, macro_environment={"mode": "BLOCKED"})

@@ -2,7 +2,7 @@
 
 import unittest
 
-from hedge_desk.am_demo import _csp_block, _csp_top_pick
+from hedge_desk.am_demo import _csp_block, _csp_top_pick, _rates_block
 
 
 class AmDemoRenderTests(unittest.TestCase):
@@ -68,6 +68,29 @@ class AmDemoRenderTests(unittest.TestCase):
         top = _csp_top_pick(csp)
         self.assertIn("<strong>Top fit: AAL</strong>", top)
         self.assertIn("1.39%", top)
+
+    def test_rates_block_renders_change_in_pp_with_baseline_date(self):
+        # F7: the fed-funds change is in percentage points, not percent —
+        # "+0.25%" misstates the unit. The baseline date must be shown so
+        # the change is dated and attributable.
+        rates = {
+            "mode": "REAL_FRED_RATES",
+            "fed_funds_effective_rate": "3.88",
+            "fed_funds_latest_date": "2026-09-17",
+            "fed_funds_change_over_window": "+0.25",
+            "fed_funds_baseline_date": "2026-07-01",
+            "treasury_2y": "4.67",
+            "treasury_2y_date": "2026-09-17",
+            "treasury_10y": "4.94",
+            "treasury_10y_date": "2026-09-17",
+            "spread_10y_2y_bp": "27.00",
+            "curve_shape": "UPWARD_SLOPING",
+        }
+        html = _rates_block(rates)
+        self.assertIn("+0.25 pp", html)
+        self.assertNotIn("+0.25%", html)
+        self.assertIn("2026-07-01", html)
+        self.assertIn("27.00bp", html)
 
 
 if __name__ == "__main__":

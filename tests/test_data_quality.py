@@ -88,6 +88,52 @@ class QualityReportTests(unittest.TestCase):
         # MISSING (3) outranks DOWN (2).
         self.assertEqual(q["overall"], SEV_MISSING)
 
+    # F9: the freshness gate certifies the data date, not the mode label.
+    def test_fred_section_old_data_is_stale(self):
+        r = _base_report()
+        r["rates_environment"] = {
+            "mode": "REAL_FRED_RATES",
+            "as_of": "2026-09-20",  # six days before the check date
+        }
+        q = quality_report(r, as_of=date(2026, 9, 26))
+        loud = {a["source"]: a for a in q["loud_alerts"]}
+        self.assertEqual(loud["Rates/FRED"]["severity"], SEV_STALE)
+        self.assertIn("2026-09-20", loud["Rates/FRED"]["message"])
+
+    def test_fred_section_future_dated_is_stale(self):
+        # The F4 symptom (wall-clock dating): as_of after the check date.
+        r = _base_report()
+        r["rates_environment"] = {
+            "mode": "REAL_FRED_RATES",
+            "as_of": "2026-09-27",
+        }
+        q = quality_report(r, as_of=date(2026, 9, 26))
+        loud = {a["source"]: a for a in q["loud_alerts"]}
+        self.assertEqual(loud["Rates/FRED"]["severity"], SEV_STALE)
+        self.assertIn("future", loud["Rates/FRED"]["message"])
+
+    def test_fred_section_missing_as_of_is_stale(self):
+        r = _base_report()
+        r["rates_environment"] = {"mode": "REAL_FRED_RATES"}
+        q = quality_report(r, as_of=date(2026, 9, 26))
+        loud = {a["source"]: a for a in q["loud_alerts"]}
+        self.assertEqual(loud["Rates/FRED"]["severity"], SEV_STALE)
+
+    def test_fred_section_within_long_weekend_is_ok(self):
+        # Four calendar days old (e.g. Friday data checked Tuesday) is fresh
+        # enough; five is not.
+        r = _base_report()
+        r["rates_environment"] = {
+            "mode": "REAL_FRED_RATES",
+            "as_of": "2026-09-22",
+        }
+        r["macro_environment"] = {
+            "mode": "REAL_FRED_MACRO",
+            "as_of": "2026-09-22",
+        }
+        q = quality_report(r, as_of=date(2026, 9, 26))
+        self.assertEqual(q["overall"], SEV_OK)
+
 
 if __name__ == "__main__":
     unittest.main()
