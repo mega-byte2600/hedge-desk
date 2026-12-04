@@ -88,17 +88,43 @@ def _psor(a, b, c, d, lower, x0, omega=1.2, tol=1e-10, max_iter=10_000) -> List[
 def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: float = 0.0,
           american: bool = False, n_space: int = 400, n_time: int = 400,
           width: float = 6.0, rannacher: int = 4) -> PdeResult:
-    """Price with the PDE. American exercise is supported for puts (and for calls with q > 0).
+    """Price with the PDE (European or American, call or put).
 
-    A European call is solved as the European put plus put-call parity: the call's far
-    boundary grows like S e^{-q tau}, and on a wide grid (long, high-vol) its central-difference
-    truncation costs ~0.5% (review, E2), while the put is accurate to ~1e-6.
+    Only the put is solved on the grid. The call's far boundary grows like S e^{-q tau}, and on a
+    wide grid (long, high-vol) its truncation costs ~0.5% (review, E2), while the put is accurate
+    to ~1e-6. So:
+    * a European call is the European put plus put-call parity;
+    * an American call uses the McDonald-Schroder (1998) symmetry
+      C(S, K, r, q) = P(K, S, q, r), with Greeks from homogeneity of degree one in (S, K).
+
+    ``rannacher`` is the number of implicit-Euler sub-steps that replace the first full step
+    (0 disables the start-up; 4 is the default).
     """
     bsm.price(s0, k, t, r, sigma, kind, q)            # same input validation as the closed form
     if t <= 0:
         raise ValueError("the PDE solve needs time to expiry > 0")
     if n_space < 50 or n_time < 20:
         raise ValueError("grid too coarse")
+    if isinstance(rannacher, bool) or not isinstance(rannacher, int) or not 0 <= rannacher <= 16:
+        raise ValueError("rannacher must be an int in [0, 16]")
+    if kind == "call" and american:
+        # C_A(S, K, r, q) = P_A(S'=K, K'=S, r'=q, q'=r). P is homogeneous of degree 1 in (S', K'),
+        # so dP/dK' = (P - S' dP/dS') / K' and K'^2 d2P/dK'^2 = S'^2 d2P/dS'^2.
+        pr = solve(k, s0, t, q, sigma, "put", r, True, n_space, n_time, width, rannacher)
+        delta = (pr.price - k * pr.delta) / s0
+        gamma = k * k * pr.gamma / (s0 * s0)
+        # Put exercises when S' <= S'*(K'=S0); by homogeneity the call exercises when
+        # S >= K * S0 / S'*.
+        bnd = tuple((tau, k * s0 / st if st and math.isfinite(st) else float("nan"))
+                    for tau, st in pr.boundary)
+        # Control variate: the accurate European call (parity path) plus the early-exercise
+        # premium measured on ONE grid (American minus European there), so the grid's own
+        # discretisation error cancels (re-review, E3).
+        euro = solve(s0, k, t, r, sigma, "call", q, False, n_space, n_time, width, rannacher)
+        premium = pr.early_exercise_premium
+        price = max(euro.price + premium, s0 - k)
+        return PdeResult("call", True, price, delta, gamma, pr.theta, euro.price,
+                         max(price - euro.price, 0.0), bnd, pr.grid)
     if kind == "call" and not american:
         p_res = solve(s0, k, t, r, sigma, "put", q, False, n_space, n_time, width, rannacher)
         fwd = s0 * math.exp(-q * t) - k * math.exp(-r * t)
@@ -130,8 +156,9 @@ def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
 
     def march(enforce: bool) -> Tuple[List[float], List[float], List[Tuple[float, float]]]:
         dt_full = t / n_time
-        steps = [dt_full / 4] * (4 if rannacher else 0) + [dt_full] * (n_time - (1 if rannacher else 0))
-        thetas = [1.0] * (4 if rannacher else 0) + [0.5] * (n_time - (1 if rannacher else 0))
+        m = int(rannacher)
+        steps = [dt_full / max(m, 1)] * m + [dt_full] * (n_time - (1 if m else 0))
+        thetas = [1.0] * m + [0.5] * (n_time - (1 if m else 0))
         v = payoff[:]
         prev = v[:]
         prev2 = v[:]

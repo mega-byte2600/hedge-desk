@@ -111,7 +111,7 @@ class AmericanPut(unittest.TestCase):
         for a, b in zip(stars, stars[1:]):
             self.assertLessEqual(b, a + 0.25 * step)
         # The end of the curve (tau = T, i.e. today) is the reported boundary, and it is right.
-        self.assertAlmostEqual(stars[-1], S_STAR_T1, delta=step)
+        self.assertAlmostEqual(stars[-1], S_STAR_T1, delta=0.25 * step)
         self.assertLess(stars[-1], stars[0])                     # not the near-expiry end
 
     def test_american_call_without_dividend_equals_european(self):
@@ -119,6 +119,31 @@ class AmericanPut(unittest.TestCase):
         euro = bsm.price(100, 100, 0.5, 0.05, 0.25, "call")
         self.assertAlmostEqual(res.price, euro, delta=3e-3)
         self.assertLess(res.early_exercise_premium, 3e-3)
+
+    def test_long_dated_american_call_without_dividend_has_no_premium(self):
+        """Re-review E3: the direct call grid let the S - K floor bind (premium 0.086)."""
+        res = P.solve(100, 100, 20.0, 0.04, 0.8, "call", american=True, n_space=300, n_time=300)
+        euro = bsm.price(100, 100, 20.0, 0.04, 0.8, "call")
+        self.assertLess(res.early_exercise_premium, 1e-3)
+        self.assertAlmostEqual(res.european_price, euro, delta=1e-3)
+        self.assertAlmostEqual(res.price, euro, delta=1e-3)
+
+    def test_american_call_greeks_and_boundary_by_symmetry(self):
+        args = (100, 100, 1.0, 0.03, 0.25)
+        q, h = 0.08, 0.5
+        res = P.solve(*args, "call", q, american=True, n_space=400, n_time=400)
+        up = P.solve(100 + h, *args[1:], "call", q, american=True, n_space=400, n_time=400).price
+        dn = P.solve(100 - h, *args[1:], "call", q, american=True, n_space=400, n_time=400).price
+        self.assertAlmostEqual(res.delta, (up - dn) / (2 * h), delta=2e-3)
+        self.assertAlmostEqual(res.gamma, (up - 2 * res.price + dn) / (h * h), delta=2e-3)
+        stars = [b[1] for b in res.boundary]
+        self.assertTrue(all(math.isfinite(x) and x > 100 for x in stars))   # call: above strike
+        self.assertGreaterEqual(stars[-1], stars[0])            # rises with time to expiry
+
+    def test_rannacher_argument_is_validated(self):
+        for bad in (True, 1.5, -1, 17):
+            with self.assertRaises(ValueError):
+                P.solve(100, 100, 0.5, 0.05, 0.2, "put", rannacher=bad)
 
     def test_american_call_with_dividend_matches_tree(self):
         args = (100, 100, 1.0, 0.03, 0.25, 0.08)
@@ -136,7 +161,7 @@ class AmericanPut(unittest.TestCase):
         self.assertEqual(a["basis"], "REFERENCE_ONLY_DELAYED_DATA")
         self.assertGreater(a["early_exercise_premium"], 0.3)
         step = S_STAR_T1 * (math.exp(2 * 6.0 * 0.2 / 300) - 1)
-        self.assertAlmostEqual(a["exercise_boundary_today"], S_STAR_T1, delta=step)
+        self.assertAlmostEqual(a["exercise_boundary_today"], S_STAR_T1, delta=0.25 * step)
         self.assertAlmostEqual(a["spot_above_boundary_pct"], (100 / S_STAR_T1 - 1) * 100,
                                delta=0.6)
 
