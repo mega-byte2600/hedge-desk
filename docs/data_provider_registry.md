@@ -23,6 +23,12 @@ runs deterministic fixtures and never depends on the live network.
 | `tiingo-eod` | Tiingo | no (key) | equities, EOD | key-gated fail-closed |
 | `twelve-data-eod` | Twelve Data | no (key) | equities, EOD | key-gated fail-closed |
 
+### Onboarded, shipping dark (not in `REGISTRY_BY_ID` until the GP enables it)
+
+| Provider id | Source | Keyless | Use | Status |
+|---|---|---|---|---|
+| `sec-xbrl-desk5` | SEC EDGAR XBRL company facts, `hedge_desk/data/sec_xbrl.py` | yes (declared User-Agent) | Desk 5 forensic signals (ADR-0010, D1) | Hermetic fixtures only. 403/429 stop; at most 10 req/s; schema-validated; last-known-good cache labelled STALE; point-in-time reads. Live check pending: this build environment's network does not allow data.sec.gov. The established `sec_companyfacts` client is unchanged. |
+
 ## Behavior guarantees
 
 - **Fail closed.** A missing/empty/malformed payload yields no invented value and
