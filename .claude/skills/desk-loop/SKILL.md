@@ -1,6 +1,6 @@
 ---
 name: desk-loop
-description: Orchestrates the #185 rollout one backlog item per iteration (docs/DESK_ROLLOUT_PLAN.md) - picks the next unblocked item, runs its skill sequence, gates it, requests independent review for model changes, and opens a PR. Use as /loop /desk-loop, or /desk-loop status.
+description: Orchestrates the issue-185 rollout one backlog item per iteration (docs/DESK_ROLLOUT_PLAN.md) - picks the next unblocked item, runs its skill sequence, gates it, requests independent review for model changes, and opens a PR. Use as /loop /desk-loop, or /desk-loop status.
 ---
 
 # desk-loop: one item, fully gated, per iteration
