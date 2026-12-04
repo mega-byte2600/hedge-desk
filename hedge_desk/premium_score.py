@@ -30,7 +30,7 @@ The score ranks research candidates; it never authorizes a trade.
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 SCHEMA_VERSION = "hedge-desk-premium-score-1.0.0"
 WEIGHTS = {"vol_edge": 0.30, "time_value": 0.25, "entry_window": 0.25, "strike_placement": 0.20}
@@ -194,9 +194,45 @@ def score_structure(structure: Dict[str, Any], spot: float,
     }
 
 
+def _model_block(structure: Dict[str, Any], spot: float, realized_vol_annual: Optional[float],
+                 rate: float, dividend_yield: float, closes: Optional[List[float]],
+                 atm_iv_benchmark: Optional[float] = None) -> Dict[str, Any]:
+    """Reference-only Black-Scholes block for the short leg (E5). It never changes the score."""
+    from hedge_desk.options.candidate_model import model_reference
+    occ = parse_occ(str(structure.get("contract_id", "")).split("--")[0])
+    if not occ:
+        return {"basis": "REFERENCE_ONLY_DELAYED_DATA", "reason": "SHORT_LEG_UNPARSEABLE",
+                "trade_authorized": False, "affects_score": False}
+    iv = structure.get("short_leg_iv")
+    try:
+        iv = float(iv) if iv is not None else None
+        dte = float(structure.get("days_to_expiration") or 0)
+    except (TypeError, ValueError):
+        iv, dte = None, 0.0
+    block = model_reference(spot, float(occ["strike"]), occ["type"] == "C", dte, iv, rate,
+                            dividend_yield, realized_vol_annual, closes, atm_iv_benchmark)
+    # A re-score without closes (Desk call, dashboard) keeps the nightly's history verdict
+    # instead of overwriting it with "0 available" (review, E5).
+    prior = (structure.get("model") or {}).get("model_risk") if isinstance(
+        structure.get("model"), dict) else None
+    if closes is None and isinstance(prior, dict) and prior.get("returns_available"):
+        block["model_risk"] = prior
+    return block
+
+
+def _safe_model_block(*args) -> Dict[str, Any]:
+    """The block must never break scoring, the nightly or the ledger."""
+    try:
+        return _model_block(*args)
+    except Exception as exc:  # noqa: BLE001 - reference output only; the score is unaffected
+        return {"basis": "REFERENCE_ONLY_DELAYED_DATA", "reason": "MODEL_ERROR",
+                "note": type(exc).__name__, "trade_authorized": False, "affects_score": False}
+
+
 def rank_chain_income(chain: Dict[str, Any], realized_vol_annual: Optional[float],
                       rate: float = 0.0, dividend_yield: Optional[float] = None,
-                      atm_iv_benchmark: Optional[float] = None) -> Dict[str, Any]:
+                      atm_iv_benchmark: Optional[float] = None,
+                      closes: Optional[List[float]] = None) -> Dict[str, Any]:
     """Annotate and re-rank a real_chain_income payload by premium score."""
     try:
         spot = (float(chain["underlying_bid"]) + float(chain["underlying_ask"])) / 2
@@ -210,6 +246,8 @@ def rank_chain_income(chain: Dict[str, Any], realized_vol_annual: Optional[float
         for s in chain.get(key) or []:
             r = dict(s)
             r["premium"] = score_structure(r, spot, realized_vol_annual, rate, dividend_yield, atm_iv_benchmark)
+            r["model"] = _safe_model_block(r, spot, realized_vol_annual, rate, dividend_yield,
+                                           closes, atm_iv_benchmark)
             rows.append(r)
         rows.sort(key=rank_key)
         if key in chain:

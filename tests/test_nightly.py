@@ -205,6 +205,21 @@ class NightlyTests(unittest.TestCase):
             self.assertEqual(report["market_context"]["status"], "LIVE")
             self.assertEqual(report["market_context"]["live_sources"], 5)
 
+    def test_closes_reach_the_model_block(self):
+        """E5 review: the nightly must pass the closes it already fetched into the ranking."""
+        import hedge_desk.premium_score as ps
+        seen = []
+        real = ps.rank_chain_income
+
+        def spy(*args, **kwargs):
+            seen.append(args[5] if len(args) > 5 else kwargs.get("closes"))
+            return real(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ps, "rank_chain_income", spy):
+            self._run(tmp)
+        self.assertTrue(seen, "rank_chain_income was not called")
+        self.assertTrue(seen[0] and all(isinstance(c, float) for c in seen[0]), seen[0])
+
     def test_report_is_verifiable(self):
         with tempfile.TemporaryDirectory() as tmp:
             report = self._run(tmp)
