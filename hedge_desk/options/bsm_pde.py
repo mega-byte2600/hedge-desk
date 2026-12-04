@@ -99,6 +99,11 @@ def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
 
     ``rannacher`` is the number of implicit-Euler sub-steps that replace the first full step
     (0 disables the start-up; 4 is the default).
+
+    Known limit (review, E3): for American options, theta converges slowly when spot is within
+    about 1-2% of the exercise boundary S* (dV/dt is not smooth as S* crosses a node; e.g. a put
+    at S=82 with S*=81.05 gives -0.169 at 400 nodes vs -0.190 by tree). Callers that show theta
+    near S* must label it approximate. Price, delta and gamma are unaffected.
     """
     bsm.price(s0, k, t, r, sigma, kind, q)            # same input validation as the closed form
     if t <= 0:
