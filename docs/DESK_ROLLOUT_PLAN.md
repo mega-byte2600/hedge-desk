@@ -21,3 +21,10 @@ Status values: `todo`, `review` (PR open), `done` (merged by the GP), `gp` (need
 | F3 | `desk5-short-case` pipeline: watchlist check → signals → evidence → thesis/counter → reference defined-risk put (E1) → ADR-0007 gate | F1, E1 | End-to-end test reaching INCOMPLETE or READY with reason codes; `trade_authorized` is always False | todo |
 | F4 | Desk 5 UI: signal table, filing links, counter-thesis prompts, reference put expression, completeness status | F3 | Web tests, screenshot, `/web-perf` | todo |
 | W1 | `method-watch` loop over the Cassandra Unchained RSS: new free methods become leads in `docs/research/desk5/method_leads.md` | — | Runs; no copied text; leads link the posts | todo |
+
+## C. Automation (ADR-0011, the GP's "both", 2026-12-04)
+| ID | Item | Depends | Acceptance | Status |
+|---|---|---|---|---|
+| P1 | Paper-auto wheel: every candidate passing all gates is entered in the append-only paper ledger at the executable bid less commissions, sized by the 2% rule; CSP ~30–45 DTE ~10% OTM; assignment becomes paper stock, then a covered call; settled on real closes only | E5 | Deterministic fixture tests (entry, settle, assignment, covered call, missing close stays open); every row `trade_authorized: False`; independent review | todo |
+| P2 | Evidence report: out-of-sample paper results net of costs with a 95% interval, against a naive mechanical baseline | P1 | Report with VERIFIED/VALIDATED labels; independent statistical review | todo |
+| L0 | The GP decides ADR-0011 Phase 2 (live-auto): the thresholds, broker access, charter change | P2 | **GP only.** No live-order code is written before this | gp |
