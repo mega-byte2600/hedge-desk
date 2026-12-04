@@ -87,13 +87,25 @@ def _psor(a, b, c, d, lower, x0, omega=1.2, tol=1e-10, max_iter=10_000) -> List[
 
 def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: float = 0.0,
           american: bool = False, n_space: int = 400, n_time: int = 400,
-          width: float = 6.0) -> PdeResult:
-    """Price with the PDE. American exercise is supported for puts (and for calls with q > 0)."""
+          width: float = 6.0, rannacher: int = 4) -> PdeResult:
+    """Price with the PDE. American exercise is supported for puts (and for calls with q > 0).
+
+    A European call is solved as the European put plus put-call parity: the call's far
+    boundary grows like S e^{-q tau}, and on a wide grid (long, high-vol) its central-difference
+    truncation costs ~0.5% (review, E2), while the put is accurate to ~1e-6.
+    """
     bsm.price(s0, k, t, r, sigma, kind, q)            # same input validation as the closed form
     if t <= 0:
         raise ValueError("the PDE solve needs time to expiry > 0")
     if n_space < 50 or n_time < 20:
         raise ValueError("grid too coarse")
+    if kind == "call" and not american:
+        p_res = solve(s0, k, t, r, sigma, "put", q, False, n_space, n_time, width, rannacher)
+        fwd = s0 * math.exp(-q * t) - k * math.exp(-r * t)
+        d_fwd_dt = q * s0 * math.exp(-q * t) - r * k * math.exp(-r * t)   # d/dt of the forward
+        return PdeResult("call", False, p_res.price + fwd, p_res.delta + math.exp(-q * t),
+                         p_res.gamma, p_res.theta + d_fwd_dt, p_res.european_price + fwd, 0.0,
+                         (), p_res.grid)
     put = kind == "put"
     # Grid in x = ln S centred on the strike and wide enough to cover spot (width std devs).
     half = width * sigma * math.sqrt(t) + abs(math.log(s0 / k))
@@ -118,14 +130,16 @@ def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
 
     def march(enforce: bool) -> Tuple[List[float], List[float], List[Tuple[float, float]]]:
         dt_full = t / n_time
-        steps = [dt_full / 4] * 4 + [dt_full] * (n_time - 1)        # Rannacher start-up
-        thetas = [1.0] * 4 + [0.5] * (n_time - 1)                   # implicit, then CN
+        steps = [dt_full / 4] * (4 if rannacher else 0) + [dt_full] * (n_time - (1 if rannacher else 0))
+        thetas = [1.0] * (4 if rannacher else 0) + [0.5] * (n_time - (1 if rannacher else 0))
         v = payoff[:]
         prev = v[:]
+        prev2 = v[:]
         tau = 0.0
         boundary: List[Tuple[float, float]] = []
         inner = range(1, n_space)
         for dt, th in zip(steps, thetas):
+            prev2 = prev
             prev = v[:]
             tau += dt
             bl, br = bounds(tau)
@@ -142,18 +156,30 @@ def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
                 interior = _thomas(a, b, c, rhs)
             v = [bl] + interior + [br]
             if enforce and put:
-                star = None
-                for i in inner:                       # highest S where exercise is optimal
+                top = None
+                for i in inner:                       # highest node where exercise is optimal
                     if v[i] <= payoff[i] + 1e-12 and payoff[i] > 0:
-                        star = ss[i]
-                boundary.append((tau, star if star is not None else float("nan")))
-        return v, prev, boundary
+                        top = i
+                star = float("nan")
+                if top is not None and top + 2 <= n_space:
+                    # Smooth pasting: just above S*, V - payoff ~ c (x - x*)^2, so
+                    # sqrt(V - payoff) is ~linear in x. Extrapolate it to zero from the two
+                    # nodes above (the top exercise node alone is biased LOW, i.e. it makes
+                    # assignment look farther away than it is: review, E3).
+                    g1 = math.sqrt(max(v[top + 1] - payoff[top + 1], 0.0))
+                    g2 = math.sqrt(max(v[top + 2] - payoff[top + 2], 0.0))
+                    x_star = xs[top + 1] - g1 * dx / (g2 - g1) if g2 > g1 else xs[top]
+                    star = math.exp(min(max(x_star, xs[top]), xs[top + 1]))
+                elif top is not None:
+                    star = ss[top]
+                boundary.append((tau, star))
+        return v, prev, prev2, boundary
 
-    euro, euro_prev, _ = march(False)
+    euro, euro_prev, euro_prev2, _ = march(False)
     if american:
-        vals, prev, boundary = march(True)
+        vals, prev, prev2, boundary = march(True)
     else:
-        vals, prev, boundary = euro, euro_prev, []
+        vals, prev, prev2, boundary = euro, euro_prev, euro_prev2, []
     x0 = math.log(s0)
     j = min(max(int((x0 - x_min) / dx), 1), n_space - 2)
 
@@ -183,10 +209,12 @@ def solve(s0: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
     v_xx = (1 - w) * d2(jl) + w * d2(jl + 1)
     delta = v_x / s0
     gamma = (v_xx - v_x) / (s0 * s0)
-    theta = -(interp(vals) - interp(prev)) / (t / n_time)    # dV/dt = -dV/dtau
+    # Second-order one-sided (BDF2) difference over the last two equal steps; dV/dt = -dV/dtau.
+    dt_last = t / n_time
+    theta = -(3 * interp(vals) - 4 * interp(prev) + interp(prev2)) / (2 * dt_last)
     euro_price = interp(euro)
     return PdeResult(kind, american, price, delta, gamma, theta, euro_price,
-                     price - euro_price if american else 0.0, tuple(boundary),
+                     max(price - euro_price, 0.0) if american else 0.0, tuple(boundary),
                      (n_space, n_time))
 
 
