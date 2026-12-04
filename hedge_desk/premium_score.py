@@ -30,7 +30,7 @@ The score ranks research candidates; it never authorizes a trade.
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, Optional
+from typing import List, Any, Dict, Optional
 
 SCHEMA_VERSION = "hedge-desk-premium-score-1.0.0"
 WEIGHTS = {"vol_edge": 0.30, "time_value": 0.25, "entry_window": 0.25, "strike_placement": 0.20}
@@ -194,9 +194,28 @@ def score_structure(structure: Dict[str, Any], spot: float,
     }
 
 
+def _model_block(structure: Dict[str, Any], spot: float, realized_vol_annual: Optional[float],
+                 rate: float, dividend_yield: float, closes: Optional[List[float]]) -> Dict[str, Any]:
+    """Reference-only Black-Scholes block for the short leg (E5). It never changes the score."""
+    from hedge_desk.options.candidate_model import model_reference
+    occ = parse_occ(str(structure.get("contract_id", "")).split("--")[0])
+    if not occ:
+        return {"basis": "REFERENCE_ONLY_DELAYED_DATA", "reason": "SHORT_LEG_UNPARSEABLE",
+                "trade_authorized": False, "affects_score": False}
+    iv = structure.get("short_leg_iv")
+    try:
+        iv = float(iv) if iv is not None else None
+        dte = float(structure.get("days_to_expiration") or 0)
+    except (TypeError, ValueError):
+        iv, dte = None, 0.0
+    return model_reference(spot, float(occ["strike"]), occ["type"] == "C", dte, iv, rate,
+                           dividend_yield, realized_vol_annual, closes)
+
+
 def rank_chain_income(chain: Dict[str, Any], realized_vol_annual: Optional[float],
                       rate: float = 0.0, dividend_yield: Optional[float] = None,
-                      atm_iv_benchmark: Optional[float] = None) -> Dict[str, Any]:
+                      atm_iv_benchmark: Optional[float] = None,
+                      closes: Optional[List[float]] = None) -> Dict[str, Any]:
     """Annotate and re-rank a real_chain_income payload by premium score."""
     try:
         spot = (float(chain["underlying_bid"]) + float(chain["underlying_ask"])) / 2
@@ -210,6 +229,7 @@ def rank_chain_income(chain: Dict[str, Any], realized_vol_annual: Optional[float
         for s in chain.get(key) or []:
             r = dict(s)
             r["premium"] = score_structure(r, spot, realized_vol_annual, rate, dividend_yield, atm_iv_benchmark)
+            r["model"] = _model_block(r, spot, realized_vol_annual, rate, dividend_yield, closes)
             rows.append(r)
         rows.sort(key=rank_key)
         if key in chain:
