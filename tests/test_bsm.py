@@ -79,11 +79,35 @@ class ImpliedVolatility(unittest.TestCase):
                     px = bsm.price(100, k, t, 0.04, vol, kind, 0.01)
                     fwd = 100 * math.exp(-0.01 * t) - k * math.exp(-0.04 * t)
                     intrinsic = max(fwd, 0.0) if kind == "call" else max(-fwd, 0.0)
-                    if px - intrinsic < 1e-6:     # no time value left: IV is not identifiable
-                        continue
                     res = bsm.implied_vol(px, 100, k, t, 0.04, kind, 0.01)
+                    if px - intrinsic < 1e-6:
+                        # Little or no time value: the solver may refuse, but must NEVER return
+                        # a wrong vol labelled OK (review finding, E1).
+                        if res.reason == "OK":
+                            self.assertAlmostEqual(res.value, vol, places=4, msg=(kind, vol, k))
+                        else:
+                            self.assertIsNone(res.value)
+                        continue
                     self.assertEqual(res.reason, "OK", (kind, vol, k, px))
                     self.assertAlmostEqual(res.value, vol, places=5)
+
+    def test_regression_tiny_time_value_is_not_a_false_ok(self):
+        """Review E1: a deep OTM put with ~4e-11 of value used to return 0.3 'OK'."""
+        t = 7 / 365
+        px = bsm.price(100, 70, t, 0.04, 0.40, "put", 0.01)
+        res = bsm.implied_vol(px, 100, 70, t, 0.04, "put", 0.01)
+        if res.reason == "OK":
+            self.assertAlmostEqual(res.value, 0.40, places=4)
+        else:
+            self.assertIsNone(res.value)
+
+    def test_nan_and_unsolvable_return_no_number(self):
+        self.assertEqual(bsm.implied_vol(float("nan"), 100, 100, 0.5, 0.03, "call").reason,
+                         "INVALID_INPUT")
+        px = bsm.price(100, 100, 0.5, 0.03, 12.0, "call")          # true vol beyond bracket
+        res = bsm.implied_vol(px, 100, 100, 0.5, 0.03, "call")
+        self.assertIsNone(res.value)
+        self.assertNotEqual(res.reason, "OK")
 
     def test_prices_outside_no_arbitrage_bounds_fail_closed(self):
         self.assertEqual(bsm.implied_vol(150.0, 100, 100, 0.5, 0.03, "call").reason,
@@ -102,6 +126,10 @@ class FailClosed(unittest.TestCase):
                 bsm.price(*bad, "put")
         with self.assertRaises(ValueError):
             bsm.price(100, 100, 0.5, 0.03, 0.2, "straddle")
+        with self.assertRaises(ValueError):                         # bools are not numbers
+            bsm.price(True, True, 0.5, 0.03, 0.2, "call")
+        with self.assertRaises(ValueError):                         # sigma*sqrt(t) underflow
+            bsm.price(100, 100, 1e-300, 0.03, 1e-300, "call")
 
     def test_at_expiry_is_intrinsic(self):
         self.assertEqual(bsm.price(90, 100, 0.0, 0.03, 0.2, "put"), 10.0)

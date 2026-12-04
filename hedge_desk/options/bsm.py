@@ -34,7 +34,8 @@ def _npdf(x: float) -> float:
 
 def _check(s: float, k: float, t: float, r: float, sigma: float, kind: str, q: float) -> None:
     vals = (s, k, t, r, sigma, q)
-    if any(not isinstance(v, (int, float)) or math.isnan(v) or math.isinf(v) for v in vals):
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+           for v in vals):
         raise ValueError("inputs must be finite numbers")
     if s <= 0 or k <= 0:
         raise ValueError("spot and strike must be positive")
@@ -48,6 +49,8 @@ def _check(s: float, k: float, t: float, r: float, sigma: float, kind: str, q: f
 
 def _d1_d2(s: float, k: float, t: float, r: float, sigma: float, q: float):
     vt = sigma * math.sqrt(t)
+    if vt == 0.0:
+        raise ValueError("sigma * sqrt(t) underflows to zero")
     d1 = (math.log(s / k) + (r - q + 0.5 * sigma * sigma) * t) / vt
     return d1, d1 - vt
 
@@ -116,7 +119,8 @@ def pde_residual(g: Greeks, s: float, r: float, sigma: float, q: float = 0.0) ->
 @dataclass(frozen=True)
 class ImpliedVol:
     value: Optional[float]
-    reason: str           # OK | BELOW_INTRINSIC | ABOVE_UPPER_BOUND | INVALID_INPUT | NO_CONVERGENCE
+    reason: str  # OK | BELOW_INTRINSIC | ABOVE_UPPER_BOUND | INVALID_INPUT | NOT_IDENTIFIABLE
+    #             | NO_CONVERGENCE. value is None unless reason is OK.
     iterations: int = 0
 
 
@@ -130,7 +134,8 @@ def implied_vol(option_price: float, s: float, k: float, t: float, r: float, kin
         _check(s, k, max(t, 1e-12), r, 0.2, kind, q)
     except ValueError:
         return ImpliedVol(None, "INVALID_INPUT")
-    if not isinstance(option_price, (int, float)) or option_price <= 0 or t <= 0:
+    if (isinstance(option_price, bool) or not isinstance(option_price, (int, float))
+            or not math.isfinite(option_price) or option_price <= 0 or t <= 0):
         return ImpliedVol(None, "INVALID_INPUT")
     df, dq = math.exp(-r * t), math.exp(-q * t)
     lower = max(s * dq - k * df, 0.0) if kind == "call" else max(k * df - s * dq, 0.0)
@@ -139,19 +144,32 @@ def implied_vol(option_price: float, s: float, k: float, t: float, r: float, kin
         return ImpliedVol(None, "BELOW_INTRINSIC")
     if option_price >= upper:
         return ImpliedVol(None, "ABOVE_UPPER_BOUND")
+    # Time value at or below double-precision rounding of the price: no vol information.
+    if option_price - lower <= 64 * 2.220446049250313e-16 * max(1.0, option_price, lower):
+        return ImpliedVol(None, "NOT_IDENTIFIABLE")
     lo, hi, v = 1e-6, 10.0, 0.3
     for i in range(1, max_iter + 1):
         diff = price(s, k, t, r, v, kind, q) - option_price
-        if abs(diff) < tol:
+        vega = greeks(s, k, t, r, v, kind, q).vega
+        # Accept only when the VOL is pinned down, not merely the price (review, E1): a tiny
+        # price error with a tinier vega can hide a large vol error.
+        if abs(diff) < tol and ((vega > 0 and abs(diff) / vega < 1e-8) or hi - lo < 1e-8):
+            # The price itself carries rounding error ~ eps * max(S, K) (cancellation in the
+            # closed form). If that error, mapped through vega, exceeds 1e-6 of vol, the vol is
+            # not resolvable in double precision: refuse rather than report a false "OK".
+            price_noise = 64 * 2.220446049250313e-16 * max(s, k, option_price)
+            if vega <= 0 or price_noise / vega > 1e-6:
+                return ImpliedVol(None, "NOT_IDENTIFIABLE", i)
             return ImpliedVol(v, "OK", i)
         if diff > 0:
             hi = v
         else:
             lo = v
-        vega = greeks(s, k, t, r, v, kind, q).vega
-        step = v - diff / vega if vega > 1e-12 else None
+        if hi - lo < 1e-12:
+            break
+        step = v - diff / vega if vega > 1e-300 else None
         v = step if step is not None and lo < step < hi else 0.5 * (lo + hi)
-    return ImpliedVol(v, "NO_CONVERGENCE", max_iter)
+    return ImpliedVol(None, "NO_CONVERGENCE", max_iter)
 
 
 __all__ = ["MODEL_ID", "MODEL_VERSION", "Greeks", "ImpliedVol", "greeks", "implied_vol",
