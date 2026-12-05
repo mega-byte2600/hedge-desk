@@ -21,6 +21,18 @@ class QuantDeskMLOptionsTests(unittest.TestCase):
         self.assertGreater(vol, 0.0)
         self.assertLess(vol, 1.0)
 
+    def test_realized_volatility_matches_pinned_rv20_convention(self):
+        # Reference case: real SPY closes, Nov 5-Dec 3 2026 (Yahoo Finance,
+        # unadjusted; printed in the 2026-12-04 nightly brief §5). Pinned
+        # desk RV20 = 20 closes, 19 log returns, sample stdev x sqrt(252).
+        # The iv-inputs file records realized_20d = 0.278371 for this window;
+        # the population-stdev variant gives 0.2709 and must fail this band.
+        closes = [733.00, 735.29, 752.69, 749.92, 759.81, 757.12, 754.37,
+                  739.95, 732.44, 730.20, 715.87, 689.81, 722.29, 718.78,
+                  716.70, 728.32, 732.92, 739.05, 738.86, 739.18]
+        vol = realized_volatility_20d(closes)
+        self.assertAlmostEqual(vol, 0.2784, places=4)
+
     def test_curated_row_has_bid_ask_and_distilled_labels_but_no_trade_authority(self):
         quote = OptionQuote(
             symbol="spy",
