@@ -1,19 +1,21 @@
-# HANDOFF — Saturday polish 2026-11-28 (toby/sat-polish-2026-11-28)
+# HANDOFF — Saturday polish 2026-12-05 (toby/sat-polish-2026-12-05)
 
-Base: origin/main `adcbb60` (Batch refresh — 2026-11-27), rebased
-2026-11-28 from `27fac64`. Branch is now 8 ahead / 0 behind main.
-Rebase replayed all 6 commits cleanly, no conflicts. Supersedes
-`toby/sat-polish-2026-10-31` (remote head `27fac64`, pushed 2026-11-27
+Base: origin/main `9359ea8` (Batch refresh — 2026-12-04), rebased
+2026-12-05 from `657473e`. Branch is now 9 ahead / 0 behind main.
+Rebase replayed all 8 commits cleanly, no conflicts. Supersedes
+`toby/sat-polish-2026-11-28` (remote head `657473e`, pushed 2026-11-28
 via the Git Data API script; no open PR on it — verified via the API
-2026-11-28 — and it is left untouched on the server). This branch is
+2026-12-05 — and it is left untouched on the server). This branch is
 pushed under the new dated name because the push script creates a new
 remote ref only and refuses to touch an existing branch.
 Push route (this run): `hidden_files/push_branch_via_api.py` — all
 commits reproduced byte-identically (SHA-verified before ref creation);
 push outcome is recorded in the run log
-(`hidden_files/2026-11-28-sat-polish.md`), not claimed here.
-Supersedes: `toby/sat-polish-2026-10-24` (commit `366246a`, same fix, built on
-a local-only base and never pushed/merged — main still carried the stale copy).
+(`hidden_files/2026-12-05-sat-polish.md`), not claimed here.
+Supersedes: `toby/sat-polish-2026-10-31` (remote head `27fac64`, same
+market-context fix, no open PR) and `toby/sat-polish-2026-10-24`
+(commit `366246a`, same fix, built on a local-only base and never
+pushed/merged — main still carried the stale copy).
 
 ## What changed (no new features)
 
@@ -87,6 +89,73 @@ a local-only base and never pushed/merged — main still carried the stale copy)
   referenced by an HTML page; no TODO/FIXME/XXX/HACK. The 60%-confidence
   vulture items are dataclass fields / public API methods, not dead code —
   left alone.
+
+### 5. RV20 convention aligned to the pinned sample-stdev definition (2026-12-05)
+
+- `hedge_desk/quantdesk/ml_options.py` — `realized_volatility_20d()`
+  used `pstdev` (population stdev) while every other realized vol in the
+  codebase (`features.realized_vol_21d`, `model_risk.realized_vol`) and
+  the desk's pinned RV20 convention use the sample stdev: 20 closes, 19
+  log returns, sample stdev x sqrt(252). The Dec 4 iv-inputs file records
+  SPY realized_20d = 0.278371 for Nov 5–Dec 3; recomputed independently
+  this run from the Yahoo closes printed in the Dec 4 nightly brief §5,
+  sample gives 27.84% (exact match) and population gives 27.09% — so the
+  quant-desk scorer understated RV by ~0.75pp (~2.7% relative) on that
+  window. One-word change (`pstdev` → `stdev`); the docstring now pins
+  the convention and names the reference case. This is the root cause
+  behind the Dec 4 brief's RV20 non-reconciliation flag: the brief's own
+  recomputation was the erroneous leg, and the file was correct — the
+  code now agrees with the file instead of with the brief's error.
+- `tests/test_quantdesk_ml_options.py` — new reference test reproduces
+  the file's 27.84% from the real SPY closes (assertAlmostEqual to 4
+  places, i.e. 0.2784; the population variant's 0.2709 fails the band).
+  Per repo AGENTS.md rule 7 / ENGINEERING_LESSONS rule 7, a financial
+  primitive gets an exact hand-computable reference case — this is that
+  case, against an independent expectation (the committed iv-inputs
+  file), not a self-consistency check.
+- Scan notes (2026-12-05): vulture at 80% clean across `hedge_desk/` +
+  `scripts/`; ruff full gating set (`E9`, `F`, `B`, `FA102`) clean;
+  no TODO/FIXME/XXX/HACK; no "in development" / "Coming soon" /
+  "risk-free" in web copy; the `2026-11` date strings in `web/` are
+  provenance notes, comments, or test fixtures, not stale live data.
+  Friday's branch (`toby/friday-rates-desk-f1-f9-2026-12-04`, F1–F9
+  rates fix) touches `rates_desk.py` / `model_risk.py` / `nightly.py` /
+  `data_quality.py` — this run did not edit those files, so no overlap.
+
+## What was verified (2026-12-05, after rebase onto 9359ea8)
+
+- Rebase: 8 commits replayed, 8 ahead / 0 behind `9359ea8`; clean, no
+  conflicts. New commits this run: RV20 convention alignment (`63beb11`)
+  + this handoff refresh — 10 ahead / 0 behind after both. All commits
+  author + committer `Toby <toby@muse.ai>`.
+- Full suite: `pytest tests/` — **1,484 tests, 0 failures, 0 errors,
+  0 skipped** (junitxml; the `-q` summary line is not printed in this
+  environment, as on 2026-11-20/21/27/28 — the count comes from the XML).
+  `node --test web/*.test.mjs` — **60 passed, 0 failed**.
+  `python3 scripts/lint_copy.py` — passed. `node --check` on
+  `web/app.js` via the .mjs-copy method — OK.
+- RV20 reference case verified two ways: (1) independent recomputation
+  from the Dec 4 brief's printed SPY closes — sample 27.84%, population
+  27.09%, file 27.84%; (2) the new unit test asserting 0.2784 to 4 places
+  (population fails the band). `ruff check hedge_desk tests scripts`
+  (full gating set) clean; vulture 80% clean.
+- Local WSGI timing: NOT re-measured this run — the route code is
+  unchanged since the 2026-11-28 measurement (0.001s cold / 0.000s warm,
+  200 OK, status LOADING), and the regression test proving the
+  synchronous builder is never invoked on the request path was re-run
+  on this head as part of the 1,484-test suite (passing).
+- Live probe 2026-12-05 ~07:55 PT: production `/api/market-context`
+  still hangs — **http 000, 25.0s timeout**, 0 bytes. The fix is still
+  NOT live; it lands only when this branch is reviewed, merged, and
+  deployed. Success bar (Monday plan): served `/api/market-context`
+  answers in under 2s, verified on the served site — merged alone does
+  not count.
+- In-flight check (repo AGENTS.md): no open PR on the superseded branch
+  `toby/sat-polish-2026-11-28` or on Friday's
+  `toby/friday-rates-desk-f1-f9-2026-12-04` (GitHub API, 2026-12-05);
+  both still await Sol / push-lane review. This run's files
+  (`hedge_desk/quantdesk/ml_options.py`,
+  `tests/test_quantdesk_ml_options.py`) do not overlap Friday's branch.
 
 ## What was verified (2026-11-28, after rebase onto adcbb60)
 
@@ -272,6 +341,11 @@ a local-only base and never pushed/merged — main still carried the stale copy)
   (LOADING first, then the snapshot once the background refresh lands);
   confirm no 30s probe timeout recurs after deploy.
 - Confirm no other branch in flight re-introduces the old subtitle.
+- RV20: confirm the quant-desk scorer's RV now matches the iv-inputs
+  file — the reference test reproduces SPY 27.84% for Nov 5–Dec 3 from
+  the real closes; the population-stdev variant (27.09%) must fail it.
+  This is a financial-calculation change: it needs independent review
+  before merge (repo AGENTS.md), not just the tests passing here.
 
 ---
 ## Carried forward from main (2026-11-20)

@@ -35,11 +35,28 @@ Schwab surfaces are wired through `broker_store` / `broker_oauth` /
 removed from the signature, the docstring, and the test call site. No
 behaviour change. Vulture (80%) found nothing else; ruff F401/F841 clean.
 
-This branch supersedes `toby/sat-polish-2026-10-31` (remote head
-`27fac64`, pushed 2026-11-27, no open PR) — same content rebased onto
-current main `adcbb60` plus item 4. The old branch is left untouched on
+5. RV20 convention aligned to the pinned sample-stdev definition
+(2026-12-05): `realized_volatility_20d()` used population stdev while
+every other RV in the codebase and the desk's pinned RV20 use sample
+stdev (20 closes, 19 log returns, ×√252). The Dec 4 iv-inputs file
+records SPY 27.84% for Nov 5–Dec 3; sample reproduces it exactly,
+population gives 27.09% — the scorer understated RV ~0.75pp. One-word
+fix (`pstdev` → `stdev`), docstring pins the convention, and a new
+reference test reproduces 27.84% from the real SPY closes. This closes
+the Dec 4 brief's RV20 non-reconciliation flag at its root: the file
+was correct, the brief's recomputation was the erroneous leg.
+
+This branch supersedes `toby/sat-polish-2026-11-28` (remote head
+`657473e`, pushed 2026-11-28, no open PR) — same content rebased onto
+current main `9359ea8` plus item 5. The old branch is left untouched on
 the server.
 
+Verified (2026-12-05, after rebase onto main 9359ea8): full suite pytest
+1,484 tests, 0 failures/errors/skipped; node test set 60 passed, 0 failed;
+`scripts/lint_copy.py` passed; `node --check` on web/app.js (mjs-copy
+method) OK; ruff full gating set clean; vulture 80% clean. Live probe
+2026-12-05: production /api/market-context still hangs (http 000, 25s
+timeout) — the fix is still not live.
 Verified (2026-11-28, after rebase onto main adcbb60): full suite pytest
 1,419 tests, 0 failures/errors/skipped; node test set 60 passed, 0 failed;
 `scripts/lint_copy.py` passed; `node --check` on web/app.js (mjs-copy
@@ -75,5 +92,6 @@ longer exists — main's PR #169 shipped the Desk 7 board; the About
 "in development" line fixed here was the stale remnant.
 
 Reviewer check: confirm the deployed brief subtitle reads "seven desks /
-every afternoon", and that /api/market-context answers in well under a second
-on a cold start.
+every afternoon", that /api/market-context answers in well under a second
+on a cold start, and that the quant-desk RV20 matches the iv-inputs file
+(SPY 27.84% for Nov 5–Dec 3 — the new reference test pins it).
