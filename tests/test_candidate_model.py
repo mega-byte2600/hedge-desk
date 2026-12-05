@@ -234,5 +234,35 @@ class ReviewRound1(unittest.TestCase):
                          ("REFERENCE_ONLY_DELAYED_DATA", False, False))
 
 
+class ReviewRound2(unittest.TestCase):
+    """E5 review round 2 nits: pin the order, the model probability and fresh closes."""
+
+    chain = ReviewRound1.chain
+
+    def test_rows_are_in_rank_key_order(self):
+        rows = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17)["income_structures"]
+        self.assertEqual(rows, sorted(rows, key=PS.rank_key))
+        ids = [r["contract_id"] for r in rows]
+        self.assertNotEqual(ids, sorted(ids), "fixture must separate rank order from id order")
+
+    def test_model_probability_is_the_engine_value(self):
+        closes = gbm_closes(1000)
+        mr = model_reference(SPOT, K, False, DTE, IV, R, Q, closes=closes)["model_risk"]
+        tc = CM.model_risk.tail_check(CM.model_risk.log_returns(closes), "down", K / SPOT,
+                                      mr["horizon_trading_days"], R, Q)
+        self.assertEqual(mr["model_probability_at_realized_vol"], tc.model_at_realized)
+        self.assertEqual(mr["history_frequency"], tc.empirical)
+
+    def test_new_closes_replace_the_prior_verdict(self):
+        first = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17, gbm_closes(1000))
+        new = gbm_closes(1200, seed=9, sigma=0.35)
+        again = PS.rank_chain_income(first, 0.12, R, None, 0.17, new)
+        fresh = PS.rank_chain_income(self.chain(), 0.12, R, None, 0.17, new)
+        got = {r["contract_id"]: r["model"]["model_risk"] for r in again["income_structures"]}
+        want = {r["contract_id"]: r["model"]["model_risk"] for r in fresh["income_structures"]}
+        self.assertEqual(got, want)
+        self.assertEqual(next(iter(got.values()))["returns_available"], 1200)
+
+
 if __name__ == "__main__":
     unittest.main()
