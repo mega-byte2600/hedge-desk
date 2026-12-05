@@ -99,6 +99,8 @@ def build_desk_call(report: Dict[str, Any], symbol: str = "SPY") -> Dict[str, An
             "premium_score": (s.get("premium") or {}).get("premium_score"),
             "premium_components": (s.get("premium") or {}).get("components"),
             "time_exit_dte": ((s.get("premium") or {}).get("management") or {}).get("time_exit_dte"),
+            # E5 reference model block (Greeks, assignment, tail check): display only.
+            "model": s.get("model"),
         })
     action = "PAPER_CANDIDATE" if approved and not reasons else "NO_TRADE"
     vix = report.get("vix_regime") or {}

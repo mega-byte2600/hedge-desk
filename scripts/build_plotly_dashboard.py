@@ -20,6 +20,7 @@ from plotly.subplots import make_subplots
 
 from hedge_desk.candidates import CIK_TO_SYMBOL
 from hedge_desk.desk_call import build_desk_call
+from hedge_desk.options.candidate_model import CAVEAT as MODEL_CAVEAT
 from hedge_desk.premium_score import atm_benchmark_from_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,6 +151,63 @@ def freshness_strip(r: dict) -> str:
     )
 
 
+def _ratio_text(ratio) -> str:
+    try:
+        x = float(ratio)
+    except (TypeError, ValueError):
+        return "—"
+    return ">×100" if x > 100 else f"×{x:.1f}"
+
+
+def model_reference_cell(m: Optional[dict]) -> str:
+    """E5b: the short leg's reference model block (hedge_desk.options.candidate_model) as one
+    table cell. Reference only, delayed data; it never changes the score (ADR-0008 C3, ADR-0009).
+    Every part says why when it is missing; a ratio carries the caveat marker (†)."""
+    if not isinstance(m, dict) or not m:
+        return "—"
+    if m.get("reason") != "OK":
+        return f"<span class='mr-na'>{esc(m.get('reason') or 'unavailable')}</span>"
+    lines = []
+    g = m.get("greeks") or {}
+    if g.get("reason") == "OK":
+        lines.append(f"Θ {g['theta_per_day_usd']:+.2f} $/day · Δ {g['delta_shares']:+.1f} sh · "
+                     f"vega {g['vega_per_vol_point_usd']:+.2f} $/vol pt")
+    else:
+        lines.append(f"Greeks: {esc(g.get('reason') or 'unavailable')}")
+    a = m.get("assignment") or {}
+    if a.get("reason") == "OK":
+        lines.append(f"Early-exercise boundary ${esc(a['exercise_boundary_today'])} "
+                     f"(spot {esc(a['spot_above_boundary_pct'])}% above)")
+    elif a.get("reason") and a.get("reason") != "NOT_APPLICABLE_CALL":
+        lines.append(f"Assignment: {esc(a['reason'])}")
+    v = m.get("iv_vs_realized") or {}
+    if v.get("reason") == "OK":
+        atm = (f", ATM {esc(v['atm_iv_over_rv'])}" if v.get("atm_iv_over_rv") is not None else "")
+        lines.append(f"IV/RV short leg {esc(v['short_leg_iv_over_rv'])}{atm}")
+    r = m.get("model_risk") or {}
+    if r.get("reason") == "OK":
+        verdict = {"UNDERSTATES": "model understates this move",
+                   "OVERSTATES": "model overstates this move",
+                   "CONSISTENT": "history consistent with model"}.get(r.get("verdict"), r.get("verdict"))
+        ratio = (f": history {_ratio_text(r['ratio'])} model†" if r.get("ratio") is not None else "")
+        lines.append(f"<span title='{esc(r.get('plain') or '')}'>Tail check: {esc(verdict)}{ratio}</span>")
+    elif r.get("reason") == "INSUFFICIENT_HISTORY":
+        lines.append(f"Tail check: needs {esc(r.get('returns_required'))} daily returns, "
+                     f"{esc(r.get('returns_available'))} available")
+    elif r.get("reason"):
+        lines.append(f"Tail check: {esc(r['reason'])}")
+    return "<span class='mr'>" + "<br>".join(lines) + "</span>"
+
+
+def model_reference_note() -> str:
+    """The caveat shown under every table that carries the model cell."""
+    return ("<p class='dc-foot' data-hook='model-ref-caveat'>Model column: Black-Scholes reference "
+            "for the short leg alone, one contract, seller's sign. For a spread the long leg offsets "
+            "part of these Greeks, so they are not the spread's. REFERENCE ONLY on delayed data; it does not "
+            "change the score, eligibility, any gate or the Risk of Ruin, and it authorizes nothing. "
+            f"† {esc(MODEL_CAVEAT)}</p>")
+
+
 def desk_call_block(r: dict) -> str:
     """Three-line decision header (hedge_desk.desk_call): action, shortlist, exits."""
     call = build_desk_call(r)
@@ -171,7 +229,8 @@ def desk_call_block(r: dict) -> str:
         f"<td>{esc(s.get('probability_of_profit') or '—')}</td><td>{esc(s.get('risk_neutral_ev') or '—')}</td>"
         f"<td>{esc(s['invalidation_underlying_through'])}</td>"
         f"<td>${esc(s.get('collateral_per_contract'))} / {esc(_risk(s))} / {esc(s.get('example_max_contracts_2pct_demo_equity'))}</td>"
-        f"<td>+${esc(s['take_profit_at_credit_captured'])} / −${esc(s['stop_at_loss'])}</td></tr>"
+        f"<td>+${esc(s['take_profit_at_credit_captured'])} / −${esc(s['stop_at_loss'])}</td>"
+        f"<td>{model_reference_cell(s.get('model'))}</td></tr>"
         for s in call["shortlist"])
     ctx = call["context"]
     cls = "dc-go" if call["action"] == "PAPER_CANDIDATE" else "dc-no"
@@ -185,8 +244,9 @@ def desk_call_block(r: dict) -> str:
         "<thead><tr><th scope='col'>Structure</th><th scope='col'>DTE</th><th scope='col'>Credit</th>"
         "<th scope='col'>Max loss</th><th scope='col'>Premium score</th><th scope='col'>GP bands</th>"
         "<th scope='col'>P(profit) (ref, delayed)</th><th scope='col'>RN EV (ref)</th>"
-        "<th scope='col'>Invalidation</th><th scope='col'>Collateral / risk per contract (% of DEMO equity) / max contracts under 2% rule</th><th scope='col'>Exit +/−</th></tr></thead>"
-        f"<tbody>{rows}</tbody></table></div>"
+        "<th scope='col'>Invalidation</th><th scope='col'>Collateral / risk per contract (% of DEMO equity) / max contracts under 2% rule</th><th scope='col'>Exit +/−</th>"
+        "<th scope='col'>Model, short leg only (ref, delayed)</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table></div>{model_reference_note()}"
         "<p class='dc-foot'>Paper only. Probabilities are risk-neutral, not forecasts. "
         "<span data-hook='dc-prob-delayed-reference'>P(profit) and RN EV are reference only: "
         "computed from delayed option data, not probability claims.</span> "
@@ -981,7 +1041,8 @@ def premium_candidates_panel(chain_income: dict, csp_scan: Optional[dict] = None
                 f"<td>{esc('—' if vrp is None else f'{round(100 * vrp)}%')}</td>"
                 f"<td>{esc(round(100 * i.get('return_on_collateral_30d', 0), 1))}%</td>"
                 f"<td>${esc(p['management']['take_profit_at_credit_captured'])} / "
-                f"{esc(p['management']['days_until_time_exit'])}d</td><td>{esc(why)}</td></tr>")
+                f"{esc(p['management']['days_until_time_exit'])}d</td><td>{esc(why)}</td>"
+                f"<td>{model_reference_cell(s.get('model'))}</td></tr>")
     table = ("<div class='dc-wrap'><table><caption>"
              f"{n_eligible} of {len(top)} shortlisted structures meet the GP bands. Ineligible rows are shown "
              "for context and always rank below eligible ones. Return on collateral for spreads is on the "
@@ -989,7 +1050,8 @@ def premium_candidates_panel(chain_income: dict, csp_scan: Optional[dict] = None
              "<th scope='col'>OK</th><th scope='col'>Structure</th><th scope='col'>Score</th>"
              "<th scope='col'>DTE</th><th scope='col'>|Δ| short</th><th scope='col'>Vol edge (IV vs RV)</th>"
              "<th scope='col'>Return on collateral / 30d</th><th scope='col'>Take profit / days to 21-DTE exit</th>"
-             f"<th scope='col'>Why / warnings</th></tr></thead><tbody>{''.join(_row(s) for s in top)}</tbody></table></div>")
+             "<th scope='col'>Why / warnings</th><th scope='col'>Model, short leg only (ref, delayed)</th></tr></thead>"
+             f"<tbody>{''.join(_row(s) for s in top)}</tbody></table></div>{model_reference_note()}")
     wheel = ""
     csp_rows = []
     demo_equity = None
@@ -1171,7 +1233,7 @@ td.ok{{color:#27ae60}} td.warn{{color:#f39c12}}
  .card{{min-width:0}}
  .js-plotly-plot{{max-width:100%}}
 }}
-.deskcall{{overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box;margin:16px 28px;padding:14px 18px;border:1px solid #232329;border-left:4px solid #8a6d3b;border-radius:8px;background:#121215}}.deskcall h2{{margin:0 0 6px;font-size:18px}}.dc-head{{margin:0 0 10px;color:#f4f1e8}}.dc-wrap{{overflow-x:auto}}.deskcall table{{border-collapse:collapse;width:100%;font-size:13px}}.deskcall caption{{text-align:left;color:#a39e93;font-size:12px;padding-bottom:6px}}.deskcall th,.deskcall td{{padding:6px 8px;border-bottom:1px solid #232329;text-align:left;white-space:nowrap}}.dc-foot{{margin:8px 0 0;font-size:12px;color:#a39e93}}.dc-inelig td{{color:#8b867c}}.dc-banner{{margin:0 0 8px;padding:6px 10px;border-left:3px solid #e0a43a;background:#1a1712;font-size:13px}}.dc-no{{border-left-color:#a39e93}}@media(max-width:900px){{.deskcall{{margin:12px}}}}
+.deskcall{{overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box;margin:16px 28px;padding:14px 18px;border:1px solid #232329;border-left:4px solid #8a6d3b;border-radius:8px;background:#121215}}.deskcall h2{{margin:0 0 6px;font-size:18px}}.dc-head{{margin:0 0 10px;color:#f4f1e8}}.dc-wrap{{overflow-x:auto}}.deskcall table{{border-collapse:collapse;width:100%;font-size:13px}}.deskcall caption{{text-align:left;color:#a39e93;font-size:12px;padding-bottom:6px}}.deskcall th,.deskcall td{{padding:6px 8px;border-bottom:1px solid #232329;text-align:left;white-space:nowrap}}.dc-foot{{margin:8px 0 0;font-size:12px;color:#a39e93}}.dc-inelig td{{color:#8b867c}}.dc-banner{{margin:0 0 8px;padding:6px 10px;border-left:3px solid #e0a43a;background:#1a1712;font-size:13px}}.dc-no{{border-left-color:#a39e93}}.mr{{display:inline-block;white-space:normal;min-width:220px;font-size:12px;color:#a39e93;line-height:1.4}}.mr-na{{color:#8b867c;font-size:12px}}@media(max-width:900px){{.deskcall{{margin:12px}}}}
 </style></head><body>
 <header><img class="brand-logo" src="/brand/emporion-logo-hermes-transparent.png?v=20261004-power" alt="Emporion" onerror="this.onerror=null;this.src='../web/brand/emporion-logo-hermes-transparent.png'"><div><h1>Emporion Overnight Desk</h1>
 <div class="tag">Markets · Intelligence · Discipline</div></div>
