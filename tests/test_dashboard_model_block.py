@@ -67,11 +67,12 @@ class ModelCell(unittest.TestCase):
         g = m["greeks"]
         self.assertIn(f"Θ {g['theta_per_day_usd']:+.2f} $/day", cell)
         self.assertIn(f"Δ {g['delta_shares']:+.1f} sh", cell)
+        self.assertIn(f"Γ {g['gamma_shares_per_dollar']:+.3f} sh/$", cell)
         self.assertIn(f"Early-exercise boundary ${m['assignment']['exercise_boundary_today']}", cell)
         self.assertIn(f"IV/RV short leg {m['iv_vs_realized']['short_leg_iv_over_rv']}", cell)
         self.assertIn(f"ATM {m['iv_vs_realized']['atm_iv_over_rv']}", cell)
         self.assertIn("Tail check:", cell)
-        self.assertEqual("†" in cell, m["model_risk"]["ratio"] is not None)
+        self.assertEqual("†" in cell, m["model_risk"]["verdict"] in ("UNDERSTATES", "OVERSTATES"))
 
     def test_ratio_carries_the_caveat_marker_and_caps(self):
         m = {"reason": "OK", "greeks": {"reason": "IV_UNAVAILABLE"},
@@ -83,19 +84,40 @@ class ModelCell(unittest.TestCase):
         self.assertNotIn("<script>", cell)
         m["model_risk"].update(ratio=3.04)
         self.assertIn("history ×3.0 model†", bpd.model_reference_cell(m))
+        m["model_risk"].update(ratio=None)                     # below the model floor: still †
+        self.assertIn("understates this move†", bpd.model_reference_cell(m))
+        m["model_risk"].update(ratio=float("nan"))
+        self.assertIn("history — model†", bpd.model_reference_cell(m))
         m["model_risk"].update(verdict="CONSISTENT", ratio=None)
         cell = bpd.model_reference_cell(m)
-        self.assertIn("history consistent with model", cell)
+        self.assertIn("no clear difference from const-vol model", cell)
         self.assertNotIn("†", cell)
 
     def test_missing_parts_say_why(self):
         self.assertEqual(bpd.model_reference_cell(None), "—")
         self.assertIn("MODEL_ERROR", bpd.model_reference_cell({"reason": "MODEL_ERROR"}))
+        self.assertNotIn("<img", bpd.model_reference_cell({"reason": "<img onerror=x>"}))
         short = model_reference(737.5, 690.0, False, 36, 0.26, 0.038, 0.012, closes=_closes(300))
         self.assertIn(f"needs {short['model_risk']['returns_required']} daily returns, 300 available",
                       bpd.model_reference_cell(short))
         call = model_reference(737.5, 760.0, True, 36, 0.15, 0.038, 0.012)
         self.assertNotIn("Assignment", bpd.model_reference_cell(call))   # calls: not modelled
+
+
+    def test_malformed_blocks_never_raise(self):
+        ok = {"reason": "OK"}
+        bad = [dict(ok, greeks={"reason": "OK"}),                                   # missing keys
+               dict(ok, greeks={"reason": "OK", "theta_per_day_usd": "x", "delta_shares": 1,
+                                "gamma_shares_per_dollar": 1, "vega_per_vol_point_usd": 1}),
+               dict(ok, greeks={"reason": "OK", "theta_per_day_usd": None}),
+               dict(ok, assignment={"reason": "OK"}),
+               dict(ok, iv_vs_realized={"reason": "OK", "ratio": 1.2}),             # first E5a shape
+               dict(ok, greeks="not a dict", model_risk=["x"])]
+        for m in bad:
+            cell = bpd.model_reference_cell(m)
+            self.assertIsInstance(cell, str)
+        self.assertIn("model display unavailable", bpd.model_reference_cell(bad[0]))
+        self.assertIn("Greeks: unavailable", bpd.model_reference_cell(bad[-1]))
 
 
 class DeskCallAndPanel(unittest.TestCase):
@@ -132,6 +154,9 @@ class DeskCallAndPanel(unittest.TestCase):
         report["chain_income"]["SPY"]["ranking"]["by"] = "return_on_risk"
         html = bpd.desk_call_block(report)
         self.assertIn("<th scope='col'>Model, short leg only (ref, delayed)</th>", html)
+        head, cells = _cells_per_row(html)
+        self.assertTrue(cells and all(c == head for c in cells), (head, cells))
+        self.assertIn("<td>—</td></tr>", html)
 
 
 if __name__ == "__main__":

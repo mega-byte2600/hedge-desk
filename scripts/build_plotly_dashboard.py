@@ -7,6 +7,7 @@ missing sections render as honest state panels, never as invented values.
 """
 from typing import Optional
 import html
+import math
 import json
 import sys
 from pathlib import Path
@@ -156,46 +157,67 @@ def _ratio_text(ratio) -> str:
         x = float(ratio)
     except (TypeError, ValueError):
         return "—"
+    if not math.isfinite(x):
+        return "—"
     return ">×100" if x > 100 else f"×{x:.1f}"
 
 
-def model_reference_cell(m: Optional[dict]) -> str:
-    """E5b: the short leg's reference model block (hedge_desk.options.candidate_model) as one
-    table cell. Reference only, delayed data; it never changes the score (ADR-0008 C3, ADR-0009).
-    Every part says why when it is missing; a ratio carries the caveat marker (†)."""
-    if not isinstance(m, dict) or not m:
-        return "—"
-    if m.get("reason") != "OK":
-        return f"<span class='mr-na'>{esc(m.get('reason') or 'unavailable')}</span>"
+def _sub(m: dict, key: str) -> dict:
+    v = m.get(key)
+    return v if isinstance(v, dict) else {}
+
+
+def _model_cell_lines(m: dict) -> list:
     lines = []
-    g = m.get("greeks") or {}
+    g = _sub(m, "greeks")
     if g.get("reason") == "OK":
-        lines.append(f"Θ {g['theta_per_day_usd']:+.2f} $/day · Δ {g['delta_shares']:+.1f} sh · "
-                     f"vega {g['vega_per_vol_point_usd']:+.2f} $/vol pt")
+        lines.append(f"Θ {float(g['theta_per_day_usd']):+.2f} $/day · "
+                     f"Δ {float(g['delta_shares']):+.1f} sh · "
+                     f"Γ {float(g['gamma_shares_per_dollar']):+.3f} sh/$ · "
+                     f"vega {float(g['vega_per_vol_point_usd']):+.2f} $/vol pt")
     else:
         lines.append(f"Greeks: {esc(g.get('reason') or 'unavailable')}")
-    a = m.get("assignment") or {}
+    a = _sub(m, "assignment")
     if a.get("reason") == "OK":
         lines.append(f"Early-exercise boundary ${esc(a['exercise_boundary_today'])} "
                      f"(spot {esc(a['spot_above_boundary_pct'])}% above)")
     elif a.get("reason") and a.get("reason") != "NOT_APPLICABLE_CALL":
         lines.append(f"Assignment: {esc(a['reason'])}")
-    v = m.get("iv_vs_realized") or {}
+    v = _sub(m, "iv_vs_realized")
     if v.get("reason") == "OK":
         atm = (f", ATM {esc(v['atm_iv_over_rv'])}" if v.get("atm_iv_over_rv") is not None else "")
         lines.append(f"IV/RV short leg {esc(v['short_leg_iv_over_rv'])}{atm}")
-    r = m.get("model_risk") or {}
+    r = _sub(m, "model_risk")
     if r.get("reason") == "OK":
-        verdict = {"UNDERSTATES": "model understates this move",
-                   "OVERSTATES": "model overstates this move",
-                   "CONSISTENT": "history consistent with model"}.get(r.get("verdict"), r.get("verdict"))
-        ratio = (f": history {_ratio_text(r['ratio'])} model†" if r.get("ratio") is not None else "")
-        lines.append(f"<span title='{esc(r.get('plain') or '')}'>Tail check: {esc(verdict)}{ratio}</span>")
+        verdict = r.get("verdict")
+        text = {"UNDERSTATES": "const-vol model (historical vol) understates this move",
+                "OVERSTATES": "const-vol model (historical vol) overstates this move",
+                "CONSISTENT": "no clear difference from const-vol model"}.get(verdict, verdict)
+        ratio = (f": history {_ratio_text(r['ratio'])} model" if r.get("ratio") is not None else "")
+        dagger = "†" if verdict in ("UNDERSTATES", "OVERSTATES") else ""
+        lines.append(f"<span title='{esc(r.get('plain') or '')}'>Tail check: "
+                     f"{esc(text)}{ratio}{dagger}</span>")
     elif r.get("reason") == "INSUFFICIENT_HISTORY":
         lines.append(f"Tail check: needs {esc(r.get('returns_required'))} daily returns, "
                      f"{esc(r.get('returns_available'))} available")
     elif r.get("reason"):
         lines.append(f"Tail check: {esc(r['reason'])}")
+    return lines
+
+
+def model_reference_cell(m: Optional[dict]) -> str:
+    """E5b: the short leg's reference model block (hedge_desk.options.candidate_model) as one
+    table cell. Reference only, delayed data; it never changes the score (ADR-0008 C3, ADR-0009).
+    Every part says why when it is missing; a tail-check difference carries the caveat marker (†).
+    Display only: a malformed block shows a note, never stops the page."""
+    if not isinstance(m, dict) or not m:
+        return "—"
+    if m.get("reason") != "OK":
+        return f"<span class='mr-na'>{esc(m.get('reason') or 'unavailable')}</span>"
+    try:
+        lines = _model_cell_lines(m)
+    except Exception:  # noqa: BLE001 - display-only cell must never break the build
+        return "<span class='mr-na'>model display unavailable</span>"
     return "<span class='mr'>" + "<br>".join(lines) + "</span>"
 
 
