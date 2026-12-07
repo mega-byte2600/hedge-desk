@@ -344,5 +344,52 @@ class FailClosed(unittest.TestCase):
         self.assertTrue(all(not s["periods"] for s in out["signals"]))
 
 
+class ReviewRound2(unittest.TestCase):
+    def test_amended_10k_wins_and_is_flagged(self):
+        def amend(raw):
+            rows = raw["facts"]["us-gaap"]["DepreciationDepletionAndAmortization"]["units"]["USD"]
+            r = next(r for r in rows if r["end"] == "2026-01-25" and r["form"] == "10-K"
+                     and r.get("start") == "2025-01-27")
+            rows.append(dict(r, form="10-K/A", val=3000000000, accn="0001045810-26-900001",
+                             filed="2026-04-01"))
+        p = period(sig(F.scan(load("NVDA", amend), AS_OF), "depreciation_strain"), "2026-01-25")
+        da = ev(p, "DepreciationDepletionAndAmortization")
+        self.assertEqual((da["form"], da["value"], da["restated"]), ("10-K/A", 3000000000, True))
+        self.assertEqual(p["capex_over_da"], round(6042000000 / 3000000000, 4))
+
+    def test_customer_financing_trend_sees_a_revenue_concept_change(self):
+        def revenue_retag(raw):
+            g = raw["facts"]["us-gaap"]
+            moved = [r for r in g["Revenues"]["units"]["USD"] if r["end"] == "2025-12-31"]
+            g["Revenues"]["units"]["USD"] = [r for r in g["Revenues"]["units"]["USD"]
+                                             if r["end"] != "2025-12-31"]
+            g["SalesRevenueNet"] = {"units": {"USD": moved}}
+        s = sig(F.scan(load("CAT", revenue_retag), AS_OF), "customer_financing")
+        self.assertEqual(s["trend"], "NOT_COMPARABLE_CONCEPT_CHANGED")
+        self.assertIn("Revenues -> SalesRevenueNet", s["concept_changes"])
+
+    def test_noncurrent_debt_is_never_mixed_in(self):
+        self.assertEqual(F.DEBT, ("LongTermDebt",))
+
+        def only_noncurrent(raw):
+            g = raw["facts"]["us-gaap"]
+            fy = [r for r in g["LongTermDebt"]["units"]["USD"] if r["end"] == "2025-12-31"]
+            g["LongTermDebt"]["units"]["USD"] = [r for r in g["LongTermDebt"]["units"]["USD"]
+                                                 if r["end"] != "2025-12-31"]
+            g["LongTermDebtNoncurrent"] = {"units": {"USD": fy}}
+        p = period(sig(F.scan(load("GPN", only_noncurrent), AS_OF), "adjusted_earnings_gap"),
+                   "2025-12-31")
+        self.assertIsNone(p["long_term_debt_minus_cash"])
+        self.assertEqual(p["missing"]["long_term_debt_minus_cash"], "NO_LONG_TERM_DEBT_TAGGED")
+
+    def test_untagged_net_income_is_explained_not_substituted(self):
+        out = F.scan(load("CAT"), AS_OF)
+        for sid in ("earnings_quality", "adjusted_earnings_gap"):
+            s = sig(out, sid)
+            self.assertEqual((s["status"], s["periods"]), ("NOT_REPORTED", []), sid)
+            self.assertIn("NetIncomeLoss not tagged in 10-K filings", s["note"])
+            self.assertIn("Nothing is substituted", s["note"])
+
+
 if __name__ == "__main__":
     unittest.main()

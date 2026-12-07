@@ -180,6 +180,15 @@ def _finish(s: dict, trend_of: str, trend_series: Sequence[Series]) -> None:
                                     if any(e["restated"] for e in p["evidence"])})
 
 
+def _untagged_note(found: Series, concepts: Sequence[str]) -> str:
+    """Why a signal is empty: the concept is not tagged in 10-K filings. No silent fallback."""
+    if found:
+        return "No fiscal year has every input this signal needs in its 10-K filings."
+    return (f"{' / '.join(concepts)} not tagged in 10-K filings for these years; the company may "
+            "use another concept (for example ProfitLoss, which includes noncontrolling "
+            "interests). Nothing is substituted.")
+
+
 def _set(p: dict, name: str, value, reason: str) -> None:
     """A metric value, or None with its reason in ``p['missing']``."""
     p[name] = value
@@ -289,6 +298,7 @@ def adjusted_earnings_gap(result: XbrlResult, as_of: str, years: int, revenue: S
     cash = annual(result, CASH, as_of, instant=True)
     ends = [e for e in list(revenue)[-years:] if e in ni]
     if not ends:
+        s["note"] = _untagged_note(ni, NET_INCOME)
         return s
     for e in ends:
         p = {"fiscal_year_end": e, "gaap_net_income": ni[e].val, "gaap_net_loss": ni[e].val < 0,
@@ -322,6 +332,7 @@ def earnings_quality(result: XbrlResult, as_of: str, years: int, revenue: Series
     fys = list(revenue)
     ends = [e for e in fys[-years:] if e in ni and e in cfo]
     if not ends:
+        s["note"] = _untagged_note(ni, NET_INCOME) if not ni else _untagged_note(cfo, CFO)
         return s
     s["note"] = ("DSO uses year-end receivables (average receivables is the textbook basis), so "
                  "a fast-growing company reads high. FCF = operating cash flow - capex.")
