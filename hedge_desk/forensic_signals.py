@@ -5,12 +5,13 @@ Unchained* posts (paraphrased, linked; nothing reproduced) or standard forensic 
 computed only from SEC filings:
 
 * every value carries its evidence: XBRL concept, accession number, form, filing date and period;
-* only facts filed on or before ``as_of`` are used (``sec_xbrl.concept_series``), restatements
-  are flagged;
+* annual values come from 10-K filings only, filed on or before ``as_of``; restatements between
+  10-Ks are flagged per period and listed per signal;
 * each signal stands alone with its benign explanation. There is **no composite score, rank,
-  probability or price target** (ADR-0007); ``scan`` never returns one;
-* a part that company facts cannot support (notes text, segment axes, 8-K exhibits, prices) is
-  listed under ``not_computed`` with the reason. Nothing is estimated or filled in.
+  probability or price target** (ADR-0007); ``scan`` returns only the keys in ``SCAN_KEYS``;
+* a metric that cannot be computed is ``None`` with a reason in ``missing``; a part that company
+  facts cannot support (notes text, segment axes, 8-K exhibits, prices) is listed in
+  ``not_computed``. Nothing is estimated or filled in.
 
 Pure functions over an injected ``XbrlResult``: no network call here. Ships dark (no caller) until
 the GP enables Desk 5's forensic scan; ``trade_authorized`` is always False.
@@ -20,12 +21,15 @@ from __future__ import annotations
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from hedge_desk.data.sec_xbrl import Fact, XbrlResult, concept_series
+from hedge_desk.data.sec_xbrl import Fact, XbrlResult
 
 MODEL_ID = "desk5-forensic-signals"
 MODEL_VERSION = "1.0.0"
 BASIS = "RESEARCH_LEAD_FROM_FILINGS_NOT_A_TRADE"
 DEFAULT_YEARS = 4
+ANNUAL_FORMS = ("10-K", "10-K/A")
+YEAR_DAYS = (350, 380)
+TREND_BASIS = "first_vs_last_period"
 
 POST_BIG_SAFE = "https://michaeljburry.substack.com/p/big-safe-stocks-ranking-the-stock"
 POST_SAY_IT = "https://michaeljburry.substack.com/p/say-it-aint-so-nvidia-on-fire-read"
@@ -36,9 +40,9 @@ SLOAN_1996 = ("Sloan, R. G. (1996). Do stock prices fully reflect information in
               "cash flows about future earnings? The Accounting Review 71(3), 289-315.")
 
 # Ordered fallbacks: companies and years tag the same economic item differently. The concept
-# actually used is recorded per period, and a change of concept inside a series is flagged.
-REVENUE = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
-           "SalesRevenueNet")
+# actually used is recorded per period, and a change of concept inside a trended series makes the
+# trend NOT_COMPARABLE.
+REVENUE = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet")
 CAPEX = ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets")
 DA = ("DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
       "DepreciationAmortizationAndAccretionNet", "Depreciation")
@@ -53,11 +57,18 @@ CFO = ("NetCashProvidedByUsedInOperatingActivities",)
 ASSETS = ("Assets",)
 RECEIVABLES = ("AccountsReceivableNetCurrent",)
 SBC = ("ShareBasedCompensation", "AllocatedShareBasedCompensationExpense")
-DEBT = ("LongTermDebt", "LongTermDebtNoncurrent")
+DEBT = ("LongTermDebt",)          # total long-term debt incl. current portion; no noncurrent mix
 CASH = ("CashAndCashEquivalentsAtCarryingValue",)
 
 ALL_CONCEPTS = tuple(sorted(set(REVENUE + CAPEX + DA + FINANCING + PURCHASE_OBLIGATION + INVENTORY
                                 + NET_INCOME + CFO + ASSETS + RECEIVABLES + SBC + DEBT + CASH)))
+
+SCAN_KEYS = frozenset({"model", "basis", "as_of", "cik", "entity", "provider", "data_status",
+                       "data_reason", "data_fetched_at", "trade_authorized", "fiscal_years",
+                       "signals"})
+SIGNAL_KEYS = frozenset({"signal", "title", "status", "periods", "trend", "trend_basis",
+                         "trend_of", "method", "rationale", "benign_explanation", "not_computed",
+                         "concept_changes", "restated_periods", "note"})
 
 Series = Dict[str, Fact]          # fiscal year end -> fact
 
@@ -66,19 +77,42 @@ def _days(start: str, end: str) -> int:
     return (date.fromisoformat(end) - date.fromisoformat(start)).days
 
 
-def annual(result: XbrlResult, concepts: Sequence[str], as_of: str, instant: bool) -> Series:
-    """Fiscal-year values from 10-K filings, first concept in ``concepts`` wins per period.
+def _is_year(start: Optional[str], end: str) -> bool:
+    return start is not None and YEAR_DAYS[0] <= _days(start, end) <= YEAR_DAYS[1]
 
-    Durations must span a fiscal year (350-380 days); instants have no start date."""
+
+def _annual_one(result: XbrlResult, concept: str, as_of: str, instant: bool) -> Series:
+    """One concept's fiscal-year values from 10-K rows only (other forms are dropped BEFORE the
+    latest-filing-wins step, so a 10-Q or proxy comparative can never hide the 10-K value)."""
+    if result.payload is None:
+        return {}
+    rows = (result.payload["facts"].get("us-gaap", {}).get(concept, {})
+            .get("units", {}).get("USD", []))
+    groups: Dict[Tuple[Optional[str], str], List[dict]] = {}
+    for r in rows:
+        if r.get("form") not in ANNUAL_FORMS or r["filed"] > as_of:
+            continue
+        start = r.get("start")
+        if (start is None) if instant else _is_year(start, r["end"]):
+            groups.setdefault((start, r["end"]), []).append(r)
+    out: Series = {}
+    for (start, end), group in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][0] or "")):
+        group.sort(key=lambda r: (r["filed"], r["accn"]))
+        last = group[-1]
+        if end in out:          # two year-long periods ending the same day: keep the first seen
+            continue
+        out[end] = Fact("us-gaap", concept, "USD", start, end, float(last["val"]), last["accn"],
+                        last["form"], last.get("fy"), last.get("fp"), last["filed"],
+                        any(r["val"] != last["val"] for r in group[:-1]))
+    return out
+
+
+def annual(result: XbrlResult, concepts: Sequence[str], as_of: str, instant: bool) -> Series:
+    """Fiscal-year values from 10-K filings; the first concept in ``concepts`` wins per period."""
     out: Series = {}
     for concept in concepts:
-        for f in concept_series(result, "us-gaap", concept, "USD", as_of):
-            if not f.form.startswith("10-K") or f.end in out:
-                continue
-            if instant and f.start is None:
-                out[f.end] = f
-            elif not instant and f.start is not None and 350 <= _days(f.start, f.end) <= 380:
-                out[f.end] = f
+        for end, f in _annual_one(result, concept, as_of, instant).items():
+            out.setdefault(end, f)
     return dict(sorted(out.items()))
 
 
@@ -94,7 +128,8 @@ def _ratio(a: Optional[Fact], b: Optional[Fact]) -> Optional[float]:
     return round(a.val / b.val, 4)
 
 
-def _trend(values: List[Optional[float]]) -> str:
+def trend(values: List[Optional[float]]) -> str:
+    """First versus last available value (``TREND_BASIS``); not a fit, not a steady move."""
     vals = [v for v in values if v is not None]
     if len(vals) < 2:
         return "INSUFFICIENT_PERIODS"
@@ -103,8 +138,8 @@ def _trend(values: List[Optional[float]]) -> str:
     return "FALLING" if vals[-1] < vals[0] else "FLAT"
 
 
-def _concept_changed(*series: Series) -> List[str]:
-    """One entry per input series whose concept changes across the periods shown."""
+def concept_changes(*series: Series) -> List[str]:
+    """One entry per input series whose concept changes across the periods given."""
     out = []
     for ser in series:
         seen: List[str] = []
@@ -116,19 +151,40 @@ def _concept_changed(*series: Series) -> List[str]:
     return out
 
 
-def _finish(s: dict, values: List[Optional[float]]) -> None:
-    """Trend from first to last period, unless the underlying concept changed in between."""
-    s["trend"] = ("NOT_COMPARABLE_CONCEPT_CHANGED" if s["concept_changes"] else _trend(values))
+def _pick(ser: Series, ends: Sequence[str]) -> Series:
+    return {e: ser[e] for e in ends if e in ser}
+
+
+def _prior_year(ends: Sequence[str], e: str) -> Optional[str]:
+    """The fiscal year end about one year before ``e`` (350-380 days), else None."""
+    for p in ends:
+        if p < e and YEAR_DAYS[0] <= _days(p, e) <= YEAR_DAYS[1]:
+            return p
+    return None
 
 
 def _signal(sid: str, title: str, method: dict, benign: str, rationale: str) -> dict:
     return {"signal": sid, "title": title, "status": "NOT_REPORTED", "periods": [],
-            "trend": None, "method": method, "rationale": rationale,
-            "benign_explanation": benign, "not_computed": [], "concept_changes": []}
+            "trend": None, "trend_basis": TREND_BASIS, "trend_of": None, "method": method,
+            "rationale": rationale, "benign_explanation": benign, "not_computed": [],
+            "concept_changes": [], "restated_periods": []}
 
 
-def _fiscal_years(revenue: Series, years: int) -> List[str]:
-    return list(revenue)[-years:]
+def _finish(s: dict, trend_of: str, trend_series: Sequence[Series]) -> None:
+    """Trend of one metric, NOT_COMPARABLE if any series feeding that metric changed concept."""
+    s["trend_of"] = trend_of
+    s["concept_changes"] = concept_changes(*trend_series)
+    s["trend"] = ("NOT_COMPARABLE_CONCEPT_CHANGED" if s["concept_changes"]
+                  else trend([p.get(trend_of) for p in s["periods"]]))
+    s["restated_periods"] = sorted({p["fiscal_year_end"] for p in s["periods"]
+                                    if any(e["restated"] for e in p["evidence"])})
+
+
+def _set(p: dict, name: str, value, reason: str) -> None:
+    """A metric value, or None with its reason in ``p['missing']``."""
+    p[name] = value
+    if value is None:
+        p.setdefault("missing", {})[name] = reason
 
 
 def depreciation_strain(result: XbrlResult, as_of: str, years: int) -> dict:
@@ -143,15 +199,14 @@ def depreciation_strain(result: XbrlResult, as_of: str, years: int) -> dict:
                               "reason": "NOTES_TEXT_NOT_IN_COMPANY_FACTS"})
     capex = annual(result, CAPEX, as_of, instant=False)
     da = annual(result, DA, as_of, instant=False)
-    ends = [e for e in _fiscal_years(capex, years + 2) if e in da][-years:]
+    ends = [e for e in capex if e in da][-years:]
     if not ends:
         return s
     for e in ends:
         s["periods"].append({"fiscal_year_end": e, "capex_over_da": _ratio(capex[e], da[e]),
                              "evidence": [evidence(capex[e]), evidence(da[e])]})
     s["status"] = "COMPUTED"
-    s["concept_changes"] = _concept_changed({e: capex[e] for e in ends}, {e: da[e] for e in ends})
-    _finish(s, [p["capex_over_da"] for p in s["periods"]])
+    _finish(s, "capex_over_da", [_pick(capex, ends), _pick(da, ends)])
     return s
 
 
@@ -165,7 +220,7 @@ def customer_financing(result: XbrlResult, as_of: str, years: int, revenue: Seri
     s["not_computed"].append({"part": "related-party commitments",
                               "reason": "NOTES_TEXT_NOT_IN_COMPANY_FACTS"})
     fin = annual(result, FINANCING, as_of, instant=True)
-    ends = [e for e in _fiscal_years(revenue, years) if e in fin]
+    ends = [e for e in list(revenue)[-years:] if e in fin]
     if not ends:
         s["note"] = ("No guarantee or financing-receivable amount is tagged in company facts; "
                      "check the guarantees and commitments notes of the 10-K.")
@@ -174,8 +229,7 @@ def customer_financing(result: XbrlResult, as_of: str, years: int, revenue: Seri
         s["periods"].append({"fiscal_year_end": e, "over_revenue": _ratio(fin[e], revenue[e]),
                              "evidence": [evidence(fin[e]), evidence(revenue[e])]})
     s["status"] = "COMPUTED"
-    s["concept_changes"] = _concept_changed({e: fin[e] for e in ends})
-    _finish(s, [p["over_revenue"] for p in s["periods"]])
+    _finish(s, "over_revenue", [_pick(fin, ends), _pick(revenue, ends)])
     return s
 
 
@@ -188,17 +242,20 @@ def commitment_overhang(result: XbrlResult, as_of: str, years: int, revenue: Ser
                 "Obligations that grow faster than revenue or inventory.")
     po = annual(result, PURCHASE_OBLIGATION, as_of, instant=True)
     inv = annual(result, INVENTORY, as_of, instant=True)
-    ends = [e for e in _fiscal_years(revenue, years) if e in po]
+    ends = [e for e in list(revenue)[-years:] if e in po]
     if not ends:
         s["note"] = "No purchase-obligation amount is tagged in company facts for these years."
         return s
     for e in ends:
-        ev = [evidence(po[e]), evidence(revenue[e])] + ([evidence(inv[e])] if e in inv else [])
-        s["periods"].append({"fiscal_year_end": e, "over_revenue": _ratio(po[e], revenue[e]),
-                             "over_inventory": _ratio(po[e], inv.get(e)), "evidence": ev})
+        p = {"fiscal_year_end": e, "evidence": [evidence(po[e]), evidence(revenue[e])]}
+        _set(p, "over_revenue", _ratio(po[e], revenue[e]), "REVENUE_ZERO")
+        _set(p, "over_inventory", _ratio(po[e], inv.get(e)),
+             "NO_INVENTORY_TAGGED" if e not in inv else "INVENTORY_ZERO")
+        if e in inv:
+            p["evidence"].append(evidence(inv[e]))
+        s["periods"].append(p)
     s["status"] = "COMPUTED"
-    s["concept_changes"] = _concept_changed({e: po[e] for e in ends})
-    _finish(s, [p["over_revenue"] for p in s["periods"]])
+    _finish(s, "over_revenue", [_pick(po, ends), _pick(revenue, ends)])
     return s
 
 
@@ -221,24 +278,29 @@ def adjusted_earnings_gap(result: XbrlResult, as_of: str, years: int, revenue: S
                  "with GAAP losses and heavy net debt, deserves scrutiny of what is adjusted."},
                 "Adjustments for acquisition amortization or one-off items can be legitimate; "
                 "the question is whether they recur every year.",
-                "GAAP net loss or falling GAAP income alongside rising net debt.")
-    s["not_computed"] += [{"part": "non-GAAP earnings", "reason": "8K_EXHIBIT_99_NOT_IN_COMPANY_FACTS"},
-                          {"part": "net debt / market cap", "reason": "NEEDS_PRICE_INPUT"}]
+                "GAAP net loss or falling GAAP income alongside rising debt.")
+    s["not_computed"] += [
+        {"part": "non-GAAP earnings", "reason": "8K_EXHIBIT_99_NOT_IN_COMPANY_FACTS"},
+        {"part": "net debt / market cap", "reason": "NEEDS_PRICE_INPUT"},
+        {"part": "marketable securities and short-term borrowings in net debt",
+         "reason": "NOT_INCLUDED_IN_LONG_TERM_DEBT_MINUS_CASH"}]
     ni = annual(result, NET_INCOME, as_of, instant=False)
     debt = annual(result, DEBT, as_of, instant=True)
     cash = annual(result, CASH, as_of, instant=True)
-    ends = [e for e in _fiscal_years(revenue, years) if e in ni]
+    ends = [e for e in list(revenue)[-years:] if e in ni]
     if not ends:
         return s
     for e in ends:
-        nd = (debt[e].val - cash[e].val) if (e in debt and e in cash) else None
-        ev = [evidence(ni[e])] + [evidence(x[e]) for x in (debt, cash) if e in x]
-        s["periods"].append({"fiscal_year_end": e, "gaap_net_income": ni[e].val,
-                             "gaap_net_loss": ni[e].val < 0, "net_debt": nd, "evidence": ev})
+        p = {"fiscal_year_end": e, "gaap_net_income": ni[e].val, "gaap_net_loss": ni[e].val < 0,
+             "evidence": [evidence(ni[e])] + [evidence(x[e]) for x in (debt, cash) if e in x],
+             "long_term_debt_minus_cash_definition":
+                 "LongTermDebt (incl. current portion) - CashAndCashEquivalentsAtCarryingValue"}
+        _set(p, "long_term_debt_minus_cash",
+             (debt[e].val - cash[e].val) if (e in debt and e in cash) else None,
+             "NO_LONG_TERM_DEBT_TAGGED" if e not in debt else "NO_CASH_TAGGED")
+        s["periods"].append(p)
     s["status"] = "PARTIAL"
-    s["concept_changes"] = _concept_changed({e: ni[e] for e in ends},
-                                            {e: debt[e] for e in ends if e in debt})
-    _finish(s, [p["gaap_net_income"] for p in s["periods"]])
+    _finish(s, "gaap_net_income", [_pick(ni, ends)])
     return s
 
 
@@ -261,43 +323,55 @@ def earnings_quality(result: XbrlResult, as_of: str, years: int, revenue: Series
     ends = [e for e in fys[-years:] if e in ni and e in cfo]
     if not ends:
         return s
+    s["note"] = ("DSO uses year-end receivables (average receivables is the textbook basis), so "
+                 "a fast-growing company reads high. FCF = operating cash flow - capex.")
     for e in ends:
-        i = fys.index(e)
-        prev = fys[i - 1] if i > 0 else None
+        prev = _prior_year(fys, e)
         p: dict = {"fiscal_year_end": e, "evidence": [evidence(revenue[e]), evidence(ni[e]),
                                                       evidence(cfo[e])]}
-        if prev and e in assets and prev in assets:
-            avg = (assets[e].val + assets[prev].val) / 2
-            p["accruals_ratio"] = round((ni[e].val - cfo[e].val) / avg, 4) if avg else None
-            p["evidence"] += [evidence(assets[e]), evidence(assets[prev])]
+        if prev is None:
+            _set(p, "accruals_ratio", None, "NO_PRIOR_FISCAL_YEAR")
+        elif e not in assets or prev not in assets:
+            _set(p, "accruals_ratio", None, "NO_ASSETS_TAGGED")
         else:
-            p["accruals_ratio"] = None
+            avg = (assets[e].val + assets[prev].val) / 2
+            _set(p, "accruals_ratio", round((ni[e].val - cfo[e].val) / avg, 4) if avg else None,
+                 "ASSETS_ZERO")
+            p["evidence"] += [evidence(assets[e]), evidence(assets[prev])]
         if e in ar and revenue[e].val:
-            p["dso_days_year_end"] = round(ar[e].val / revenue[e].val * 365, 1)
+            _set(p, "dso_days_year_end", round(ar[e].val / revenue[e].val * 365, 1), "")
             p["evidence"].append(evidence(ar[e]))
         else:
-            p["dso_days_year_end"] = None
-        if prev and e in inv and prev in inv and inv[prev].val and revenue[prev].val:
-            p["inventory_growth_minus_revenue_growth"] = round(
-                inv[e].val / inv[prev].val - revenue[e].val / revenue[prev].val, 4)
+            _set(p, "dso_days_year_end", None,
+                 "NO_RECEIVABLES_TAGGED" if e not in ar else "REVENUE_ZERO")
+        if e not in inv:
+            _set(p, "inventory_growth_minus_revenue_growth", None, "NO_INVENTORY_TAGGED")
+        elif prev is None or prev not in inv:
+            _set(p, "inventory_growth_minus_revenue_growth", None, "NO_PRIOR_FISCAL_YEAR")
+        elif not inv[prev].val or not revenue[prev].val:
+            _set(p, "inventory_growth_minus_revenue_growth", None, "PRIOR_YEAR_ZERO")
+        else:
+            _set(p, "inventory_growth_minus_revenue_growth",
+                 round(inv[e].val / inv[prev].val - revenue[e].val / revenue[prev].val, 4), "")
             p["evidence"] += [evidence(inv[e]), evidence(inv[prev]), evidence(revenue[prev])]
+        if e not in sbc:
+            _set(p, "sbc_over_revenue", None, "NO_SBC_TAGGED")
+            _set(p, "sbc_over_fcf", None, "NO_SBC_TAGGED")
         else:
-            p["inventory_growth_minus_revenue_growth"] = None
-        if e in sbc:
-            p["sbc_over_revenue"] = _ratio(sbc[e], revenue[e])
-            fcf = cfo[e].val - capex[e].val if e in capex else None
-            p["sbc_over_fcf"] = round(sbc[e].val / fcf, 4) if fcf and fcf > 0 else None
             p["evidence"].append(evidence(sbc[e]))
-            if e in capex:
+            _set(p, "sbc_over_revenue", _ratio(sbc[e], revenue[e]), "REVENUE_ZERO")
+            if e not in capex:
+                p["fcf"] = None
+                _set(p, "sbc_over_fcf", None, "NO_CAPEX_TAGGED")
+            else:
                 p["evidence"].append(evidence(capex[e]))
-        else:
-            p["sbc_over_revenue"] = p["sbc_over_fcf"] = None
+                p["fcf"] = cfo[e].val - capex[e].val
+                _set(p, "sbc_over_fcf",
+                     round(sbc[e].val / p["fcf"], 4) if p["fcf"] > 0 else None,
+                     "FCF_NOT_POSITIVE")
         s["periods"].append(p)
     s["status"] = "COMPUTED"
-    s["concept_changes"] = _concept_changed({e: sbc[e] for e in ends if e in sbc},
-                                            {e: capex[e] for e in ends if e in capex})
-    s["trend_of"] = "accruals_ratio"
-    _finish(s, [p["accruals_ratio"] for p in s["periods"]])
+    _finish(s, "accruals_ratio", [_pick(ni, ends), _pick(cfo, ends), _pick(assets, ends)])
     return s
 
 
@@ -316,10 +390,15 @@ def scan(result: XbrlResult, as_of: str, years: int = DEFAULT_YEARS) -> dict:
     """All seven signals for one company, point-in-time at ``as_of``. Never a composite."""
     if not isinstance(years, int) or isinstance(years, bool) or not 1 <= years <= 10:
         raise ValueError("years must be an int in [1, 10]")
+    try:
+        date.fromisoformat(as_of)
+    except (TypeError, ValueError):
+        raise ValueError("as_of must be YYYY-MM-DD") from None
     out = {"model": f"{MODEL_ID} {MODEL_VERSION}", "basis": BASIS, "as_of": as_of,
            "cik": result.cik, "entity": result.entity, "provider": result.provider,
            "data_status": result.status, "data_reason": result.reason,
-           "data_fetched_at": result.fetched_at, "trade_authorized": False, "signals": []}
+           "data_fetched_at": result.fetched_at, "trade_authorized": False,
+           "fiscal_years": [], "signals": []}
     if result.payload is None:
         out["signals"] = [dict(_signal(sid, sid, {}, "", ""), status="DATA_UNAVAILABLE",
                                note=f"SEC company facts {result.status}: {result.reason}")
@@ -343,4 +422,5 @@ SIGNAL_IDS: Tuple[str, ...] = ("depreciation_strain", "customer_financing", "com
                                "disclosure_change", "adjusted_earnings_gap", "earnings_quality",
                                "narrative_premium")
 
-__all__ = ["ALL_CONCEPTS", "BASIS", "MODEL_ID", "MODEL_VERSION", "SIGNAL_IDS", "annual", "scan"]
+__all__ = ["ALL_CONCEPTS", "BASIS", "MODEL_ID", "MODEL_VERSION", "SCAN_KEYS", "SIGNAL_IDS",
+           "SIGNAL_KEYS", "annual", "concept_changes", "scan", "trend"]
