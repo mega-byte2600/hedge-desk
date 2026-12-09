@@ -1,19 +1,21 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# PR title
+fix(cboe): send Referer header so the delayed-quotes chain stops 403ing (re-applied on rewritten main)
 
-## What changed
+# PR body
+## Problem
+`cdn.cboe.com/api/global/delayed_quotes/options/{SYMBOL}.json` returns 403
+for every request without a Cboe `Referer` header. The fix was pushed
+2026-12-02 on `toby/wednesday-cboe-referer-2026-12-02` but never merged,
+and main's history rewrite after 2026-12-07 left that branch diverged
+(merge-base 2026-11-18). Production `/api/health` is RED
+(Options/Cboe=DOWN, Options/CSP scan=DOWN).
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+## Change
+- `hedge_desk/cboe_chain.py`: send `Referer: https://www.cboe.com/`.
+  One header; fail-closed behavior unchanged.
+- `tests/test_cboe_chain.py`: deterministic header test, no network.
+- Refresh stale `HANDOFF.md` / `PR_BODY.md` copies.
 
-## Validation
-
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
-
-## Review focus
-
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+## Verification (2026-12-09)
+- Targeted: 11 passed. Full suite: 1,429 passed, 51 subtests, 0 failed.
+- Live patched transport: SPY 200, 14,164 contracts.
