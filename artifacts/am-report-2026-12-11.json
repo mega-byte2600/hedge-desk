@@ -1,7 +1,7 @@
 {
   "schema_version": "hedge-desk-nightly-2.2.0",
   "mode": "REAL_EOD_NIGHTLY",
-  "generated_at": "2026-12-12T04:54:53.435887+00:00",
+  "generated_at": "2026-12-13T04:54:57.612173+00:00",
   "watchlist": [
     "NKE",
     "CCL",
@@ -12,7 +12,7 @@
     "DVN"
   ],
   "eod_batch_status": "READY_FOR_RESEARCH",
-  "eod_manifest_sha256": "02b20bf8f3d25899074b1bd9170554f255dc75802584a6330f73570b4b4afe0f",
+  "eod_manifest_sha256": "78249f721b9b36292fdebff60490078106920930fb972ad61d35b63fff5ff205",
   "data_freshness": {
     "schema_version": "hedge-desk-data-freshness-1.0.0",
     "expected_trading_day": "2026-12-11",
@@ -2368,10 +2368,6 @@
     ],
     "treasury_10y": [
       [
-        "2026-10-13",
-        "5.21"
-      ],
-      [
         "2026-10-14",
         "5.19"
       ],
@@ -2533,10 +2529,6 @@
       ]
     ],
     "treasury_2y": [
-      [
-        "2026-10-13",
-        "4.79"
-      ],
       [
         "2026-10-14",
         "4.82"
@@ -2717,7 +2709,7 @@
       ],
       [
         "2026-12-11",
-        "76.94999694824219"
+        "77.19999694824219"
       ]
     ]
   },
@@ -6501,9 +6493,19 @@
       "symbol": "NKE",
       "reason": "cboe_fetch_403"
     },
+    "CCL": {
+      "mode": "BLOCKED",
+      "symbol": "CCL",
+      "reason": "cboe_fetch_403"
+    },
     "LYFT": {
       "mode": "BLOCKED",
       "symbol": "LYFT",
+      "reason": "cboe_fetch_403"
+    },
+    "NCLH": {
+      "mode": "BLOCKED",
+      "symbol": "NCLH",
       "reason": "cboe_fetch_403"
     },
     "F": {
@@ -6516,19 +6518,9 @@
       "symbol": "DVN",
       "reason": "cboe_fetch_403"
     },
-    "CCL": {
-      "mode": "BLOCKED",
-      "symbol": "CCL",
-      "reason": "cboe_fetch_403"
-    },
     "AAL": {
       "mode": "BLOCKED",
       "symbol": "AAL",
-      "reason": "cboe_fetch_403"
-    },
-    "NCLH": {
-      "mode": "BLOCKED",
-      "symbol": "NCLH",
       "reason": "cboe_fetch_403"
     }
   },
@@ -6606,7 +6598,7 @@
   "rates_environment": {
     "schema_version": "hedge-desk-rates-desk-1.0.0",
     "mode": "REAL_FRED_RATES",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-13",
     "fed_funds_effective_rate": "4.14",
     "fed_funds_latest_date": "2026-12-10",
     "fed_funds_change_over_window": "0.26",
@@ -6619,10 +6611,6 @@
     "curve_shape": "UPWARD_SLOPING",
     "lookback_days": 60,
     "treasury_2y_history": [
-      [
-        "2026-10-13",
-        "4.79"
-      ],
       [
         "2026-10-14",
         "4.82"
@@ -6785,10 +6773,6 @@
       ]
     ],
     "treasury_10y_history": [
-      [
-        "2026-10-13",
-        "5.21"
-      ],
       [
         "2026-10-14",
         "5.19"
@@ -7239,7 +7223,7 @@
   "macro_environment": {
     "schema_version": "hedge-desk-macro-desk-1.0.0",
     "mode": "REAL_FRED_MACRO",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-13",
     "data_source": "fred-public-csv-http-200",
     "trade_authorized": false,
     "blocked": [],
@@ -7259,10 +7243,10 @@
     "mode": "REAL_YAHOO_WTI",
     "symbol": "CL=F",
     "as_of": "2026-12-11",
-    "last_close": "76.94999694824219",
+    "last_close": "77.19999694824219",
     "window_first_date": "2026-12-07",
     "window_first_close": "81.58999633789062",
-    "net_change_over_window": "-4.63999938964843",
+    "net_change_over_window": "-4.38999938964843",
     "observation_count": 5,
     "window_closes": [
       [
@@ -7283,7 +7267,7 @@
       ],
       [
         "2026-12-11",
-        "76.94999694824219"
+        "77.19999694824219"
       ]
     ],
     "lookback_days": 5,
@@ -7323,7 +7307,7 @@
         "provider_id": "fred",
         "dataset": "DFF",
         "status": "LIVE",
-        "observation_count": 13,
+        "observation_count": 12,
         "observations": [
           {
             "date": "2026-12-06",
@@ -8088,6 +8072,215 @@
         "observation_count": 25,
         "observations": [
           {
+            "event_id": "us7000u5ws",
+            "magnitude": 5.3,
+            "time": 1797112323000,
+            "place": "south of the Fiji Islands",
+            "longitude": 179.7949,
+            "latitude": -25.3125,
+            "depth_km": 513.848,
+            "title": "M 5.3 - south of the Fiji Islands",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ws"
+          },
+          {
+            "event_id": "us7000u5wn",
+            "magnitude": 4.8,
+            "time": 1797110549748,
+            "place": "131 km WSW of Nikolski, Alaska",
+            "longitude": -170.5318,
+            "latitude": 52.339,
+            "depth_km": 48.68,
+            "title": "M 4.8 - 131 km WSW of Nikolski, Alaska",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wn"
+          },
+          {
+            "event_id": "us7000u5wj",
+            "magnitude": 4.9,
+            "time": 1797107874448,
+            "place": "41 km WSW of Panguna, Papua New Guinea",
+            "longitude": 155.1248,
+            "latitude": -6.4178,
+            "depth_km": 124.717,
+            "title": "M 4.9 - 41 km WSW of Panguna, Papua New Guinea",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wj"
+          },
+          {
+            "event_id": "us7000u5wd",
+            "magnitude": 4.5,
+            "time": 1797104327454,
+            "place": "268 km NW of Abepura, Indonesia",
+            "longitude": 138.6842,
+            "latitude": -1.1657,
+            "depth_km": 10,
+            "title": "M 4.5 - 268 km NW of Abepura, Indonesia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wd"
+          },
+          {
+            "event_id": "us7000u5vw",
+            "magnitude": 4.6,
+            "time": 1797094662053,
+            "place": "54 km S of Shikotan, Russia",
+            "longitude": 146.8204,
+            "latitude": 43.318,
+            "depth_km": 51.439,
+            "title": "M 4.6 - 54 km S of Shikotan, Russia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vw"
+          },
+          {
+            "event_id": "us7000u5wg",
+            "magnitude": 4.5,
+            "time": 1797094068492,
+            "place": "west of Macquarie Island",
+            "longitude": 148.7497,
+            "latitude": -59.016,
+            "depth_km": 10,
+            "title": "M 4.5 - west of Macquarie Island",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wg"
+          },
+          {
+            "event_id": "us7000u5vq",
+            "magnitude": 4.5,
+            "time": 1797092183748,
+            "place": "173 km N of Lospalos, Timor Leste",
+            "longitude": 126.96,
+            "latitude": -6.9536,
+            "depth_km": 388.992,
+            "title": "M 4.5 - 173 km N of Lospalos, Timor Leste",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vq"
+          },
+          {
+            "event_id": "us7000u5vj",
+            "magnitude": 4.9,
+            "time": 1797089722180,
+            "place": "196 km NNW of Houma, Tonga",
+            "longitude": -176.2355,
+            "latitude": -19.6296,
+            "depth_km": 272.081,
+            "title": "M 4.9 - 196 km NNW of Houma, Tonga",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vj"
+          },
+          {
+            "event_id": "us7000u5v3",
+            "magnitude": 4.8,
+            "time": 1797084155758,
+            "place": "Reykjanes Ridge",
+            "longitude": -31.2237,
+            "latitude": 58.9085,
+            "depth_km": 10,
+            "title": "M 4.8 - Reykjanes Ridge",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5v3"
+          },
+          {
+            "event_id": "us7000u5uz",
+            "magnitude": 4.8,
+            "time": 1797083060909,
+            "place": "Reykjanes Ridge",
+            "longitude": -30.8914,
+            "latitude": 58.8612,
+            "depth_km": 10,
+            "title": "M 4.8 - Reykjanes Ridge",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5uz"
+          },
+          {
+            "event_id": "us7000u5ur",
+            "magnitude": 5.1,
+            "time": 1797080949689,
+            "place": "Reykjanes Ridge",
+            "longitude": -30.9467,
+            "latitude": 58.9597,
+            "depth_km": 10,
+            "title": "M 5.1 - Reykjanes Ridge",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ur"
+          },
+          {
+            "event_id": "us7000u5ua",
+            "magnitude": 5.4,
+            "time": 1797074440920,
+            "place": "199 km NW of Tobelo, Indonesia",
+            "longitude": 126.5693,
+            "latitude": 2.803,
+            "depth_km": 51.345,
+            "title": "M 5.4 - 199 km NW of Tobelo, Indonesia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua"
+          },
+          {
+            "event_id": "us7000u5u9",
+            "magnitude": 5.2,
+            "time": 1797074240823,
+            "place": "129 km ENE of Moc\u00edmboa, Mozambique",
+            "longitude": 41.4425,
+            "latitude": -10.8544,
+            "depth_km": 10,
+            "title": "M 5.2 - 129 km ENE of Moc\u00edmboa, Mozambique",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9"
+          },
+          {
+            "event_id": "us7000u5u2",
+            "magnitude": 4.9,
+            "time": 1797067667617,
+            "place": "12 km ESE of Bukid, Philippines",
+            "longitude": 125.4989,
+            "latitude": 5.5154,
+            "depth_km": 207.319,
+            "title": "M 4.9 - 12 km ESE of Bukid, Philippines",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u2"
+          },
+          {
+            "event_id": "us7000u5tm",
+            "magnitude": 4.6,
+            "time": 1797063456287,
+            "place": "179 km NW of Tobelo, Indonesia",
+            "longitude": 126.7187,
+            "latitude": 2.7082,
+            "depth_km": 46.577,
+            "title": "M 4.6 - 179 km NW of Tobelo, Indonesia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5tm"
+          },
+          {
+            "event_id": "us7000u5th",
+            "magnitude": 4.8,
+            "time": 1797062360916,
+            "place": "29 km SW of San Luque\u00f1o, Mexico",
+            "longitude": -94.057,
+            "latitude": 15.835,
+            "depth_km": 81.949,
+            "title": "M 4.8 - 29 km SW of San Luque\u00f1o, Mexico",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5th"
+          },
+          {
+            "event_id": "us7000u5ta",
+            "magnitude": 4.7,
+            "time": 1797058884758,
+            "place": "16 km NE of Severo-Vostotchnyi Bank, Azerbaijan",
+            "longitude": 49.3624,
+            "latitude": 39.5336,
+            "depth_km": 38.476,
+            "title": "M 4.7 - 16 km NE of Severo-Vostotchnyi Bank, Azerbaijan",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ta"
+          },
+          {
+            "event_id": "us7000u5sj",
+            "magnitude": 4.6,
+            "time": 1797045935187,
+            "place": "247 km SSW of Cilacap, Indonesia",
+            "longitude": 107.9608,
+            "latitude": -9.706,
+            "depth_km": 10,
+            "title": "M 4.6 - 247 km SSW of Cilacap, Indonesia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5sj"
+          },
+          {
+            "event_id": "us7000u5s0",
+            "magnitude": 5,
+            "time": 1797038431651,
+            "place": "178 km NW of Tobelo, Indonesia",
+            "longitude": 126.7571,
+            "latitude": 2.7403,
+            "depth_km": 35,
+            "title": "M 5.0 - 178 km NW of Tobelo, Indonesia",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0"
+          },
+          {
             "event_id": "us7000u5p8",
             "magnitude": 4.7,
             "time": 1797015734164,
@@ -8152,215 +8345,6 @@
             "depth_km": 55.523,
             "title": "M 4.8 - 53 km E of Onagawa Ch\u014d, Japan",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5k4"
-          },
-          {
-            "event_id": "us7000u5je",
-            "magnitude": 4.8,
-            "time": 1796968014753,
-            "place": "16 km ESE of Shi Yomi, India",
-            "longitude": 94.5294,
-            "latitude": 28.4659,
-            "depth_km": 10,
-            "title": "M 4.8 - 16 km ESE of Shi Yomi, India",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5je"
-          },
-          {
-            "event_id": "aka2026yltogv",
-            "magnitude": 5.2,
-            "time": 1796965244616,
-            "place": "8 km NNW of Minto, Alaska",
-            "longitude": -149.4,
-            "latitude": 65.228,
-            "depth_km": 5,
-            "title": "M 5.2 - 8 km NNW of Minto, Alaska",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv"
-          },
-          {
-            "event_id": "us7000u5im",
-            "magnitude": 4.6,
-            "time": 1796958680345,
-            "place": "south of the Fiji Islands",
-            "longitude": 179.3795,
-            "latitude": -23.8559,
-            "depth_km": 601.711,
-            "title": "M 4.6 - south of the Fiji Islands",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5im"
-          },
-          {
-            "event_id": "us7000u5ic",
-            "magnitude": 5,
-            "time": 1796955427302,
-            "place": "81 km S of Panguna, Papua New Guinea",
-            "longitude": 155.3498,
-            "latitude": -7.0379,
-            "depth_km": 35,
-            "title": "M 5.0 - 81 km S of Panguna, Papua New Guinea",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ic"
-          },
-          {
-            "event_id": "us7000u5i7",
-            "magnitude": 4.5,
-            "time": 1796953472297,
-            "place": "Kuril Islands",
-            "longitude": 153.2088,
-            "latitude": 46.2334,
-            "depth_km": 10,
-            "title": "M 4.5 - Kuril Islands",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5i7"
-          },
-          {
-            "event_id": "us6000uhkr",
-            "magnitude": 4.6,
-            "time": 1796937683250,
-            "place": "19 km ENE of Caraballeda, Venezuela",
-            "longitude": -66.6947,
-            "latitude": 10.6966,
-            "depth_km": 10,
-            "title": "M 4.6 - 19 km ENE of Caraballeda, Venezuela",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhkr"
-          },
-          {
-            "event_id": "us6000uhj2",
-            "magnitude": 4.7,
-            "time": 1796925672412,
-            "place": "296 km S of Aqqan, China",
-            "longitude": 82.4206,
-            "latitude": 33.8244,
-            "depth_km": 10,
-            "title": "M 4.7 - 296 km S of Aqqan, China",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2"
-          },
-          {
-            "event_id": "us6000uhhs",
-            "magnitude": 4.7,
-            "time": 1796921807800,
-            "place": "44 km WNW of San Antonio de los Cobres, Argentina",
-            "longitude": -66.6829,
-            "latitude": -24.0022,
-            "depth_km": 192.303,
-            "title": "M 4.7 - 44 km WNW of San Antonio de los Cobres, Argentina",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhs"
-          },
-          {
-            "event_id": "us6000uhhj",
-            "magnitude": 5.1,
-            "time": 1796919733584,
-            "place": "Pulau Pulau Tanimbar, Indonesia",
-            "longitude": 130.2902,
-            "latitude": -7.9559,
-            "depth_km": 10,
-            "title": "M 5.1 - Pulau Pulau Tanimbar, Indonesia",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhj"
-          },
-          {
-            "event_id": "us6000uhgr",
-            "magnitude": 4.9,
-            "time": 1796908591602,
-            "place": "110 km E of Gualaquiza, Ecuador",
-            "longitude": -77.5909,
-            "latitude": -3.3682,
-            "depth_km": 10,
-            "title": "M 4.9 - 110 km E of Gualaquiza, Ecuador",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgr"
-          },
-          {
-            "event_id": "us6000uhgd",
-            "magnitude": 4.5,
-            "time": 1796900678707,
-            "place": "289 km ESE of Levuka, Fiji",
-            "longitude": -178.0828,
-            "latitude": -18.8971,
-            "depth_km": 504.956,
-            "title": "M 4.5 - 289 km ESE of Levuka, Fiji",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgd"
-          },
-          {
-            "event_id": "us6000uhf7",
-            "magnitude": 4.9,
-            "time": 1796888382678,
-            "place": "269 km ESE of Attu Station, Alaska",
-            "longitude": 176.5344,
-            "latitude": 51.5729,
-            "depth_km": 10,
-            "title": "M 4.9 - 269 km ESE of Attu Station, Alaska",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhf7"
-          },
-          {
-            "event_id": "us6000uhet",
-            "magnitude": 4.9,
-            "time": 1796879388093,
-            "place": "227 km NW of Port-Olry, Vanuatu",
-            "longitude": 165.3717,
-            "latitude": -13.8232,
-            "depth_km": 10,
-            "title": "M 4.9 - 227 km NW of Port-Olry, Vanuatu",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhet"
-          },
-          {
-            "event_id": "us6000uhe5",
-            "magnitude": 5.1,
-            "time": 1796868457210,
-            "place": "121 km WNW of Hihifo, Tonga",
-            "longitude": -174.8281,
-            "latitude": -15.4948,
-            "depth_km": 273.043,
-            "title": "M 5.1 - 121 km WNW of Hihifo, Tonga",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhe5"
-          },
-          {
-            "event_id": "us6000uhdn",
-            "magnitude": 4.5,
-            "time": 1796861843110,
-            "place": "12 km SE of K\u00edssamos, Greece",
-            "longitude": 23.7425,
-            "latitude": 35.4048,
-            "depth_km": 10,
-            "title": "M 4.5 - 12 km SE of K\u00edssamos, Greece",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdn"
-          },
-          {
-            "event_id": "us6000uhdh",
-            "magnitude": 5,
-            "time": 1796859949493,
-            "place": "Kermadec Islands, New Zealand",
-            "longitude": -177.4924,
-            "latitude": -30.1991,
-            "depth_km": 10,
-            "title": "M 5.0 - Kermadec Islands, New Zealand",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdh"
-          },
-          {
-            "event_id": "us6000uhd0",
-            "magnitude": 4.5,
-            "time": 1796855315760,
-            "place": "60 km W of Pizarro, Colombia",
-            "longitude": -77.9126,
-            "latitude": 4.995,
-            "depth_km": 10,
-            "title": "M 4.5 - 60 km W of Pizarro, Colombia",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0"
-          },
-          {
-            "event_id": "us6000uhct",
-            "magnitude": 5.1,
-            "time": 1796852504919,
-            "place": "30 km S of Kimbe, Papua New Guinea",
-            "longitude": 150.0895,
-            "latitude": -5.825,
-            "depth_km": 99.076,
-            "title": "M 5.1 - 30 km S of Kimbe, Papua New Guinea",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhct"
-          },
-          {
-            "event_id": "us6000uhc0",
-            "magnitude": 4.6,
-            "time": 1796847672165,
-            "place": "80 km SSW of Lakatoro, Vanuatu",
-            "longitude": 167.0577,
-            "latitude": -16.7422,
-            "depth_km": 10,
-            "title": "M 4.6 - 80 km SSW of Lakatoro, Vanuatu",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhc0"
           }
         ]
       },
@@ -8370,6 +8354,22 @@
         "status": "LIVE",
         "observation_count": 25,
         "observations": [
+          {
+            "event_id": "EONET_25268",
+            "title": "Iceberg B52",
+            "categories": [
+              "seaLakeIce"
+            ],
+            "sources": [
+              "NATICE"
+            ],
+            "date": "2026-12-11T00:00:00Z",
+            "geometry_type": "Point",
+            "coordinates": [
+              -131.38,
+              -74.01
+            ]
+          },
           {
             "event_id": "EONET_27005",
             "title": "Prescribed Fire SL RX - CEDAR SMACKOUT, Pend Oreille, Washington",
@@ -8491,11 +8491,11 @@
             "sources": [
               "JTWC"
             ],
-            "date": "2026-12-11T18:00:00Z",
+            "date": "2026-12-12T12:00:00Z",
             "geometry_type": "Point",
             "coordinates": [
-              74.3,
-              -10.8
+              71.3,
+              -12.6
             ]
           },
           {
@@ -8683,11 +8683,11 @@
             "sources": [
               "NATICE"
             ],
-            "date": "2026-12-04T00:00:00Z",
+            "date": "2026-12-11T00:00:00Z",
             "geometry_type": "Point",
             "coordinates": [
-              -22.11,
-              -58.07
+              -21.77,
+              -57.28
             ]
           },
           {
@@ -8715,11 +8715,11 @@
             "sources": [
               "NATICE"
             ],
-            "date": "2026-11-26T00:00:00Z",
+            "date": "2026-12-11T00:00:00Z",
             "geometry_type": "Point",
             "coordinates": [
-              -40.36,
-              -57.8
+              -38.62,
+              -58.1
             ]
           },
           {
@@ -8752,22 +8752,6 @@
             "coordinates": [
               -82.7985,
               36.36301667
-            ]
-          },
-          {
-            "event_id": "EONET_26569",
-            "title": "Prescribed Fire 2027 TXTMR HFR RX, Matagorda, Texas",
-            "categories": [
-              "wildfires"
-            ],
-            "sources": [
-              "IRWIN"
-            ],
-            "date": "2026-11-18T09:44:00Z",
-            "geometry_type": "Point",
-            "coordinates": [
-              -95.80795,
-              28.762433
             ]
           }
         ]
@@ -8875,539 +8859,313 @@
         "observation_count": 25,
         "observations": [
           {
-            "id": "urn:oid:2.49.0.1.840.0.ee7922dcab1022116407b9b50046d1af6b9fb267.001.1",
+            "id": "urn:oid:2.49.0.1.840.0.ef372e999db0f3167b10b419225c0cafd8225d19.002.1",
+            "event": "Rip Current Statement",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Rip Current Statement issued December 12 at 11:53PM EST until December 14 at 7:00PM EST by NWS Jacksonville FL",
+            "areaDesc": "Coastal Nassau; Coastal Duval; Coastal Flagler; Northeast Coastal St. Johns; Southeast Coastal St. Johns; Coastal Glynn; Coastal Camden",
+            "sent": "2026-12-12T23:53:00-05:00",
+            "effective": "2026-12-12T23:53:00-05:00",
+            "expires": "2026-12-13T16:00:00-05:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.6ef50813a1f76774828cf82ecf02abc419a4efb1.001.2",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 8:52PM PST until December 13 at 9:00AM PST by NWS Eureka CA",
+            "areaDesc": "Coastal waters from Cape Mendocino to Pt. Arena CA out 10 nm",
+            "sent": "2026-12-12T20:52:00-08:00",
+            "effective": "2026-12-12T20:52:00-08:00",
+            "expires": "2026-12-13T05:00:00-08:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.299e0cb5322fbbb1c5bfbbdb03ef2734ec4aa36e.001.1",
+            "event": "Flood Watch",
+            "severity": "Severe",
+            "certainty": "Possible",
+            "urgency": "Future",
+            "headline": "Flood Watch issued December 12 at 11:46PM EST until December 15 at 6:00AM EST by NWS Melbourne FL",
+            "areaDesc": "Inland Volusia; Northern Lake County; Orange; Seminole; Coastal Volusia; Southern Lake County; Inland Northern Brevard; Mainland Northern Brevard; Northern Brevard Barrier Islands; Inland Southern Brevard; Mainland Southern Brevard; Southern Brevard Barrier Islands",
+            "sent": "2026-12-12T23:46:00-05:00",
+            "effective": "2026-12-12T23:46:00-05:00",
+            "expires": "2026-12-15T06:00:00-05:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.683d018398371a9865e65a21d6ee0ff01f99fadb.001.1",
+            "event": "Freeze Watch",
+            "severity": "Severe",
+            "certainty": "Possible",
+            "urgency": "Future",
+            "headline": "Freeze Watch issued December 12 at 10:13PM CST until December 15 at 8:00AM CST by NWS Houston/Galveston TX",
+            "areaDesc": "Houston; Trinity; Madison; Walker; San Jacinto; Polk; Burleson; Brazos; Grimes; Montgomery; Northern Liberty",
+            "sent": "2026-12-12T22:13:00-06:00",
+            "effective": "2026-12-12T22:13:00-06:00",
+            "expires": "2026-12-13T06:15:00-06:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.55d25563bda25391863f0fc85174a9491915b05b.001.1",
             "event": "Wind Advisory",
             "severity": "Moderate",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Wind Advisory issued December 11 at 10:44PM CST until December 12 at 12:00PM CST by NWS Tulsa OK",
-            "areaDesc": "Washington; Tulsa; Wagoner",
-            "sent": "2026-12-11T22:44:00-06:00",
-            "effective": "2026-12-11T22:44:00-06:00",
-            "expires": "2026-12-12T12:00:00-06:00"
+            "headline": "Wind Advisory issued December 12 at 10:54PM EST until December 14 at 7:00AM EST by NWS Morristown TN",
+            "areaDesc": "Johnson; Cocke Smoky Mountains; Southeast Greene; Unicoi; Southeast Carter; Blount Smoky Mountains; Sevier Smoky Mountains; Southeast Monroe",
+            "sent": "2026-12-12T22:54:00-05:00",
+            "effective": "2026-12-12T22:54:00-05:00",
+            "expires": "2026-12-13T16:00:00-05:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.69037d4701179b99ad145fc24a62aa0531327b59.002.2",
-            "event": "Small Craft Advisory",
-            "severity": "Minor",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 8:40PM PST until December 13 at 9:00AM PST by NWS San Francisco CA",
-            "areaDesc": "Waters from Point Pinos to Point Piedras Blancas 10-60 NM",
-            "sent": "2026-12-11T20:40:00-08:00",
-            "effective": "2026-12-11T20:40:00-08:00",
-            "expires": "2026-12-12T04:45:00-08:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.69037d4701179b99ad145fc24a62aa0531327b59.001.2",
-            "event": "Small Craft Advisory",
-            "severity": "Minor",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 8:40PM PST until December 13 at 9:00AM PST by NWS San Francisco CA",
-            "areaDesc": "Waters from Pigeon Point to Point Pinos 10-60 NM",
-            "sent": "2026-12-11T20:40:00-08:00",
-            "effective": "2026-12-11T20:40:00-08:00",
-            "expires": "2026-12-12T04:45:00-08:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.dba4ef94b85283c10f6530cee6d6e8e9790e191c.002.2",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:38PM CST until December 14 at 12:00PM CST by NWS Houston/Galveston TX",
-            "areaDesc": "Waters from Freeport to Matagorda Ship Channel TX from 20 to 60 NM; Waters from High Island to Freeport TX from 20 to 60 NM",
-            "sent": "2026-12-11T22:38:00-06:00",
-            "effective": "2026-12-11T22:38:00-06:00",
-            "expires": "2026-12-12T22:45:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.dba4ef94b85283c10f6530cee6d6e8e9790e191c.001.2",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:38PM CST until December 14 at 12:00PM CST by NWS Houston/Galveston TX",
-            "areaDesc": "Coastal waters from Freeport to Matagorda Ship Channel TX out 20 NM",
-            "sent": "2026-12-11T22:38:00-06:00",
-            "effective": "2026-12-11T22:38:00-06:00",
-            "expires": "2026-12-12T22:45:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.dba4ef94b85283c10f6530cee6d6e8e9790e191c.003.1",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:38PM CST until December 14 at 12:00PM CST by NWS Houston/Galveston TX",
-            "areaDesc": "Coastal waters from High Island to Freeport TX out 20 NM",
-            "sent": "2026-12-11T22:38:00-06:00",
-            "effective": "2026-12-11T22:38:00-06:00",
-            "expires": "2026-12-12T22:45:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.13606a88e2a44af7f4a6b7f592862c7c70e5000d.001.1",
-            "event": "Freeze Warning",
+            "id": "urn:oid:2.49.0.1.840.0.055b31d19470bc1b0ec1eb2c3bc5480dfb7ddf06.001.2",
+            "event": "Winter Storm Warning",
             "severity": "Severe",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Freeze Warning issued December 11 at 8:37PM PST until December 12 at 8:00AM PST by NWS Los Angeles/Oxnard CA",
-            "areaDesc": "Cuyama Valley",
-            "sent": "2026-12-11T20:37:00-08:00",
-            "effective": "2026-12-11T20:37:00-08:00",
-            "expires": "2026-12-12T08:00:00-08:00"
+            "headline": "Winter Storm Warning issued December 12 at 8:50PM MST until December 13 at 5:00PM MST by NWS Albuquerque NM",
+            "areaDesc": "Far Northeast Highlands; Northeast Highlands",
+            "sent": "2026-12-12T20:50:00-07:00",
+            "effective": "2026-12-12T20:50:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.09270d798eddb5e08e139e7a62050ab05e4e1c4d.001.2",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:34PM CST until December 14 at 12:00PM CST by NWS Brownsville TX",
-            "areaDesc": "Coastal waters from Port Mansfield TX to the Rio Grande River out 20 NM; Coastal waters from Baffin Bay to Port Mansfield TX out 20 NM; Waters from Port Mansfield TX to the Rio Grande River from 20 to 60 NM; Waters from Baffin Bay to Port Mansfield TX from 20 to 60 NM",
-            "sent": "2026-12-11T22:34:00-06:00",
-            "effective": "2026-12-11T22:34:00-06:00",
-            "expires": "2026-12-12T09:15:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.fba2e957ead40c47c72855aa58790806446140be.001.2",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:27PM CST until December 14 at 12:00PM CST by NWS Corpus Christi TX",
-            "areaDesc": "Coastal waters from Baffin Bay to Port Aransas out 20 NM; Coastal waters from Port Aransas to Matagorda Ship Channel out 20 NM",
-            "sent": "2026-12-11T22:27:00-06:00",
-            "effective": "2026-12-11T22:27:00-06:00",
-            "expires": "2026-12-12T12:30:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.fba2e957ead40c47c72855aa58790806446140be.002.2",
-            "event": "Gale Watch",
-            "severity": "Moderate",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "headline": "Gale Watch issued December 11 at 10:27PM CST until December 14 at 12:00PM CST by NWS Corpus Christi TX",
-            "areaDesc": "Waters from Baffin Bay to Port Aransas from 20 to 60 NM; Waters from Port Aransas to Matagorda Ship Channel from 20 to 60 NM",
-            "sent": "2026-12-11T22:27:00-06:00",
-            "effective": "2026-12-11T22:27:00-06:00",
-            "expires": "2026-12-12T12:30:00-06:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.010.1",
-            "event": "Gale Warning",
+            "id": "urn:oid:2.49.0.1.840.0.4d8a3ac2175ebd9435a4bbb504fdbe9ecb230580.001.1",
+            "event": "Cold Weather Advisory",
             "severity": "Moderate",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Frederick Sound",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
+            "headline": "Cold Weather Advisory issued December 12 at 8:45PM MST until December 14 at 10:00AM MST by NWS El Paso Tx/Santa Teresa NM",
+            "areaDesc": "Sacramento Mountains Above 7500 Feet",
+            "sent": "2026-12-12T20:45:00-07:00",
+            "effective": "2026-12-12T20:45:00-07:00",
+            "expires": "2026-12-13T11:00:00-07:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.003.1",
-            "event": "Small Craft Advisory",
-            "severity": "Minor",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Northern Lynn Canal",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.005.1",
-            "event": "Gale Warning",
+            "id": "urn:oid:2.49.0.1.840.0.9078c224aaae0ca5b83eeda7a2f5f4d8714c3aec.002.1",
+            "event": "Winter Weather Advisory",
             "severity": "Moderate",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Icy Strait",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
+            "headline": "Winter Weather Advisory issued December 12 at 6:01PM AKST until December 13 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Thompson Pass; Ernestine",
+            "sent": "2026-12-12T18:01:00-09:00",
+            "effective": "2026-12-12T18:01:00-09:00",
+            "expires": "2026-12-13T02:15:00-09:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.007.1",
-            "event": "Gale Warning",
+            "id": "urn:oid:2.49.0.1.840.0.d564be5fa6fa26208aa83dcb3ff563f14c126197.001.1",
+            "event": "Special Weather Statement",
             "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Stephens Passage",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.bd1a052335d3087115df635a5adf30d3a04c6621.001.1",
-            "event": "Dense Fog Advisory",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Dense Fog Advisory issued December 11 at 8:03PM PST until December 14 at 6:00AM PST by NWS Sacramento CA",
-            "areaDesc": "Southern Motherlode Between 1000-3000 ft; Northeastern San Joaquin Valley Below 1000 ft",
-            "sent": "2026-12-11T20:03:00-08:00",
-            "effective": "2026-12-11T20:03:00-08:00",
-            "expires": "2026-12-12T10:15:00-08:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.009.1",
-            "event": "Gale Warning",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Southern Chatham Strait",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.004.1",
-            "event": "Small Craft Advisory",
-            "severity": "Minor",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Southern Lynn Canal",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.006.1",
-            "event": "Gale Warning",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Cross Sound",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.008.1",
-            "event": "Small Craft Advisory",
-            "severity": "Minor",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Northern Chatham Strait",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.012.1",
-            "event": "Storm Warning",
-            "severity": "Severe",
             "certainty": "Observed",
-            "urgency": "Immediate",
-            "headline": "Storm Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Clarence Strait",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
+            "urgency": "Expected",
+            "headline": "Special Weather Statement issued December 12 at 9:56PM EST by NWS Grand Rapids MI",
+            "areaDesc": "Mason; Oceana; Muskegon; Ottawa",
+            "sent": "2026-12-12T21:56:00-05:00",
+            "effective": "2026-12-12T21:56:00-05:00",
+            "expires": "2026-12-13T01:00:00-05:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.011.1",
-            "event": "Gale Warning",
-            "severity": "Moderate",
+            "id": "urn:oid:2.49.0.1.840.0.3788a41f982ceb7c4b72854ec92863d3e84c99ed.001.1",
+            "event": "Wind Advisory",
+            "severity": "Minor",
+            "certainty": "Observed",
+            "urgency": "Past",
+            "headline": "The Wind Advisory has been cancelled.",
+            "areaDesc": "Towner; Cavalier; Benson; Ramsey; Eddy; Nelson; Griggs; Western Walsh County",
+            "sent": "2026-12-12T20:55:00-06:00",
+            "effective": "2026-12-12T20:55:00-06:00",
+            "expires": "2026-12-12T21:11:14-06:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.e70c72f3a7463034f23303ab7c247894b84bc275.002.1",
+            "event": "High Surf Advisory",
+            "severity": "Minor",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Sumner Strait",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
+            "headline": "High Surf Advisory issued December 12 at 9:50PM EST until December 15 at 12:00AM EST by NWS Wakefield VA",
+            "areaDesc": "Eastern Currituck; Virginia Beach",
+            "sent": "2026-12-12T21:50:00-05:00",
+            "effective": "2026-12-12T21:50:00-05:00",
+            "expires": "2026-12-13T06:00:00-05:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.650179c740491dbc5e1cefb8b9fae51df21870c7.002.1",
+            "id": "urn:oid:2.49.0.1.840.0.e70c72f3a7463034f23303ab7c247894b84bc275.001.1",
+            "event": "High Surf Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "High Surf Advisory issued December 12 at 9:50PM EST until December 15 at 6:00AM EST by NWS Wakefield VA",
+            "areaDesc": "Maryland Beaches; Accomack; Northampton",
+            "sent": "2026-12-12T21:50:00-05:00",
+            "effective": "2026-12-12T21:50:00-05:00",
+            "expires": "2026-12-13T06:00:00-05:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.9dd87ffc1bd145daa7bc7a9f303e58fd7ce582ee.001.2",
             "event": "Small Craft Advisory",
             "severity": "Minor",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 7:03PM AKST until December 12 at 5:00PM AKST by NWS Juneau AK",
-            "areaDesc": "Glacier Bay",
-            "sent": "2026-12-11T19:03:00-09:00",
-            "effective": "2026-12-11T19:03:00-09:00",
-            "expires": "2026-12-12T07:15:00-09:00"
-          },
-          {
-            "id": "urn:oid:2.49.0.1.840.0.5d0ccf9aafe6fbc11af8a7eae343847863a71e6c.001.2",
-            "event": "Gale Warning",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "headline": "Gale Warning issued December 11 at 10:47PM EST until December 12 at 11:00PM EST by NWS Gaylord MI",
+            "headline": "Small Craft Advisory issued December 12 at 9:47PM EST until December 14 at 12:00AM EST by NWS Gaylord MI",
             "areaDesc": "Whitefish Bay (U.S. Portion)/Whitefish Point to Point Iroquois MI",
-            "sent": "2026-12-11T22:47:00-05:00",
-            "effective": "2026-12-11T22:47:00-05:00",
-            "expires": "2026-12-12T07:00:00-05:00"
+            "sent": "2026-12-12T21:47:00-05:00",
+            "effective": "2026-12-12T21:47:00-05:00",
+            "expires": "2026-12-13T06:00:00-05:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.62569d2dc44d330032b020b372aa1deff1b8a58f.002.2",
+            "id": "urn:oid:2.49.0.1.840.0.9dd87ffc1bd145daa7bc7a9f303e58fd7ce582ee.002.2",
             "event": "Small Craft Advisory",
             "severity": "Minor",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 7:32PM PST until December 12 at 3:00PM PST by NWS Los Angeles/Oxnard CA",
-            "areaDesc": "Point Piedras Blancas to Point Sal from 10 to 60 NM",
-            "sent": "2026-12-11T19:32:00-08:00",
-            "effective": "2026-12-11T19:32:00-08:00",
-            "expires": "2026-12-12T03:00:00-08:00"
+            "headline": "Small Craft Advisory issued December 12 at 9:47PM EST until December 13 at 5:00PM EST by NWS Gaylord MI",
+            "areaDesc": "Presque Isle Light to Sturgeon Pt MI Including Thunder Bay National Marine Sanctuary; Sturgeon Pt to Alabaster MI",
+            "sent": "2026-12-12T21:47:00-05:00",
+            "effective": "2026-12-12T21:47:00-05:00",
+            "expires": "2026-12-13T06:00:00-05:00"
           },
           {
-            "id": "urn:oid:2.49.0.1.840.0.d6a4ed85cc1b595e37f4e0f75bbbeddb885b8cc6.003.1",
+            "id": "urn:oid:2.49.0.1.840.0.0c5bbba73dcd3aaadf19ded1addb2e65d91c652f.002.1",
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Wind Advisory issued December 12 at 8:45PM CST until December 13 at 4:00PM CST by NWS Mobile AL",
+            "areaDesc": "Mobile Coastal; Baldwin Coastal; Escambia Coastal; Santa Rosa Coastal; Okaloosa Coastal",
+            "sent": "2026-12-12T20:45:00-06:00",
+            "effective": "2026-12-12T20:45:00-06:00",
+            "expires": "2026-12-13T04:45:00-06:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.0c5bbba73dcd3aaadf19ded1addb2e65d91c652f.001.1",
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Wind Advisory issued December 12 at 8:45PM CST until December 13 at 4:00PM CST by NWS Mobile AL",
+            "areaDesc": "Mobile Central; Baldwin Central; Escambia Inland; Santa Rosa Inland; Okaloosa Inland",
+            "sent": "2026-12-12T20:45:00-06:00",
+            "effective": "2026-12-12T20:45:00-06:00",
+            "expires": "2026-12-13T04:45:00-06:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.74ee79b82115dbdbed7627ef91f7e9887fb00af6.001.1",
+            "event": "Flood Watch",
+            "severity": "Severe",
+            "certainty": "Possible",
+            "urgency": "Future",
+            "headline": "Flood Watch issued December 12 at 9:35PM EST until December 15 at 6:00AM EST by NWS Jacksonville FL",
+            "areaDesc": "Suwannee; Baker; Inland Nassau; Union; Bradford; Gilchrist; Inland Flagler; Eastern Hamilton; Coastal Nassau; Coastal Duval; Eastern Clay; Eastern Alachua; Eastern Putnam; Coastal Flagler; Eastern Marion; Western Hamilton; Trout River; Western Clay; Northeast Coastal St. Johns; Western Alachua; Western Putnam; Central Marion; Northern Columbia; South Central Duval; Southeast Coastal St. Johns; Western Marion; Southeastern Columbia; Western Duval; Northern Inland St. Johns; Southwestern Columbia; Southern Inland St. Johns; Western St. Johns; Coffee; Jeff Davis; Bacon; Appling; Wayne; Atkinson; Pierce; Brantley; Inland Glynn; Coastal Glynn; Echols; Clinch; Inland Camden; Coastal Camden; Northern Ware; Northeastern Charlton; Southern Ware; Western Charlton",
+            "sent": "2026-12-12T21:35:00-05:00",
+            "effective": "2026-12-12T21:35:00-05:00",
+            "expires": "2026-12-13T16:00:00-05:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.018.1",
             "event": "Small Craft Advisory",
             "severity": "Minor",
             "certainty": "Likely",
             "urgency": "Expected",
-            "headline": "Small Craft Advisory issued December 11 at 9:15PM CST until December 13 at 6:00AM CST by NWS New Orleans LA",
-            "areaDesc": "Lake Maurepas; Lake Pontchartrain; Lake Salvador and Lake Cataouatche; Terrebonne Bay; Coastal Waters from Port Fourchon LA to Lower Atchafalaya River LA out 20 nm",
-            "sent": "2026-12-11T21:15:00-06:00",
-            "effective": "2026-12-11T21:15:00-06:00",
-            "expires": "2026-12-12T11:15:00-06:00"
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Marmot Island to Sitkinak out to 15 NM",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.005.1",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Cape Cleare to Gore Point out to 15 NM",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.012.2",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Valdez Narrows",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.021.2",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Marmot Bay",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.003.1",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Gravel Point to Cape Cleare out to 15 NM",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.023.1",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Cook Inlet Kalgin Island to Point Bede",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.009.1",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Small Craft Advisory issued December 12 at 5:17PM AKST until December 13 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Central and Eastern Prince William Sound",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
+          },
+          {
+            "id": "urn:oid:2.49.0.1.840.0.c26b6d730822e540d4e23402e246f1c57a1f3f1a.017.2",
+            "event": "Gale Warning",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "headline": "Gale Warning issued December 12 at 5:17PM AKST until December 14 at 5:00AM AKST by NWS Anchorage AK",
+            "areaDesc": "Gore Point to Marmot Island from 15 to 80 NM",
+            "sent": "2026-12-12T17:17:00-09:00",
+            "effective": "2026-12-12T17:17:00-09:00",
+            "expires": "2026-12-13T06:30:00-09:00"
           }
         ]
       },
       "gdelt-conflict-news": {
-        "provider_id": "gdelt",
-        "dataset": "doc-artlist",
-        "status": "LIVE",
-        "observation_count": 25,
-        "observations": [
-          {
-            "title": "AS - Iran Berunding Terpisah , Bahas Peluang Buka Selat Hormuz",
-            "url": "https://www.dw.com/id/iran-bersedia-buka-selat-hormuz-apa-syaratnya/a-79469003",
-            "seendate": "20260929T084500Z",
-            "domain": "dw.com",
-            "language": "Indonesian",
-            "sourcecountry": "Germany",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran : Kapal Pengangkut LNG Menabrak Ranjau di Selat Hormuz",
-            "url": "https://koran-jakarta.com/2026-11-26/iran-kapal-pengangkut-lng-menabrak-ranjau-di-selat-hormuz",
-            "seendate": "20261126T033000Z",
-            "domain": "koran-jakarta.com",
-            "language": "Indonesian",
-            "sourcecountry": "Indonesia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran currency hits a new record low as war erodes the country economic stability",
-            "url": "https://www.whec.com/ap-top-news/irans-currency-hits-a-new-record-low-as-war-erodes-the-countrys-economic-stability/",
-            "seendate": "20260929T173000Z",
-            "domain": "whec.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran ancam hentikan ekspor minyak negara lain jika diblokir",
-            "url": "https://www.antaranews.com/berita/5763511/iran-ancam-hentikan-ekspor-minyak-negara-lain-jika-diblokir",
-            "seendate": "20260929T120000Z",
-            "domain": "antaranews.com",
-            "language": "Indonesian",
-            "sourcecountry": "Indonesia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Rubio says  no need  to attack Iran as diplomacy gathers pace",
-            "url": "https://www.thehindu.com/news/international/rubio-says-no-need-to-attack-iran-as-diplomacy-gathers-pace/article71688168.ece",
-            "seendate": "20261111T030000Z",
-            "domain": "thehindu.com",
-            "language": "English",
-            "sourcecountry": "India",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Middle East Oil Exports Stage a Remarkable Comeback",
-            "url": "https://oilprice.com/Energy/Energy-General/Middle-East-Oil-Exports-Stage-a-Remarkable-Comeback.html",
-            "seendate": "20261001T193000Z",
-            "domain": "oilprice.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Oil Exports Find A Way Past Iranian Attacks , But Refinery Bottleneck Persists",
-            "url": "https://www.rferl.org/a/iran-oil-exports-hormuz-refinery-market/33867914.html",
-            "seendate": "20261001T173000Z",
-            "domain": "rferl.org",
-            "language": "English",
-            "sourcecountry": "Russia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "UAE Business : Hormuz oil flows rebound as Saudi Arabia shifts exports back to Gulf",
-            "url": "https://www.gdnonline.com:443/Details/1407880/Hormuz-oil-flows-rebound-as-Saudi-Arabia-shifts-exports-back-to-Gulf",
-            "seendate": "20260928T074500Z",
-            "domain": "gdnonline.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "IRGC sebut dua kapal tanker minyak menabrak ranjau di Selat Hormuz",
-            "url": "https://www.antaranews.com/berita/5884763/irgc-sebut-dua-kapal-tanker-minyak-menabrak-ranjau-di-selat-hormuz",
-            "seendate": "20261128T084500Z",
-            "domain": "antaranews.com",
-            "language": "Indonesian",
-            "sourcecountry": "Indonesia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran plan to open shipping lane  still on the table  ",
-            "url": "https://www.canberratimes.com.au/story/9370348/iran-plan-to-open-shipping-lane-still-on-the-table/",
-            "seendate": "20261018T153000Z",
-            "domain": "canberratimes.com.au",
-            "language": "English",
-            "sourcecountry": "Australia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Oil Flows Return to Pre - War Levels Despite Iran Resurgent Terrorism",
-            "url": "https://www.breitbart.com/national-security/2026/10/21/oil-flows-return-to-pre-war-levels-despite-irans-resurgent-hormuz-terrorism/",
-            "seendate": "20261022T143000Z",
-            "domain": "breitbart.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iranian Army claims control over strategic waters from Strait of Hormuz to northern Indian Ocean",
-            "url": "https://aninews.in/news/world/middle-east/iranian-army-claims-control-over-strategic-waters-from-strait-of-hormuz-to-northern-indian-ocean20261128113543/",
-            "seendate": "20261128T083000Z",
-            "domain": "aninews.in",
-            "language": "English",
-            "sourcecountry": "India",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran plan to open shipping lane  still on the table  ",
-            "url": "https://www.examiner.com.au/story/9370348/iran-plan-to-open-shipping-lane-still-on-the-table/",
-            "seendate": "20261018T120000Z",
-            "domain": "examiner.com.au",
-            "language": "English",
-            "sourcecountry": "Australia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Seven conditions , one chokepoint and no talks : Iran shuts door on US negotiations over Hormuz",
-            "url": "https://www.moneycontrol.com/world/seven-conditions-one-chokepoint-and-no-talks-iran-shuts-door-on-us-negotiations-over-hormuz-article-14040097.html",
-            "seendate": "20260928T110000Z",
-            "domain": "moneycontrol.com",
-            "language": "English",
-            "sourcecountry": "India",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran vs Amerika Memanas , Pezeshkian Ancam Serangan Skala Lebih Besar",
-            "url": "https://kabar24.bisnis.com/read/20260924/19/2006786/iran-vs-amerika-memanas-pezeshkian-ancam-serangan-skala-lebih-besar",
-            "seendate": "20260924T030000Z",
-            "domain": "kabar24.bisnis.com",
-            "language": "Indonesian",
-            "sourcecountry": "Indonesia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Pasokan Energi Dunia Terancam ? Kapal Pengangkut Gas Tabrak Ranjau di Selat Hormuz",
-            "url": "https://koran-jakarta.com/2026-11-26/pasokan-energi-dunia-terancam-kapal-pengangkut-gas-tabrak-ranjau-di-selat-hormuz",
-            "seendate": "20261126T033000Z",
-            "domain": "koran-jakarta.com",
-            "language": "Indonesian",
-            "sourcecountry": "Indonesia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Gulf nations have found ways to keep oil flowing through the Iran war , but the costs are mounting \u2013 Winnipeg Free Press",
-            "url": "https://www.winnipegfreepress.com/business/2026/09/23/gulf-nations-have-found-ways-to-keep-oil-flowing-through-the-iran-war-but-the-costs-are-mounting",
-            "seendate": "20260924T044500Z",
-            "domain": "winnipegfreepress.com",
-            "language": "English",
-            "sourcecountry": "Canada",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Gulf nations have found ways to keep oil flowing through the Iran war , but the costs are mounting",
-            "url": "https://economictimes.indiatimes.com/news/international/world-news/gulf-nations-have-found-ways-to-keep-oil-flowing-through-the-iran-war-but-the-costs-are-mounting/articleshow/134451290.cms",
-            "seendate": "20260924T044500Z",
-            "domain": "economictimes.indiatimes.com",
-            "language": "English",
-            "sourcecountry": "India",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Trump Says Fresh Strikes on Iran Are  Highly Unlikely  but Claims US Could Destroy 38 Bridges in an Hour",
-            "url": "https://www.ibtimes.co.uk/trump-us-strikes-iran-highly-unlikely-bridge-warning-1830924",
-            "seendate": "20261109T010000Z",
-            "domain": "ibtimes.co.uk",
-            "language": "English",
-            "sourcecountry": "United Kingdom",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Gulf nations keep oil flowing through Iran war , but costs are mounting",
-            "url": "https://www.bostonherald.com/2026/09/24/gulf-nations-oil-iran-war/",
-            "seendate": "20260924T173000Z",
-            "domain": "bostonherald.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Iran says expects US answer Tuesday on plan to open Hormuz",
-            "url": "https://www.vanguardngr.com/2026/09/iran-says-expects-us-answer-tuesday-on-plan-to-open-hormuz/",
-            "seendate": "20260929T101500Z",
-            "domain": "vanguardngr.com",
-            "language": "English",
-            "sourcecountry": "Nigeria",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Gulf nations keep oil flowing through Iran war , but costs are mounting",
-            "url": "https://www.courant.com/2026/09/24/gulf-nations-oil-iran-war/",
-            "seendate": "20260924T154500Z",
-            "domain": "courant.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Gulf nations keep oil flowing through Iran war , but costs are mounting",
-            "url": "https://www.mcall.com/2026/09/24/gulf-nations-oil-iran-war/",
-            "seendate": "20260924T143000Z",
-            "domain": "mcall.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Arab News | Iran FM says expects US answer Tuesday on plan to open Hormuz",
-            "url": "https://www.arabnews.com/middle-east/iran-fm-says-expects-us-answer-tuesday-on-plan-to-open-hormuz-3003671",
-            "seendate": "20260929T064500Z",
-            "domain": "arabnews.com",
-            "language": "English",
-            "sourcecountry": "Saudi Arabia",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          },
-          {
-            "title": "Saudi Arabia Restarts East - West Pipeline , Bypassing Strait of Hormuz \u2013 NaturalNews . com",
-            "url": "https://www.naturalnews.com/2026-09-30-saudi-arabia-restarts-east-west-pipeline-bypassing-hormuz.html",
-            "seendate": "20260930T213000Z",
-            "domain": "naturalnews.com",
-            "language": "English",
-            "sourcecountry": "United States",
-            "signal_type": "MEDIA_LEAD_UNCORROBORATED"
-          }
-        ]
+        "provider_id": "gdelt-conflict-news",
+        "status": "BLOCKED",
+        "observation_count": 0,
+        "reason_code": "UPSTREAM_OR_RATE_LIMIT",
+        "detail": "gdelt rate limited \u2014 data unavailable, wait and retry later"
       },
       "cftc-cot": {
         "provider_id": "cftc-cot",
@@ -9626,11 +9384,156 @@
         ]
       },
       "nasdaq-earnings": {
-        "provider_id": "nasdaq-earnings",
-        "status": "BLOCKED",
-        "observation_count": 0,
-        "reason_code": "UPSTREAM_OR_RATE_LIMIT",
-        "detail": "nasdaq earnings-calendar payload has no rows"
+        "provider_id": "nasdaq",
+        "dataset": "earnings-calendar",
+        "status": "LIVE",
+        "observation_count": 17,
+        "observations": [
+          {
+            "symbol": "ORCL",
+            "name": "Oracle Corporation",
+            "marketCap": "$292,576,690,000",
+            "time": "time-after-hours",
+            "epsForecast": "$1.56",
+            "noOfEsts": "10",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "ABVX",
+            "name": "Abivax SA",
+            "marketCap": "$6,275,293,200",
+            "time": "time-after-hours",
+            "epsForecast": "($1.27)",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "KMTS",
+            "name": "Kestra Medical Technologies, Ltd.",
+            "marketCap": "$1,583,748,100",
+            "time": "time-after-hours",
+            "epsForecast": "($0.61)",
+            "noOfEsts": "5",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "HTT",
+            "name": "High Templar Tech Limited",
+            "marketCap": "$215,844,064",
+            "time": "time-not-supplied",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "PLAY",
+            "name": "Dave & Buster's Entertainment, Inc.",
+            "marketCap": "$203,410,960",
+            "time": "time-after-hours",
+            "epsForecast": "($1.50)",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "AIV",
+            "name": "Apartment Investment and Management Company",
+            "marketCap": "$179,421,616",
+            "time": "time-not-supplied",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "ELVA",
+            "name": "Electrovaya Inc.",
+            "marketCap": "$164,480,896",
+            "time": "time-after-hours",
+            "epsForecast": "$0",
+            "noOfEsts": "4",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "GDEV",
+            "name": "GDEV Inc.",
+            "marketCap": "$133,406,096",
+            "time": "time-not-supplied",
+            "epsForecast": "$1.33",
+            "noOfEsts": "1",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "LOT",
+            "name": "Lotus Technology Inc.",
+            "marketCap": "$121,997,072",
+            "time": "time-not-supplied",
+            "noOfEsts": "N/A",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "CBAT",
+            "name": "CBAK Energy Technology Limited",
+            "marketCap": "$85,490,048",
+            "time": "time-not-supplied",
+            "noOfEsts": "N/A",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "CURR",
+            "name": "Currenc Group Inc.",
+            "marketCap": "$84,211,416",
+            "time": "time-not-supplied",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "CSBR",
+            "name": "Champions Oncology, Inc.",
+            "marketCap": "$65,626,052",
+            "time": "time-after-hours",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "ZDGE",
+            "name": "Zedge, Inc.",
+            "marketCap": "$38,341,288",
+            "time": "time-pre-market",
+            "epsForecast": "$0.02",
+            "noOfEsts": "1",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "HYFT",
+            "name": "MindWalk Holdings Corp.",
+            "marketCap": "$25,813,930",
+            "time": "time-after-hours",
+            "epsForecast": "($0.05)",
+            "noOfEsts": "1",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "ARKR",
+            "name": "Ark Restaurants Corp.",
+            "marketCap": "$16,047,399",
+            "time": "time-after-hours",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "GDC",
+            "name": "GD Culture Group Limited",
+            "marketCap": "$2,833,414",
+            "time": "time-not-supplied",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          },
+          {
+            "symbol": "IPST",
+            "name": "IP Strategy Holdings, Inc.",
+            "marketCap": "$1,344,510",
+            "time": "time-not-supplied",
+            "noOfEsts": "2",
+            "calendarDate": "2026-12-14"
+          }
+        ]
       },
       "coinbase-exchange": {
         "provider_id": "coinbase-exchange",
@@ -9639,804 +9542,804 @@
         "observation_count": 100,
         "observations": [
           {
-            "time": "2026-12-12T04:57:42.977807Z",
-            "trade_id": 1183342981,
+            "time": "2026-12-13T04:58:20.297544Z",
+            "trade_id": 1184198740,
             "product_id": "BTC-USD",
-            "price": "47554.63000000",
-            "size": "0.00021900",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.807742Z",
-            "trade_id": 1183342980,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00003960",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.807742Z",
-            "trade_id": 1183342979,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00035886",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.807742Z",
-            "trade_id": 1183342978,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.807742Z",
-            "trade_id": 1183342977,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000051",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.698592Z",
-            "trade_id": 1183342976,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00004017",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.698592Z",
-            "trade_id": 1183342975,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037932",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.698592Z",
-            "trade_id": 1183342974,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000051",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.694613Z",
-            "trade_id": 1183342973,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000006",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.607061Z",
-            "trade_id": 1183342972,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00004068",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.607061Z",
-            "trade_id": 1183342971,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037851",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.607061Z",
-            "trade_id": 1183342970,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000081",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.540102Z",
-            "trade_id": 1183342969,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002022",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.540102Z",
-            "trade_id": 1183342968,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.540102Z",
-            "trade_id": 1183342967,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037851",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.540102Z",
-            "trade_id": 1183342966,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000024",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.531064Z",
-            "trade_id": 1183342965,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
+            "price": "48076.44000000",
             "size": "0.00000004",
             "side": "buy"
           },
           {
-            "time": "2026-12-12T04:57:42.507650Z",
-            "trade_id": 1183342964,
+            "time": "2026-12-13T04:58:19.809381Z",
+            "trade_id": 1184198739,
             "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002075",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.507650Z",
-            "trade_id": 1183342963,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.507650Z",
-            "trade_id": 1183342962,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037851",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.507650Z",
-            "trade_id": 1183342961,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000071",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.458267Z",
-            "trade_id": 1183342960,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002032",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.458267Z",
-            "trade_id": 1183342959,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.458267Z",
-            "trade_id": 1183342958,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037851",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.458267Z",
-            "trade_id": 1183342957,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000014",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.452127Z",
-            "trade_id": 1183342956,
-            "product_id": "BTC-USD",
-            "price": "47555.43000000",
-            "size": "0.00152622",
+            "price": "48076.45000000",
+            "size": "0.00020222",
             "side": "sell"
           },
           {
-            "time": "2026-12-12T04:57:42.393283Z",
-            "trade_id": 1183342955,
+            "time": "2026-12-13T04:58:19.681722Z",
+            "trade_id": 1184198738,
             "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002089",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.393283Z",
-            "trade_id": 1183342954,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.393283Z",
-            "trade_id": 1183342953,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037851",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.393283Z",
-            "trade_id": 1183342952,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000057",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.307881Z",
-            "trade_id": 1183342951,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002046",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.307881Z",
-            "trade_id": 1183342950,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.307881Z",
-            "trade_id": 1183342949,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037794",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.307881Z",
-            "trade_id": 1183342948,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000057",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.281334Z",
-            "trade_id": 1183342947,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00039832",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.281334Z",
-            "trade_id": 1183342946,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.281334Z",
-            "trade_id": 1183342945,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000065",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.252117Z",
-            "trade_id": 1183342944,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00041923",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.252117Z",
-            "trade_id": 1183342943,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.252117Z",
-            "trade_id": 1183342942,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000065",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.230127Z",
-            "trade_id": 1183342941,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000004",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.185362Z",
-            "trade_id": 1183342940,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002034",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.185362Z",
-            "trade_id": 1183342939,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00037782",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.185362Z",
-            "trade_id": 1183342938,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.185362Z",
-            "trade_id": 1183342937,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.185362Z",
-            "trade_id": 1183342936,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000069",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.134487Z",
-            "trade_id": 1183342935,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00039816",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.134487Z",
-            "trade_id": 1183342934,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.134487Z",
-            "trade_id": 1183342933,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.134487Z",
-            "trade_id": 1183342932,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000069",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.067982Z",
-            "trade_id": 1183342931,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00041919",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.067982Z",
-            "trade_id": 1183342930,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.067982Z",
-            "trade_id": 1183342929,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00000069",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.022394Z",
-            "trade_id": 1183342928,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00041988",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:42.022394Z",
-            "trade_id": 1183342927,
-            "product_id": "BTC-USD",
-            "price": "47555.42000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.830722Z",
-            "trade_id": 1183342926,
-            "product_id": "BTC-USD",
-            "price": "47555.43000000",
-            "size": "0.00119686",
-            "side": "sell"
-          },
-          {
-            "time": "2026-12-12T04:57:41.825885Z",
-            "trade_id": 1183342925,
-            "product_id": "BTC-USD",
-            "price": "47555.43000000",
-            "size": "0.00335932",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.825885Z",
-            "trade_id": 1183342924,
-            "product_id": "BTC-USD",
-            "price": "47555.43000000",
-            "size": "0.00347768",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.821978Z",
-            "trade_id": 1183342923,
-            "product_id": "BTC-USD",
-            "price": "47555.63000000",
-            "size": "0.00000012",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.791877Z",
-            "trade_id": 1183342922,
-            "product_id": "BTC-USD",
-            "price": "47555.63000000",
-            "size": "0.00021900",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.763391Z",
-            "trade_id": 1183342921,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002070",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.763391Z",
-            "trade_id": 1183342920,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.763391Z",
-            "trade_id": 1183342919,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00037850",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.763391Z",
-            "trade_id": 1183342918,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.763391Z",
-            "trade_id": 1183342917,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000065",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.707267Z",
-            "trade_id": 1183342916,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002038",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.707267Z",
-            "trade_id": 1183342915,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00039885",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.707267Z",
-            "trade_id": 1183342914,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.707267Z",
-            "trade_id": 1183342913,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.707267Z",
-            "trade_id": 1183342912,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000062",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.662999Z",
-            "trade_id": 1183342911,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000006",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.659637Z",
-            "trade_id": 1183342910,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00039749",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.659637Z",
-            "trade_id": 1183342909,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002171",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.659637Z",
-            "trade_id": 1183342908,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.659637Z",
-            "trade_id": 1183342907,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000068",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.608990Z",
-            "trade_id": 1183342906,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00039817",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.608990Z",
-            "trade_id": 1183342905,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00002103",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.608990Z",
-            "trade_id": 1183342904,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.608990Z",
-            "trade_id": 1183342903,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000068",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.569377Z",
-            "trade_id": 1183342902,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00041918",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.569377Z",
-            "trade_id": 1183342901,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00021912",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.569377Z",
-            "trade_id": 1183342900,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000070",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.529748Z",
-            "trade_id": 1183342899,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00041986",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.529748Z",
-            "trade_id": 1183342898,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00020814",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.525624Z",
-            "trade_id": 1183342897,
-            "product_id": "BTC-USD",
-            "price": "47556.40000000",
-            "size": "0.00203906",
-            "side": "sell"
-          },
-          {
-            "time": "2026-12-12T04:57:41.419050Z",
-            "trade_id": 1183342896,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000004",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.264834Z",
-            "trade_id": 1183342895,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000656",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.197487Z",
-            "trade_id": 1183342894,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000002",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:41.191805Z",
-            "trade_id": 1183342893,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000425",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:40.635246Z",
-            "trade_id": 1183342892,
-            "product_id": "BTC-USD",
-            "price": "47556.40000000",
-            "size": "0.00051466",
-            "side": "sell"
-          },
-          {
-            "time": "2026-12-12T04:57:40.615175Z",
-            "trade_id": 1183342891,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000007",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:40.314264Z",
-            "trade_id": 1183342890,
-            "product_id": "BTC-USD",
-            "price": "47556.39000000",
-            "size": "0.00000004",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:40.189675Z",
-            "trade_id": 1183342889,
-            "product_id": "BTC-USD",
-            "price": "47556.55000000",
-            "size": "0.00000004",
-            "side": "buy"
-          },
-          {
-            "time": "2026-12-12T04:57:39.522999Z",
-            "trade_id": 1183342888,
-            "product_id": "BTC-USD",
-            "price": "47556.55000000",
+            "price": "48076.44000000",
             "size": "0.00000008",
             "side": "buy"
           },
           {
-            "time": "2026-12-12T04:57:39.243334Z",
-            "trade_id": 1183342887,
+            "time": "2026-12-13T04:58:19.258650Z",
+            "trade_id": 1184198737,
             "product_id": "BTC-USD",
-            "price": "47556.55000000",
+            "price": "48076.44000000",
             "size": "0.00000004",
             "side": "buy"
           },
           {
-            "time": "2026-12-12T04:57:39.139511Z",
-            "trade_id": 1183342886,
+            "time": "2026-12-13T04:58:18.664335Z",
+            "trade_id": 1184198736,
             "product_id": "BTC-USD",
-            "price": "47556.55000000",
+            "price": "48076.44000000",
+            "size": "0.00000008",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:18.225021Z",
+            "trade_id": 1184198735,
+            "product_id": "BTC-USD",
+            "price": "48076.44000000",
+            "size": "0.00000005",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.690398Z",
+            "trade_id": 1184198734,
+            "product_id": "BTC-USD",
+            "price": "48076.44000000",
+            "size": "0.00000006",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.274352Z",
+            "trade_id": 1184198733,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00005907",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.274352Z",
+            "trade_id": 1184198732,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00898983",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.249506Z",
+            "trade_id": 1184198731,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00124805",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.243409Z",
+            "trade_id": 1184198730,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00027129",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.242692Z",
+            "trade_id": 1184198729,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.02953083",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.242692Z",
+            "trade_id": 1184198728,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00020639",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:17.237821Z",
+            "trade_id": 1184198727,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:16.423187Z",
+            "trade_id": 1184198726,
+            "product_id": "BTC-USD",
+            "price": "48076.48000000",
+            "size": "0.00369965",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:16.250435Z",
+            "trade_id": 1184198725,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:16.143685Z",
+            "trade_id": 1184198724,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000420",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:15.269106Z",
+            "trade_id": 1184198723,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:15.259361Z",
+            "trade_id": 1184198722,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:14.243486Z",
+            "trade_id": 1184198721,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:14.204948Z",
+            "trade_id": 1184198720,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:13.561347Z",
+            "trade_id": 1184198719,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:13.251767Z",
+            "trade_id": 1184198718,
+            "product_id": "BTC-USD",
+            "price": "48076.47000000",
             "size": "0.00000003",
             "side": "buy"
           },
           {
-            "time": "2026-12-12T04:57:38.514405Z",
-            "trade_id": 1183342885,
+            "time": "2026-12-13T04:58:13.212400Z",
+            "trade_id": 1184198717,
             "product_id": "BTC-USD",
-            "price": "47562.20000000",
-            "size": "0.00107716",
+            "price": "48076.47000000",
+            "size": "0.00000009",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.426793Z",
+            "trade_id": 1184198716,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.01847681",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.425594Z",
+            "trade_id": 1184198715,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.02152319",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.425530Z",
+            "trade_id": 1184198714,
+            "product_id": "BTC-USD",
+            "price": "48077.86000000",
+            "size": "0.00011000",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.424042Z",
+            "trade_id": 1184198713,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.04795468",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.423988Z",
+            "trade_id": 1184198712,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.00022950",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.423946Z",
+            "trade_id": 1184198711,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.423654Z",
+            "trade_id": 1184198710,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.09476236",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.423386Z",
+            "trade_id": 1184198709,
+            "product_id": "BTC-USD",
+            "price": "48077.06000000",
+            "size": "0.05705342",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.421417Z",
+            "trade_id": 1184198708,
+            "product_id": "BTC-USD",
+            "price": "48077.86000000",
+            "size": "0.00016000",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.421417Z",
+            "trade_id": 1184198707,
+            "product_id": "BTC-USD",
+            "price": "48077.86000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.421417Z",
+            "trade_id": 1184198706,
+            "product_id": "BTC-USD",
+            "price": "48077.86000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.356290Z",
+            "trade_id": 1184198705,
+            "product_id": "BTC-USD",
+            "price": "48079.00000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.356290Z",
+            "trade_id": 1184198704,
+            "product_id": "BTC-USD",
+            "price": "48079.67000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.354938Z",
+            "trade_id": 1184198703,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00006888",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.354938Z",
+            "trade_id": 1184198702,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00041598",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.354938Z",
+            "trade_id": 1184198701,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00005886",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.354938Z",
+            "trade_id": 1184198700,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.354938Z",
+            "trade_id": 1184198699,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00290954",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.257525Z",
+            "trade_id": 1184198698,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:12.234164Z",
+            "trade_id": 1184198697,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000008",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:11.375450Z",
+            "trade_id": 1184198696,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000002",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:11.214077Z",
+            "trade_id": 1184198695,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000008",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:11.200976Z",
+            "trade_id": 1184198694,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000002",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:10.303862Z",
+            "trade_id": 1184198693,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000003",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:10.167393Z",
+            "trade_id": 1184198692,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000007",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:10.083759Z",
+            "trade_id": 1184198691,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000002",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.232766Z",
+            "trade_id": 1184198690,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000003",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.174523Z",
+            "trade_id": 1184198689,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00000007",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.104743Z",
+            "trade_id": 1184198688,
+            "product_id": "BTC-USD",
+            "price": "48079.00000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.104743Z",
+            "trade_id": 1184198687,
+            "product_id": "BTC-USD",
+            "price": "48079.16000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.104743Z",
+            "trade_id": 1184198686,
+            "product_id": "BTC-USD",
+            "price": "48079.97000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.104743Z",
+            "trade_id": 1184198685,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.103165Z",
+            "trade_id": 1184198684,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00011000",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.103165Z",
+            "trade_id": 1184198683,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00020498",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.101880Z",
+            "trade_id": 1184198682,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.100719Z",
+            "trade_id": 1184198681,
+            "product_id": "BTC-USD",
+            "price": "48080.98000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.100719Z",
+            "trade_id": 1184198680,
+            "product_id": "BTC-USD",
+            "price": "48081.15000000",
+            "size": "0.00003076",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.098614Z",
+            "trade_id": 1184198679,
+            "product_id": "BTC-USD",
+            "price": "48081.15000000",
+            "size": "0.00018023",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.098614Z",
+            "trade_id": 1184198678,
+            "product_id": "BTC-USD",
+            "price": "48081.18000000",
+            "size": "0.00004592",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.098614Z",
+            "trade_id": 1184198677,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00004592",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.098614Z",
+            "trade_id": 1184198676,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00041597",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.098614Z",
+            "trade_id": 1184198675,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00011196",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:09.057709Z",
+            "trade_id": 1184198674,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000002",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:08.134664Z",
+            "trade_id": 1184198673,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:08.113986Z",
+            "trade_id": 1184198672,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000008",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:08.039667Z",
+            "trade_id": 1184198671,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:08.028352Z",
+            "trade_id": 1184198670,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00043998",
             "side": "sell"
           },
           {
-            "time": "2026-12-12T04:57:38.514405Z",
-            "trade_id": 1183342884,
+            "time": "2026-12-13T04:58:08.028352Z",
+            "trade_id": 1184198669,
             "product_id": "BTC-USD",
-            "price": "47562.19000000",
-            "size": "0.00021912",
+            "price": "48081.23000000",
+            "size": "0.00021099",
             "side": "sell"
           },
           {
-            "time": "2026-12-12T04:57:38.514405Z",
-            "trade_id": 1183342883,
+            "time": "2026-12-13T04:58:08.028352Z",
+            "trade_id": 1184198668,
             "product_id": "BTC-USD",
-            "price": "47561.70000000",
-            "size": "0.00021912",
+            "price": "48081.23000000",
+            "size": "0.00036186",
             "side": "sell"
           },
           {
-            "time": "2026-12-12T04:57:38.514405Z",
-            "trade_id": 1183342882,
+            "time": "2026-12-13T04:58:07.642654Z",
+            "trade_id": 1184198667,
             "product_id": "BTC-USD",
-            "price": "47561.23000000",
-            "size": "0.00021912",
+            "price": "48081.23000000",
+            "size": "0.00005411",
             "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:07.042888Z",
+            "trade_id": 1184198666,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000002",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:07.014374Z",
+            "trade_id": 1184198665,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000016",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:06.931762Z",
+            "trade_id": 1184198664,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:06.111721Z",
+            "trade_id": 1184198663,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00010955",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.968262Z",
+            "trade_id": 1184198662,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.936917Z",
+            "trade_id": 1184198661,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00124805",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198660,
+            "product_id": "BTC-USD",
+            "price": "48080.13000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198659,
+            "product_id": "BTC-USD",
+            "price": "48080.16000000",
+            "size": "0.00002300",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198658,
+            "product_id": "BTC-USD",
+            "price": "48080.94000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198657,
+            "product_id": "BTC-USD",
+            "price": "48081.10000000",
+            "size": "0.00021099",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198656,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00005885",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198655,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00041597",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.931186Z",
+            "trade_id": 1184198654,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00692177",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.450637Z",
+            "trade_id": 1184198653,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000004",
+            "side": "buy"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198652,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00237961",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198651,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00021099",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198650,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00041587",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198649,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.01455895",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198648,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00002080",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198647,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00131543",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198646,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00415963",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198645,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00041597",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198644,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.00005787",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198643,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.01121234",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:05.036848Z",
+            "trade_id": 1184198642,
+            "product_id": "BTC-USD",
+            "price": "48081.23000000",
+            "size": "0.06820000",
+            "side": "sell"
+          },
+          {
+            "time": "2026-12-13T04:58:04.938264Z",
+            "trade_id": 1184198641,
+            "product_id": "BTC-USD",
+            "price": "48081.22000000",
+            "size": "0.00000002",
+            "side": "buy"
           }
         ]
       }
@@ -10446,20 +10349,20 @@
   "note": "Equity candidates use real EOD closes; options use real delayed Cboe chains. Nasdaq's public API supplies real-time watchlist quotes and the earnings calendar. WTI market price context remains sourced from the existing oil desk, while EIA supplies official energy fundamentals when its key is configured. Rates/macro retain FRED with authoritative cross-checks from the New York Fed and the U.S. Treasury par yield curve via FRED DGS. ECB supplies euro reference FX. CFTC supplies futures positioning and FINRA supplies public fixed-income breadth when credentials are configured. Yahoo Finance and SEC EDGAR are currently unreachable from this network and are reported BLOCKED, never backfilled. No provider failure is replaced with fabricated data. No order placed; trade_authorized=False.",
   "data_quality": {
     "schema_version": "hedge-desk-data-quality-1.1.0",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-13",
     "overall": "DOWN",
     "alert_count": 2,
     "alerts": [
       {
         "source": "Macro/FRED",
         "severity": "OK",
-        "message": "Macro/FRED current as of 2026-12-12",
+        "message": "Macro/FRED current as of 2026-12-13",
         "detail": ""
       },
       {
         "source": "Rates/FRED",
         "severity": "OK",
-        "message": "Rates/FRED current as of 2026-12-12",
+        "message": "Rates/FRED current as of 2026-12-13",
         "detail": ""
       },
       {
@@ -10509,5 +10412,5 @@
     ],
     "summary": "2 data-quality alert(s): Options/Cboe=DOWN, Options/CSP scan=DOWN"
   },
-  "report_sha256": "6e2415b89c3617b72bafd06d0736260b72e84086ae4a370d82c5b13306533edb"
+  "report_sha256": "a1e02bdd9339b18c942344c603f44c071f543d1451fd0467eefcc6ce1b191a5d"
 }
