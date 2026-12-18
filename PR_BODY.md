@@ -1,19 +1,31 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# [fix] Close the RoR-substitution escape in scripts/
+
+Re-apply of `toby/ror-boundary-scripts-2026-11-27` @ `4d1e898` onto
+current main (`c93bd89`); the old branch is on a pre-rewrite base and
+cannot merge as-is. The escape has been live on main since 2026-11-26.
 
 ## What changed
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+- `tests/test_architecture_boundaries.py` scanned only `hedge_desk/`;
+  it now scans `scripts/` too, with the coverage pinned by a new test.
+- `scripts/real_nke_paper_trade.py` and `scripts/real_ccl_paper_trade.py`
+  no longer call `estimate_risk_of_ruin` or construct validated risk
+  inputs directly; both use the new demo-only
+  `hedge_desk.demo.build_demo_risk_inputs` (explicit 0 RoR placeholder,
+  labeled unvalidated — same posture as the frozen reference demo).
+- `hedge_desk/demo.py`: `build_reference_plan` uses the new helper,
+  identical args.
 
 ## Validation
 
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
+- Full suite: 1,429 passed, exit 0 (main 1,428 + 1 new coverage pin).
+- Negative control: the extended scan finds exactly the two offenders
+  on current main; zero `estimate_risk_of_ruin` hits in `scripts/` here.
+- No Risk of Ruin calculated/estimated/modified; `risk/ruin.py` and
+  `risk/inputs.py` untouched.
 
 ## Review focus
 
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+Risk-control change — independent authorized approval required before
+merge (repo AGENTS.md). Confirm the demo-only placeholder posture.
+See `HANDOFF.md`.

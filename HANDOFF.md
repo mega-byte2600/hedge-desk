@@ -1,47 +1,82 @@
-# Toby handoff — Desk coverage, SEC, Carpe DATA
+# HANDOFF — Close the RoR-substitution escape in scripts/ (toby/friday-ror-boundary-2026-12-18)
 
-Branch: `toby/desk6-all-desk-coverage`
+Base: main `c93bd89` (Ticker feed refresh — 2026-12-17 16:26 ET).
+Branch is 1 ahead / 0 behind main. No PR opened from this environment;
+Sol / the user's other model owns PR → independent review → merge.
 
-## Changes
+This is a re-apply of `toby/ror-boundary-scripts-2026-11-27` @ `4d1e898`
+onto current main (cherry-pick, clean; the old branch sits on a
+pre-rewrite base ~291 behind and cannot merge as-is). Friday 2026-12-18
+build inside the week's target: land the queue, RoR first (Monday plan
+2026-12-14; Thursday audit 2026-12-17 confirmed the escape still live).
 
-- Desk 5 now has a read-only, cached SEC EDGAR submissions path for approved watchlist issuers, issuer filing links, honest loading/blocked/unmapped states, and a filing-backed one-cohort depreciation sensitivity using `Decimal`.
-- The scenario records the exact SEC filing URL and note, distinguishes reported useful-life from a user-entered shorter-life sensitivity, and explicitly avoids claiming an accounting error, a universal Burry formula, cumulative cohorts, replacement capex, DCF, or a short signal.
-- The existing 48-hour Desk 5 task now prioritizes Burry's official Cassandra Unchained posts. Reddit is a lead channel only; claims require authentication and primary-source corroboration.
-- Desk 6 Carpe DATA now includes paced GDELT conflict/shipping media leads, labeled uncorroborated, alongside the existing official weather, hazard, commodity, and positioning feeds. Its board shows live provider states and blocks futures rankings until curve, basis, roll, fees, and contract-spec inputs exist.
-- The mobile Research Desk view now names and routes Desks 5–7 accurately. Removed false generic “Active” and stale “Coming soon” claims. Desk 7 identifies a dated indicator snapshot and warns after two days that it may be stale.
-- Added a seven-desk coverage audit, route/copy/freshness regression checks, and included the new CSS file in the deployment asset allowlist.
+Risk-control change: per repo AGENTS.md, an agent may implement and test
+a risk-control change but may NOT approve its own risk-control change
+for release. Independent authorized approval required before merge.
+No Risk of Ruin was calculated, estimated, inferred, modified, or
+substituted by this run: the fix REMOVES the RoR calculation outside
+the conventional boundary.
 
-## Verification performed
+## The gap
 
-- Passed: `test_burry_sensitivity.py` (3), `test_short_research_board.py` (6), `test_market_context.py` (3), `test_public_signal_feeds.py` (7), `test_data_integrations.py` (103), `test_desk_coverage_copy.py` (3), `test_desk7_indicators.py` (9), `test_copy_quality.py` (1), `test_public_web_surface.py` (24), `test_web_page_guards.py` (24), and `test_iphone_preview_surface.py` (1).
-- Passed: browser JavaScript syntax check (`node --check` on an `.mjs` copy), Python compile check, `git diff --check`.
-- The complete legacy suite cannot be imported in this environment because `plotly` is not installed (`tests/test_dashboard_build.py`). Do not represent the whole suite as passing.
-- SEC handling is implemented and unit-tested, but a live watchlist fetch and the production `/api/short-research` response have not been verified from this branch. The prior Desk 5 handoff recorded a direct EDGAR timeout from this workspace. After merge/deploy, confirm that the per-symbol statuses move from `LOADING` to `LIVE` in Render logs/board; until then, do not tell the GP that production SEC is fixed.
-- No live browser visual inspection was completed in this environment. `test_iphone_preview_surface.py` checks the packaged mobile preview contract; the narrow-screen visual check remains for the independent reviewer.
+`tests/test_architecture_boundaries.py` scanned only `hedge_desk/` for
+`estimate_risk_of_ruin` calls. `scripts/real_nke_paper_trade.py:103`
+and `scripts/real_ccl_paper_trade.py:96` called it, wrapped the result
+in `build_validated_risk_inputs` (model "0.1.0-unvalidated", validator
+"classic-vv-fixture-validator"), and approved a paper-trade plan from
+it — untested because `scripts/` was outside the scan. Demo scripts
+only (not on any schedule), but any future script could do the same
+and the boundary test would stay green.
 
-## Independent review checks before merge
+## What changed
 
-1. Confirm current production environment provides `MARKET_DATA_USER_AGENT` with an identifiable contact as expected by SEC access policy; check Render logs and actual SEC per-symbol status after deployment.
-2. Review SEC response latency, CIK mapping, and whether all configured symbols receive filings; unsupported mappings must remain explicit.
-3. Review the depreciation formula, assumptions, and UI language independently. It is a sensitivity, not Burry's private model and not accounting advice.
-4. Verify GDELT pacing and fail-closed behavior under 429s; headlines must remain uncorroborated leads.
-5. Inspect Desk 5/6 responsive layouts and the Desk 7 stale snapshot warning on a narrow iPhone viewport.
-6. Confirm Desk 6 remains blocked from candidate ranking until all matched futures and cost inputs are supplied.
+- `hedge_desk/demo.py` — new `build_demo_risk_inputs(...)`: the single
+  demo-only construction path for validated risk inputs. It does NOT
+  estimate RoR; both RoR slots carry an explicit `Decimal("0")`
+  placeholder with unvalidated model/validator labels.
+  `build_reference_plan` now uses it (identical args, no behavior
+  change to the frozen fixture).
+- `scripts/real_nke_paper_trade.py`, `scripts/real_ccl_paper_trade.py`
+  — removed the `estimate_risk_of_ruin` import + call and the direct
+  `build_validated_risk_inputs` construction; both use
+  `build_demo_risk_inputs`. Docstrings corrected; printed RoR line
+  reads "demo placeholder 0 (not computed)".
+- `tests/test_architecture_boundaries.py` — `python_sources()` now
+  scans `hedge_desk/` AND `scripts/`; new
+  `test_boundary_scan_covers_scripts` pins that coverage so the scan
+  cannot silently narrow again.
 
-No production deployment or merge is performed from this branch.
+## Behavior change, plainly
 
----
-## Batch refresh: commit the Paper Outcome Ledger (2026-11-20)
-From PR #178 on, the nightly writes `artifacts/premium-ledger.jsonl`, the
-append-only paper track record of the premium score. It is **not** ignored by
-git. `scripts/run_nightly_batch.sh` stages it after each run.
+The scripts' decisions no longer depend on a computed RoR. With the
+placeholder 0 the RoR-limit check passes and the decision reflects
+only the other gates — same posture as the frozen reference demo.
+These scripts demonstrate the paper lifecycle; their decisions are
+mechanics demos, not risk approvals. No production path changes.
 
-**Batch committers (Toby lane):** add it to every "Batch refresh" commit
-alongside `am-demo.html`, `am-report-latest.json` and the dated report:
+## Verified 2026-12-18 on this branch
 
-    git add artifacts/premium-ledger.jsonl
+- Full suite: `PYTHONPATH=. pytest tests/ -q` — **1,429 passed,
+  exit 0** (main was 1,428 on Tuesday 2026-12-15; +1 is the new
+  scan-coverage pin).
+- Boundary suite alone: 6/6 OK.
+- Negative control: scanning current main's `scripts/` with the
+  extended rule finds exactly the two offenders
+  (`real_ccl_paper_trade.py:96`, `real_nke_paper_trade.py:103`);
+  on this branch `grep estimate_risk_of_ruin scripts/` = zero hits.
+- `py_compile` clean on both scripts, `demo.py`, and the test file.
+- Not run end-to-end: the scripts fetch live Cboe data and their
+  contracts are long expired; verification is static + full suite.
 
-Safety net: each dated `am-report-YYYY-MM-DD.json` also carries that night's
-appended ledger rows (`premium_ledger.appended_rows`), so
-`hedge_desk.premium_ledger.rebuild_from_reports` can rebuild the full ledger
-from committed reports if the `.jsonl` is ever lost.
+## Deliberately NOT changed
+
+- `hedge_desk/risk/ruin.py` and `hedge_desk/risk/inputs.py` untouched.
+- No schedule, web, or data changes. No RoR value touched anywhere.
+
+## Reviewer must check before merge
+
+- Demo-only RoR posture acceptable (explicit 0 placeholder, labeled
+  unvalidated, printed as such).
+- Independent authorized approval (risk-control change).
+- After merge, the old branch `toby/ror-boundary-scripts-2026-11-27`
+  is superseded; deletion is the owner's call.
