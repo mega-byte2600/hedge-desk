@@ -223,3 +223,42 @@ class DelayedProbabilityLabelTests(unittest.TestCase):
         for row in rows:
             if any(k in row for k in ("probability_of_profit", "p_max_loss", "risk_neutral_ev")):
                 self.assertEqual(row.get("probability_basis"), "REFERENCE_ONLY_DELAYED_DATA")
+
+
+class CboeTransportHeaderTests(unittest.TestCase):
+    def test_single_attempt_transport_sends_cboe_referer(self):
+        """cdn.cboe.com 403s every request without a Cboe Referer (verified
+        2026-12-02, re-verified 2026-12-09). The transport must send it or
+        the premium desk's live chain goes dark."""
+        from unittest.mock import patch
+
+        import urllib.request
+
+        from hedge_desk.cboe_chain import _single_attempt_transport
+
+        seen = {}
+
+        class _Resp:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b"{}"
+
+        def _fake_urlopen(req, timeout=None):
+            seen["referer"] = req.get_header("Referer")
+            seen["ua"] = req.get_header("User-agent")
+            return _Resp()
+
+        with patch.object(urllib.request, "urlopen", _fake_urlopen):
+            status, _ = _single_attempt_transport(
+                "https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json"
+            )
+        self.assertEqual(status, 200)
+        self.assertEqual(seen["referer"], "https://www.cboe.com/")
+        self.assertEqual(seen["ua"], "hedge-desk/1.0")

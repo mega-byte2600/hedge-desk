@@ -1,19 +1,19 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# PR title
+fix(cboe): send Referer header so the delayed-quotes chain stops 403ing
 
-## What changed
+# PR body
+## Problem
+`cdn.cboe.com/api/global/delayed_quotes/options/{SYMBOL}.json` returns
+403 for every request without a Cboe `Referer` header. The fix has been
+queued since 2026-12-02 (re-applied 12-09, again here on current main
+`c93bd89`) and production data_health showed Cboe/CSP DOWN on
+2026-12-16.
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+## Change
+- `hedge_desk/cboe_chain.py`: send `Referer: https://www.cboe.com/`.
+  One header; fail-closed behavior unchanged.
+- `tests/test_cboe_chain.py`: deterministic header test, no network.
 
-## Validation
-
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
-
-## Review focus
-
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+## Verification (2026-12-18)
+- Targeted: 11 passed.
+- Live A/B: no Referer → 403; with Referer → 200 (SPY, 6.1 MB).
