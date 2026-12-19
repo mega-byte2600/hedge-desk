@@ -202,6 +202,9 @@ _DASHBOARD_API_LAYER = r"""
       Array.from(table.querySelectorAll('tbody tr')).forEach(row => {
         const source = (snapshot.sources || {})[row.dataset.feedKey || labels[row.cells[0]?.textContent.trim()]];
         if (!source || row.cells.length < 3) return;
+        if (source.status === 'CACHED' && source.provider_id === 'published-ticker') {
+          row.cells[0].textContent = 'Quotes (published ticker)';
+        }
         row.cells[1].textContent = source.status === 'CACHED' ? 'Cached' : source.status;
         row.cells[1].className = source.status === 'LIVE' ? 'ok' : 'warn';
         row.cells[2].textContent = source.status === 'LIVE' ? `${source.observation_count} obs` :
