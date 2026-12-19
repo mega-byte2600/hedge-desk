@@ -180,6 +180,40 @@ _DASHBOARD_API_LAYER = r"""
     card.append(h, p);
     grid.insertBefore(card, grid.firstChild);
   });
+
+  // The report artifact is a batch snapshot. Replace only its public data
+  // status cells with the current context, keeping the rest of the report intact.
+  function refreshPublicFeedStatus() {
+    const heading = Array.from(document.querySelectorAll('h3')).find(
+      h => h.textContent.trim() === 'Public data plane — source status');
+    const table = heading && heading.parentElement.querySelector('table');
+    if (!table) return;
+    fetch('/api/market-context', {cache: 'no-store'}).then(r => {
+      if (!r.ok) throw new Error('Market context unavailable');
+      return r.json();
+    }).then(snapshot => {
+      if (snapshot.status === 'LOADING') { setTimeout(refreshPublicFeedStatus, 5000); return; }
+      const labels = {'Macro/rates (FRED)':'fred','Reference rates (NY Fed)':'nyfed-markets',
+        'Auctions (Treasury)':'treasury-fiscaldata','Yield curve (Treasury via FRED)':'treasury-rates',
+        'Bank failures (FDIC)':'fdic','Indicators (World Bank)':'world-bank','Labor/prices (BLS)':'bls',
+        'FX reference (ECB)':'ecb-fx','Positioning (CFTC)':'cftc-cot','Energy (EIA)':'eia-open-data',
+        'Fixed income (FINRA)':'finra','Quotes (Nasdaq)':'nasdaq-quotes',
+        'Earnings calendar (Nasdaq)':'nasdaq-earnings'};
+      Array.from(table.querySelectorAll('tbody tr')).forEach(row => {
+        const source = (snapshot.sources || {})[row.dataset.feedKey || labels[row.cells[0]?.textContent.trim()]];
+        if (!source || row.cells.length < 3) return;
+        row.cells[1].textContent = source.status === 'CACHED' ? 'Cached' : source.status;
+        row.cells[1].className = source.status === 'LIVE' ? 'ok' : 'warn';
+        row.cells[2].textContent = source.status === 'LIVE' ? `${source.observation_count} obs` :
+          source.status === 'CACHED' ? `Dated reference · ${source.generated_at || 'time unavailable'}` :
+          source.status === 'UNCONFIGURED' ? 'Server credentials required' :
+          /status 403/.test(source.detail || '') ? 'Provider denied access (HTTP 403)' :
+          /status 503/.test(source.detail || '') ? 'Provider unavailable (HTTP 503)' :
+          'Source unavailable · refresh pending';
+      });
+    }).catch(() => {});
+  }
+  refreshPublicFeedStatus();
 })();
 </script>
 """
