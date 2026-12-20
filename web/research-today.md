@@ -1,228 +1,135 @@
-# Hedge-Desk Daily Research — 2026-12-19 (Sat, 13:30 PT)
+# Hedge-Desk Daily Research — 2026-12-20 (Sun, 13:30 PST)
 
-Research and input only. Paper-only. No trade authorization. No Risk of Ruin estimate.
-Watchlist: SPY, QQQ, AAPL, MSFT, NVDA, TSLA. Base close: Fri 2026-12-18.
-Lens: value investor — mispricing, intrinsic-value gap, margin of safety.
-Every material claim labeled FACT / INFERENCE / SPECULATION / UNVERIFIED.
+Watchlist: SPY, QQQ, AAPL, MSFT, NVDA, TSLA. Paper-only, research/input only. Value lens: mispricing / margin of safety. Every material claim labeled FACT / INFERENCE / SPECULATION / UNVERIFIED. Sunday: cash market closed; equity/options/futures prices are Fri 2026-12-18 closes unless noted. Globex reopen 18:00 ET Sun is first price on weekend events.
 
-## Synthesis — the 5 decision-relevant items
+## Synthesis — 5 decision-relevant items
 
-1. **No earnings binary for two weeks, after a sharp re-rate (Desk 1, FACT/INFERENCE).** No watchlist print Dec 19–Jan 2; next cluster is late Jan (MSFT/TSLA ~Jan 26–27 est., AAPL Jan 28 *or* Feb 4 — providers conflict, exact date UNVERIFIED; NVDA ~Feb 24 est.). Meanwhile Dec 16→18: NVDA +14.55%, TSLA +8.19%, MSFT +7.07%, QQQ +6.10%, SPY +4.49%, AAPL +3.43% (Yahoo closes, recomputed). Expectations bar for January rose with no verified guidance change — margin of safety did not improve.
-2. **No rich-IV premium at the common anchor (Desk 3, INFERENCE).** At 2027-01-15 (28 DTE from Dec 18), ATM IV is at/below trailing RV20 on 6/6 names and below leave-one-out RV20 on 5/6 (AAPL +1.9pp the exception, ≈fair). SPY/QQQ/NVDA/TSLA realized windows are WINDOW-CONTINGENT (single day >30% of variance; TSLA flipped contingent when Dec 18 was included). The richer Feb-19 tenor in AAPL/MSFT/TSLA (+4.4 to +5.9pp) is late-Jan earnings-event vol inside that tenor — premium into a binary, avoid per desk rule. IV rank UNVERIFIED (no free history). Nightly IV file passed the 26h guard (as_of 2026-12-18 13:54 PT) but atm_iv was null 6/6 (expiry-day guard); levels are a labeled live Yahoo pull of Friday-close marks.
-3. **Rates: January 25bp hike is base case; discount-rate anchor is 10Y 4.99%, not the post-hike low (Desk 7, INFERENCE).** Tally unchanged 4 HIKE / 2 CUT / 4 NEUTRAL. Kalshi Jan 25bp $0.83 (total hike ≈$0.85), futures-implied ~84% — venues agree, price hotter than the tally alone warrants (dots + Williams Dec 18 hawkish remarks + core PCE anchor; payrolls/housing CUT rows discounted). Resolving prints: Nov core PCE Dec 23, payrolls + Michigan prelim Jan 8. Two prior UNVERIFIEDs closed (housing 3-mo −7.0% CUT verified; HY OAS 3.71% Dec 17); claims labeling corrected (weekly 181k, 4-wk avg 187k).
-4. **Front energy prices a Hormuz war premium; back of curve, gold, and gas refuse to confirm structural shortage (Desk 5, INFERENCE).** Brent +6.19% on the week to 90.02, WTI backwardated (Jan–Jun +$4.55), EIA crude −2.1M bbl trade-driven, SPR 263.1M. But Jun WTI 76.70, gold −1.76% wk, natgas −10.07% wk on +6.2% storage surplus. Dec 19 IRGC tanker claims UNVERIFIED. Funding: H.R. 1520 signed Dec 12 funds most agencies through Mar 19, 2027 — no shutdown framing; EIA/USDA on schedule (holiday shifts only).
-5. **Calendar mechanics, not mispricing (Desks 2 + 6, FACT).** Only in-window ex-date: QQQ Mon Dec 21 distribution, amount/pay UNVERIFIED (trackers conflict). SPY went ex Dec 18 ($2.33653, pay Jan 29); NVDA $0.25 cash lands Dec 23; MSFT next $0.98 ex Feb 18, 2027 already declared; no cuts/specials. Same Monday, Nasdaq-100 reconstitution (Fast Entry) changes QQQ's basket before the open — Monday tracking reads vs old constituents are composition, not parity violation. Parity intact: SPY/QQQ strike-consistent implied carry, SPY box executable band straddles PV(width), no executable box arbitrage.
+1. **Rates divergence is the week's core tension (FACT/INFERENCE).** Dec 9 FOMC +25bp to 4.00–4.25%, 12–0 (Fed primary); Desk 7 tally weakened to **4 HIKE / 2 CUT / 4 NEUTRAL** (housing flipped CUT, Michigan Dec final 3.5% NEUTRAL at tripwire, payrolls 3-mo +47k CUT) while Jan 26–27 hike pricing firmed to Kalshi $0.84 / FedWatch ~80–84% (secondhand). Market prices guidance/dots (end-2027 median 4.6%), not flow. 10Y 4.99% (Dec 17 FRED) is the discount anchor — re-anchor off Dec 15's 4.84% low; stress 5.08%+.
+2. **Hormuz premium meets a thin Christmas week (FACT reported / INFERENCE).** 14 vessels attacked Dec 13–19, transits 25 on Dec 18 (~28% of norm), Sat IRGC tanker claims UNVERIFIED, Sun-morning navigation ban reported. Fri closes (unpriced for weekend): WTI $80.69, Brent $87.80, ^TNX 4.979%, ^FVX 5Y 4.818%, 13W 4.29%. U.S. balances don't justify rally alone (crude draw import-driven, gasoline comfortable, SPR 263.1 MMbbl new weekly-series low, natgas +6.2% vs 5-yr avg, NG −10.1%/wk). Dec 23 is data day (EIA petroleum + natgas, Nov PCE, GDP 3rd est.); Thu early close, Fri closed — 3.5-day gap.
+3. **No premium margin of safety at Jan 15 anchor (INFERENCE).** Straddle-solved IV (Fri basis) below RV20 everywhere; clean-window AAPL 21.5% vs 22.7% RV (fair), MSFT 31.2% vs 39.2% (IV 8pp below realized). SPY/QQQ/NVDA/TSLA verdicts **WINDOW-CONTINGENT** (single day 33–67% of 20d variance). IV rank UNVERIFIED (no free history). No earnings inside Jan 15; Feb 19 AAPL/MSFT/TSLA premium = into binary, avoid per rule.
+4. **No earnings/dividend binary near-term except QQQ ex-div Mon Dec 21 (FACT).** No watchlist earnings Dec 20–Jan 3; next prints late Jan/Feb, all estimates with provider conflicts (AAPL Jan 28 vs Feb 4, MSFT Jan 26 vs 27, TSLA Jan 27 vs Feb 3, NVDA Feb 23 vs 24). Only in-window ex-div (4wk): QQQ Dec 21 $1.18121, pay Jan 11. SPY ex Dec 18 $2.3365; possible Dec 31 excise slot UNVERIFIED. QQQ basket also changes Dec 21 (Nasdaq-100 reconstitution).
+5. **Quant lab quiet Sunday (FACT).** 4 new ledger rows #668–#671, no TEST/INTEGRATE; top #668 Li validation-trinity (60 WATCH) — embargo sized by process memory, formal backing for purged harness.
 
-**Cross-desk contradiction resolved:** AAPL earnings date — Desk 3's Feb-tenor earnings-hump read uses Yahoo's Jan 28; Desk 1 found GoBull/WallStreetZen at Feb 4. Either date is inside the Feb-19 tenor, so Desk 3's conclusion stands; the exact date is UNVERIFIED until issuer-confirmed. MSFT/TSLA Jan 26 vs 27 similarly immaterial to tenor placement, exact date UNVERIFIED.
+Contradiction resolved: Futures desk ^TNX 4.979% Fri close vs Desk 7 DGS10 4.99% Dec 17 — same level, different as-of/source; use 4.99% FRED anchor. Earnings dates Yahoo vs other calendars conflict — carried UNVERIFIED, not averaged. Premium desk Sunday vendor IVs inflated 23–35% by weekend time decay — discarded for straddle solves.
 
 ---
 
 ## 1. Earnings Event desk
 
-**Question:** Does any watchlist name carry an earnings binary in Sat 2026-12-19–Sat 2027-01-02, and if not, when is the next one?
+**FACT:** Yahoo calendarEvents pulled 2026-12-20 21:29 UTC: all single-name next prints late Jan/Feb 2027, `isEarningsDateEstimate: true`, none issuer-confirmed. SPY/QQQ no calendar (ETF). **INFERENCE:** no binary Dec 20–Jan 3. Nasdaq earnings API timed out empty — failed pull, cross-check UNVERIFIED. EDGAR 2026-12-20: no earnings 8-K in 8 most recent filings AAPL/MSFT/NVDA/TSLA (TSLA Dec 7 8-K subject UNVERIFIED).
 
-**FACT: No watchlist company reports in the Dec 19–Jan 2 window.** Yahoo `calendarEvents` (cookie+crumb, 2026-12-19 21:29 UTC) puts every single-name next print in late Jan/Feb 2027, each `isEarningsDateEstimate: true` — vendor estimates, none issuer-confirmed. SPY/QQQ are ETFs. Nasdaq earnings API returned empty body/timeout — a **failed pull, not an empty calendar**; Nasdaq cross-check **UNVERIFIED**. SEC EDGAR (2026-12-19 21:30 UTC): no earnings 8-K among 8 most recent filings for AAPL/MSFT/NVDA/TSLA (one TSLA 8-K 2026-12-07 subject not opened — UNVERIFIED).
-
-| Symbol | In window? | Next print (estimates) | BMO/AMC | Yahoo consensus EPS/rev | Implied move | Hist. avg \|move\| last 4 |
+| Symbol | In window | Next print (estimates, conflicts) | Timing | Yahoo consensus EPS/rev | Implied move | Hist avg \|move\| last 4 |
 |---|---|---|---|---|---|---|
-| SPY/QQQ | No — ETF, FACT | N/A | N/A | N/A | N/A | N/A |
-| AAPL | No, FACT | UNVERIFIED: Yahoo Thu 2027-01-28 vs GoBull/WallStreetZen Thu 2027-02-04 | UNVERIFIED (AMC pattern INFERENCE) | $2.92 / $156.58B | UNVERIFIED (basis) | 3.24% |
-| MSFT | No, FACT | Wed 2027-01-27 est. (some Tue Jan 26) | UNVERIFIED (AMC INFERENCE) | $4.85 / $96.67B | UNVERIFIED | 7.40% |
-| NVDA | No, FACT | Wed 2027-02-24 est. (some Tue Feb 23) | UNVERIFIED (AMC INFERENCE) | $2.87 / $130.27B | UNVERIFIED | 4.72% |
-| TSLA | No, FACT | Wed 2027-01-27 est. (some Tue Jan 26) | UNVERIFIED (AMC INFERENCE) | $0.50 / $29.09B, basis UNVERIFIED (range $0.36–$0.88) | UNVERIFIED | 6.15% |
+| SPY/QQQ | No (ETF) | N/A | N/A | N/A | N/A | N/A |
+| AAPL | No | UNVERIFIED Jan 28 (Yahoo) vs Feb 4 (Zacks/TipRanks) | UNVERIFIED, AMC pattern INFERENCE | $2.92 / $156.58B FACT | UNVERIFIED basis | 3.24% |
+| MSFT | No | UNVERIFIED Jan 27 vs Jan 26 | UNVERIFIED AMC | $4.85 / $96.67B | UNVERIFIED | 7.40% |
+| NVDA | No | UNVERIFIED Feb 24 vs Feb 23 | UNVERIFIED AMC | $2.87 / $130.27B | UNVERIFIED | 4.72% |
+| TSLA | No | UNVERIFIED Jan 27 vs Feb 3 | UNVERIFIED AMC | $0.50 / $29.09B basis UNVERIFIED | UNVERIFIED | 6.15% |
 
-**Implied move UNVERIFIED, not estimated (FACT):** no in-window event; Jan/Feb bracketing expiries sit 5–9 weeks out, so a straddle there prices weeks of non-event vol plus the event — quoting it as an earnings move would be a basis mismatch.
+Implied move not estimated: bracketing expiries 5–9wk out price non-event vol + event (basis mismatch). Historical moves recomputed 2026-12-19 Yahoo v8 closes, report→next session: AAPL +0.46/+3.24/−7.35/−1.90; MSFT −9.99/−3.93/+15.51/−0.16; NVDA −5.46/−1.77/+8.74/−2.89; TSLA −3.45/−3.56/−14.52/−3.08 (%). INFERENCE: MSFT/TSLA averages single-move dominated. Last prints FACT: TSLA Oct 21, MSFT Oct 28, AAPL Nov 2, NVDA Nov 17. Fri closes: SPY 727.39, QQQ 677.90, AAPL 337.76, MSFT 452.15, NVDA 141.22, TSLA 393.33.
 
-**Historical moves recomputed today (FACT arithmetic, Yahoo v8 closes, report-date → next session, last 4):** AAPL +0.46/+3.24/−7.35/−1.90% → 3.24%; MSFT −9.99/−3.93/+15.51/−0.16% → 7.40%; NVDA −5.46/−1.77/+8.74/−2.89% → 4.72%; TSLA −3.45/−3.56/−14.52/−3.08% → 6.15%. INFERENCE: MSFT/TSLA averages are single-move dominated (~half the sum each); neither is a clean January anchor.
-
-**Most recent prints (FACT):** TSLA 2026-10-21, MSFT 2026-10-28, AAPL 2026-11-02, NVDA 2026-11-17. No new guidance verified since.
-
-**Price context (FACT arithmetic, Yahoo v8; cause UNVERIFIED):** Dec 18 vs Dec 17 — SPY $727.39 (+1.15%), QQQ $677.90 (+1.57%), AAPL $337.76 (+2.75%), MSFT $452.15 (+2.95%), NVDA $141.22 (+2.50%), TSLA $393.33 (+4.60%). Dec 16→18: NVDA +14.55% ($123.28→$141.22), TSLA +8.19%, MSFT +7.07%, QQQ +6.10%, SPY +4.49%, AAPL +3.43%.
-
-**Verdict:** Thesis — no binary Dec 19–Jan 2; next decision point is a clustered late-January risk window, dates still estimates with provider conflicts. Evidence — Yahoo estimate flags, EDGAR check, recomputed moves, price arithmetic; disconfirming checks: Nasdaq (failed, UNVERIFIED), secondary calendars (conflict, reported not resolved). What would change it — issuer-confirmed January dates (esp. AAPL Jan 28 vs Feb 4), pre-announcement/guidance 8-K before Jan 2, successful Nasdaq pull contradicting Yahoo, TSLA consensus basis clarified, expiries tight enough to price a clean event move.
-
-Sources: Yahoo quoteSummary calendarEvents (query2.finance.yahoo.com/v10/finance/quoteSummary/{SYM}), Yahoo v8 chart, Nasdaq API (failed), SEC EDGAR submissions (AAPL CIK0000320193, MSFT CIK0000789019, NVDA CIK0001045810, TSLA CIK0001318605), gobull.ai/asset/earnings, wallstreetzen.com/stock-screener/earnings. As-of 2026-12-19 ~21:29–21:30 UTC.
-
----
+**Verdict:** No binary in window; clustered late-Jan/Feb decision point, dates unconfirmed. **What would change it:** issuer-confirmed dates, pre-announcement 8-K, successful Nasdaq pull contradicting Yahoo.
+Sources: Yahoo quoteSummary calendarEvents (cookie+crumb) https://query2.finance.yahoo.com/v10/finance/quoteSummary/{SYM}?modules=calendarEvents,price ; EDGAR https://data.sec.gov/submissions/CIK0000320193.json etc.; Zacks/TipRanks/WallStreetZen calendars as cited by desk.
 
 ## 2. Dividend Opportunity desk
 
-**Question:** Which watchlist names go ex-dividend Dec 19–Jan 16, at what amount, and is any increase/cut/special decision-relevant? As-of Sat Dec 19 ~13:30 PT; Dec 18 closes Yahoo v8. Nasdaq dividend API empty/timed out — UNVERIFIED via Nasdaq.
+Window Dec 20–Jan 17. Nasdaq dividend API timed out; Yahoo v8 events + issuer schedules used (FACT).
 
-| Ticker | Type | Ex-date | Amount | Pay | Label |
-|---|---|---|---|---|---|
-| QQQ | ETF distribution (pass-through, not corporate declaration) | Mon Dec 21, 2026 | UNVERIFIED (trackers $0.7941 = Dec 2025 amt; estimates $0.5253/$0.912) | UNVERIFIED (Dec 28 vs Jan 7) | Ex FACT; amt/pay UNVERIFIED |
-| SPY, AAPL, MSFT, NVDA, TSLA | — | None in window | — | — | FACT (Yahoo actions + issuer) |
+| Ticker | Ex in window | Amount | Pay | Label |
+|---|---|---|---|---|
+| QQQ | **Mon Dec 21** | **$1.18121** | Jan 11 2027 | FACT declared Dec 18, 2 sources |
+| SPY | None (ex Dec 18) | $2.3365 | Jan 29 | FACT; Dec 31 excise slot UNVERIFIED, no amount |
+| AAPL | None (ex Nov 12) | $0.27 | — | FACT |
+| MSFT | None (next ex Feb 18 2027) | $0.98 flat | Mar 11 | FACT declared Dec 2, not an increase |
+| NVDA | None (ex Dec 2) | $0.25 | Dec 23 | FACT |
+| TSLA | None | — | — | FACT no dividend |
 
-**Just outside / cash in window:** SPY ex Dec 18, 2026 $2.33653 pay Jan 29, 2027 (FACT; +23.7% vs Sep $1.889 is December distribution mechanics, not a board raise — INFERENCE; TTM yield 1.09%). NVDA ex Dec 2 $0.25 pay Dec 23 (FACT, declared Nov 17). MSFT ex Nov 19 $0.98 paid Dec 10; next declared Dec 2: $0.98 ex Feb 18, 2027 pay Mar 11 (FACT issuer). AAPL ex Nov 12 $0.27 paid Nov 16; next undeclared, normally late-Jan declaration (INFERENCE cadence). TSLA: no dividend (FACT).
-
-**Increases/cuts/specials:** No cuts, no specials (FACT as of Dec 19 searches). MSFT 2026 raise $0.91→$0.98 (+7.7%) in effect. AAPL $0.26→$0.27 (+3.8%) in effect. NVDA $0.01→$0.25 (25×) May 2026, held Sep/Dec (FACT); 0.71% forward yield — cash-return signal, not income thesis (INFERENCE). SPY/QQQ amounts float with constituent payouts — not dividend growth (FACT).
-
-**Consecutive-increase counts (dividend-count-standard.md):** MSFT 24 (FACT, incl. Sep 2026 raise; screener 23 excludes 2003 initiation — do not drift). AAPL 15 (INFERENCE applying standard; screeners 14). NVDA 1 (INFERENCE: no increase announced 2025, streak reset; 2026 starts new run). SPY/QQQ n/a; TSLA none.
-
-**Value read (FACT arithmetic):** forward yields MSFT 0.87%, NVDA 0.71%, AAPL 0.32%, SPY 1.09% trailing, QQQ ~0.46% trailing. Dividend value here is capital-allocation signal, not margin of safety; capturing QQQ Dec 21 / SPY Jan 29 cash creates no mispricing (INFERENCE).
-
-**Verdict:** Thesis — nothing in the calendar changes intrinsic value; only QQQ Dec 21, amount/pay undeclared. Evidence above. What would change it — Invesco declaring materially different QQQ amount or capital-gains component; any special/cut/TSLA initiation; AAPL late-Jan declaration breaking raise pattern; NVDA holding $0.25 through 2027.
-
-Sources: Yahoo v8 dividend actions (all six, this session); MSFT issuer https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/ ; AAPL https://investor.apple.com/dividend-history/default.aspx ; SPY https://stockanalysis.com/etf/spy/dividend/?s=eod ; QQQ trackers marketchameleon.com, algovestiq.com, divtrkr.com; NVDA zacks.com dividend history. As-of Dec 19, 2026.
-
----
+No increases/cuts/specials announced. MSFT = 24 consecutive annual increases incl. Sep 15 2026 raise to $0.98 (+8%), per dividend-count-standard.md. INFERENCE: QQQ +57% vs Sep, SPY +24% vs Sep are ETF December pass-through seasonality, not growth signals. Aggregators showing QQQ $0.7941/pay Dec 28 recycle Dec 2025 — do not use.
+**What would change it:** Invesco primary contradicting $1.18121; State Street declaring Dec 31 excise; any special/rate change by Jan 17.
+Sources: Yahoo v8 chart events; https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf ; https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/
 
 ## 3. Overnight Premium desk (IV)
 
-**Question:** At one common expiry, is IV rich vs trailing realized — margin of safety in premium — or already discounting the jump regime?
+Freshness guard PASS: nightly/2026-12-19-iv-inputs.json as_of 2026-12-19T14:54:31-07:00, 23.6h old, inside 26h. Live Yahoo pull 2026-12-20T21:27Z = Fri Dec 18 closes. **Basis trap FACT:** Sunday vendor IVs re-solved on weekend-decayed T inflate front IV 23–35% (NVDA Dec 21 vendor 47.2% vs straddle 34.9%); all IVs below straddle-solved from Fri mids, parity forward, T from Fri 16:00 ET.
 
-**Anchor (basis rule):** All comparisons at **2027-01-15, 28 calendar DTE from Fri Dec 18 close** (27 DTE from Dec 19). Term structure Jan 15 → Feb 19, 2027 (63 DTE), both common to all six. No front-tenor vendor IV compared across expiries or vs realized. Every symbol straddle-checked at anchor.
+Jan 15 2027 anchor (26 DTE):
 
-**Freshness guard (FACT):** `nightly/2026-12-18-iv-inputs.json` exists, as_of 2026-12-18T14:54:31-07:00 (13:54 PT Dec 18), age ~23.6h — within 26h guard, PASS. But atm_iv null 6/6 (nearest expiry dead at pull; failed closed), RV window 2026-11-19→12-17, next_earnings null (Nasdaq timeout). **Supplement labeled:** IV levels from live Yahoo v7 pull Sat 2026-12-19 21:27 UTC (cookie+crumb); underlying/option marks are Fri Dec 18 close re-read Saturday, not new pricing. Live pull reproduces `2026-12-18-jan15-iv-check.json` quote-for-quote (SPY ATM strike 727 vs 725 only) — consistency check, not independent basis.
-
-### Anchor table — Jan 15, 2027 (28 DTE)
-
-| Sym | Spot | ATM K | Call IV | Put IV | ATM IV | Straddle mid (% spot) | Straddle-implied IV | Vendor−straddle |
+| Symbol | Spot Fri | ATM K | Straddle | Solved IV | RV20 | IV−RV | Max 1d var share | Window |
 |---|---|---|---|---|---|---|---|---|
-| SPY | 727.39 | 727 | 16.14% | 12.92% | 14.53% | 23.18 (3.19%) | 14.42% | +0.11pp |
-| QQQ | 677.90 | 680 | 20.83% | 19.47% | 20.15% | 30.05 (4.43%) | 20.06% | +0.09pp |
-| AAPL | 337.76 | 340 | 23.57% | 20.24% | 21.90% | 16.18 (4.79%) | 21.67% | +0.23pp |
-| MSFT | 452.15 | 450 | 33.62% | 30.71% | 32.17% | 31.28 (6.92%) | 31.30% | +0.87pp |
-| NVDA | 141.22 | 140 | 52.99% | 49.89% | 51.44% | 15.93 (11.28%) | 51.03% | +0.41pp |
-| TSLA | 393.33 | 395 | 41.05% | 38.48% | 39.77% | 34.08 (8.66%) | 39.20% | +0.57pp |
+| SPY | 727.39 | 727 | 23.18 (3.19%) | 14.3% | 27.1% | −12.8pp | 39.0% | WINDOW-CONTINGENT |
+| QQQ | 677.90 | 680 | 30.05 (4.43%) | 20.0% | 38.8% | −18.8pp | 40.2% | WINDOW-CONTINGENT |
+| AAPL | 337.76 | 340 | 16.18 (4.79%) | 21.5% | 22.7% | −1.2pp | 26.4% | clean |
+| MSFT | 452.15 | 450 | 31.28 (6.92%) | 31.2% | 39.2% | −8.0pp | 14.7% | clean |
+| NVDA | 141.22 | 140 | 15.93 (11.28%) | 51.0% | 125.1% | −74.1pp | 66.6% | WINDOW-CONTINGENT |
+| TSLA | 393.33 | 395 | 34.08 (8.66%) | 39.1% | 70.3% | −31.2pp | 33.0% | WINDOW-CONTINGENT |
 
-INFERENCE: vendor vs straddle-implied agree within 0.9pp on all six — levels internally consistent. No skew verdict from single strike.
-
-### IV vs realized — stale-jump screen
-
-RV20 recomputed this session, Yahoo v8 closes 2026-11-20→12-18, 19 log returns, sample stdev ×√252.
-
-| Sym | Jan-15 IV | RV20 incl Dec 18 | RV20 file thru Dec 17 | Max-day var share (incl/file) | Contingent? | IV−RV20 | IV−LOO RV20 |
-|---|---|---|---|---|---|---|---|
-| SPY | 14.53% | 26.97% | 30.37% | 39.6%/32.1% | YES | −12.4pp | −7.3pp |
-| QQQ | 20.15% | 38.80% | 45.02% | 40.2%/31.5% | YES | −18.7pp | −11.4pp |
-| AAPL | 21.90% | 22.72% | 20.97% | 26.4%/29.3% | No | −0.8pp | +1.9pp |
-| MSFT | 32.17% | 39.18% | 38.01% | 14.7%/14.8% | No | −7.0pp | −5.4pp |
-| NVDA | 51.44% | 125.15% | 137.23% | 66.5%/55.6% | YES | −73.7pp | −21.9pp |
-| TSLA | 39.77% | 70.30% | 75.26% | 33.0%/29.5% | YES (flipped) | −30.5pp | −16.1pp |
-
-LOO excludes largest squared-return day (SPY/QQQ/NVDA Nov 23: +4.6/+6.8/+27.4%; TSLA Dec 7 −10.9%; AAPL Dec 10 −3.1%; MSFT Dec 9 −4.1%). FACT: TSLA flips contingent including Dec 18. Four of six WINDOW-CONTINGENT — gaps are jump-window magnitudes, not clean verdicts. INFERENCE: IV below RV20 on 6/6, below LOO on 5/6 — market pricing vol normalization, no demonstrably rich name; clean reads AAPL ≈fair, MSFT IV discount. **IV rank UNVERIFIED all six.**
-
-### Term structure Jan 15 → Feb 19, 2027
-
-| Sym | Jan IV | Feb IV | Slope | Earnings in Feb window? |
-|---|---|---|---|---|
-| SPY | 14.53% | 16.16% | +1.63pp | n/a ETF |
-| QQQ | 20.15% | 21.86% | +1.71pp | n/a ETF |
-| AAPL | 21.90% | 26.45% | +4.54pp | Yes (Jan 28 Yahoo / Feb 4 secondary — either inside) |
-| MSFT | 32.17% | 38.08% | +5.91pp | Yes ~Jan 27 est. |
-| NVDA | 51.44% | 50.53% | −0.92pp | No — ~Feb 24, after expiry |
-| TSLA | 39.77% | 44.17% | +4.41pp | Yes ~Jan 27 est. |
-
-FACT: no earnings inside Jan-15 anchor. INFERENCE: steep AAPL/MSFT/TSLA contango is the earnings hump in Feb tenor — premium sold into Feb 19 there is premium into a binary (avoid). NVDA slight backwardation consistent with event vol in neither tenor. MSFT Feb put market wide (23.55/26.20), widest error bar.
-
-**Verdict:** Thesis — no clean rich-IV opportunity at Jan-15 anchor; selling premium has no demonstrated margin of safety. Evidence — IVs straddle-validated, IV−RV negative 6/6, IV−LOO negative 5/6, contingent shares above; disconfirming LOO check performed, discount survives on five. What would change it — Nov 23 jump aging out early Jan with IV holding; IV-rank history available; earnings moving into Jan-15 window; Monday pull repricing IV materially above Friday marks.
-
-Sources: Yahoo v7 options + v8 chart + v10 quoteSummary pulled 2026-12-19 21:27 UTC (Friday marks); nightly 2026-12-18-iv-inputs.json, 2026-12-18-jan15-iv-check.json.
-
----
+IV rank UNVERIFIED all six (no free 52wk history); NVDA/TSLA highest level, not rank. Term structure contango front→Jan all six (SPY 9.2→11.6→14.3→15.8% Feb; QQQ 12.4→16.3→20.0→21.6; AAPL 14.6→17.9†→21.5→25.8; MSFT 20.0→25.1†→31.2→36.6; NVDA 34.9→42.6→51.0→50.0; TSLA 27.1→32.3→39.1→43.6; †wide quotes UNVERIFIED precise). Earnings (Yahoo tentative): MSFT/TSLA Jan 27, AAPL Jan 28, NVDA Feb 24 — Jan 15 pre-earnings clean; Feb 19 contains AAPL/MSFT/TSLA prints = avoid.
+**Verdict INFERENCE:** Nothing rich vs realized; short premium no demonstrated margin of safety. **What would change it:** Monday live quotes; jump day rolling out; verifiable IV history; confirmed earnings moving into window.
+Sources: nightly iv-inputs file above; Yahoo v7 options + v10 calendarEvents, cookie+crumb, Fri close.
 
 ## 4. Open Quant/AI Model Lab
 
-**Coverage (FACT):** Saturday, no new arXiv announcement expected; Dec 17–18 covered 2026-12-18 (#656–#661), kaizen already ran today. Sweep: ml-quant week-3 issue 2026-12-18 (https://www.ml-quant.com/issues/2026-12-18/) + search legs (options/IV, earnings drift, dividend forecasting, purged WF, free options API), deduped vs ledger (6 new IDs 0 hits pre-append). No new earnings-drift/dividend/purged-CV/free-API candidate (FACT within searched sources). GitHub leg skipped per run ban — code/license NOT verified.
+Sunday, no new arXiv announcement; Dec 17–19 covered #656–#667. Sweep deduped vs ledger. No new dividend-forecasting or Dec 19–20 candidate (FACT within legs). 4 earlier misses surfaced, scored via hedge_desk.research_intelligence.assess_source, appended ledger #668–#671 (verified on disk):
 
-**6 new candidates, scored via `hedge_desk.research_intelligence.assess_source`, appended to quant-lab-ledger.md as #662–#667 (verified grep, file 811 lines):**
+| # | Candidate | Score | Disp. |
+|---|---|---|---|
+| 668 | Li, Impossible Trinity of Time-Series Validation, arXiv:2609.29530 https://arxiv.org/abs/2609.29530 | 60 | WATCH (top) |
+| 669 | DiPasquale, Firm Characteristics & PEAD, SSRN 7440260 | 54 | WATCH |
+| 670 | Mboum Options Chain/IV Rank API free plan https://mboum.com/pages/api/options-chain-api | 49 | WATCH |
+| 671 | Noronha, PEAD Micro/Small-cap, SSRN 7689018 | 43 | ARCHIVE |
 
-| # | Candidate | Score | Disp. | Read |
-|---|---|---|---|---|
-| 666 | Wang/Liang, PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048 | 75 | TEST | Run top. Forecasts fixed, predictive ranking vs post-cost proxy + action mappings (90d crypto LOB): leader changes/negative at 3bps in all six settings; positive leading estimates' day-level 95% intervals span zero (source-reported UNVERIFIED, abstract only). Ancillary code + claim-evidence map; license UNVERIFIED. |
-| 662 | Hizmeri/Kostakis/Sarno, The Anticipated Jump Risk Premium, SSRN 7774939 | 62 | WATCH | AJR from 1DTE SPX options predicts next-day excess returns, +22.4bp/day after top-quartile AJR, t=3.67 (UNVERIFIED abstract, sample unstated). INFERENCE: other side of overnight premium selling — Premium-desk relevant if replicable from free SPY chains. |
-| 663 | Mosrang, Hybrid Econometric-Deep Learning Loss-Matched, SSRN 7779840 | 60 | WATCH | No ML/DL beats HAR-X loss-matched (Nifty/VIX 2010–2026, QLIKE, DM+Holm+MCS); EGARCH adds nothing (UNVERIFIED). Transferable vol-model gate: loss-matching + HAR-X bar. |
-| 664 | Kumar/Wani/Shah/Mehta, Gross-to-Net Sharpe Attrition, SSRN 7784305 | 57 | WATCH | Bounded book net Sharpe negative all 3 markets at $1B, none significantly positive; headline cells post-hoc (UNVERIFIED). Desk transfer: gross-to-net accounting, coverage-asymmetry warning. |
-| 665 | Sonthonnax, One-smile Dupire Sequential Local Vol, SSRN 7793798 | 51 | WATCH | SPX smile to 1 vol bp in 37 vs 155 iterations (UNVERIFIED abstract). Tooling, not signal. |
-| 667 | Akahori et al., Option Pricing under Pólya Urn Processes, arXiv:2612.28464 | 36 | ARCHIVE | Pure theory, no empirical test, no desk lane (UNVERIFIED secondary record). |
-
-**Verdict:** Thesis (INFERENCE) — today's value is validation methodology, not signals: PEG-Bench post-cost audit (#666 TEST), loss-matched HAR-X bar (#663), gross-to-net attrition (#664) attack predictive scores that don't survive costs/loss-matching/capacity; AJR (#662) is a warning label for 1DTE premium. Evidence — scores above, all empirical claims abstract-only UNVERIFIED, no code/license verified. What would change it — PEG-Bench LICENSE + claim-evidence map surviving sandbox read; full-paper AJR replicable from free SPY chains with stated sample (→TEST); code for #663 enabling SPY/QQQ HAR-X run.
-
----
+#668 FACT (abstract): α+β≤1+Λ bounds; expanding walk-forward Pareto frontier; purged k-fold+embargo cannot repair non-stationarity; shuffled 5-fold IC +0.32 on noise vs contiguous +0.004 (UNVERIFIED beyond abstract). INFERENCE: embargo by process memory. #669: LightGBM OOS R² 1.04%, Q5−Q1 4.29%/21d vs SUE 3.27% (source-reported UNVERIFIED, proprietary data, mega-cap transfer UNVERIFIED). #670: free chain+IV-rank, lagged quotes, methodology/allowance UNVERIFIED — cross-check only. #671: micro-cap universe opposite watchlist, ARCHIVE.
+**Verdict:** No TEST/INTEGRATE. **What would change it:** Monday arXiv announcement; code release #668/#669.
 
 ## 5. Weather/War/Logistics Futures Event desk
 
-**Question:** Fresh catalysts priced as persistent shortage or transitory premium — margin-of-safety input for watchlist?
+As-of 16:30 ET Sun; Globex not reopened (18:00 ET), prices Fri closes, weekend Hormuz unpriced.
+Funding FACT (secondary corroborated, bill # UNVERIFIED): stopgap passed Dec 9/11, signed Dec 12, most agencies through Mar 19 2027; no shutdown, no blackout. Federal offices closed Dec 24+25, releases shift earlier.
+Geopolitics: FACT reported 14 vessels attacked Dec 13–19, Dec 16 ≥8 tankers; targets spread to Fujairah/Basra/Ras Al Khafji. UNVERIFIED IRGC Sat claims 4 tankers exploded/mines (Reuters unverified, CENTCOM/AFP contradict mines). FACT reported Iran temporary navigation ban Sat eve–Sun morn (weather); normalization UNVERIFIED. Windward: 25 transits Dec 18, 17 dark.
+EIA petroleum wk Dec 11 (Dec 16): crude ex-SPR 422.5 MMbbl −2.1, SPR 263.1 −4.0 new weekly low, imports −944kb/d, exports +746, gasoline +3.1 to 226.3, distillates +0.6 to 113.3. EIA gas: 3,756 Bcf −55 (5yr avg draw 105), +219 vs 5yr avg. USDA Dec WASDE Dec 10, next Jan 12; corn stocks 1.858 Bbbl +100M (export cut), soy 300M, wheat 748M. Mato Grosso Dec 23–27 heat +6.9°F live soy tail. East mild Christmas week (DC proxy; national HDD UNVERIFIED).
 
-**Funding (FACT):** H.R. 1520 passed House Dec 9 (344–74), Senate Dec 11 (82–14), signed Dec 12, funds most agencies through Mar 19, 2027. Standing "through Dec 11" note superseded; no shutdown framing. EIA petroleum due Dec 23 (w/e Dec 18); EIA gas storage Wed Dec 23 12:00 ET holiday shift. Sources: crapo.senate.gov Dec 11 statement; ttnews.com Dec 14.
-
-**Energy:** Hormuz effectively closed/restricted since Feb 28, 2026 (reported FACT); Dec 18 transits 25 vessels (~28% of ~88/day norm, Windward), Kpler oil flows ~9.9M b/d Dec 10–16 (~58% pre-war). IRGC Dec 19 tanker/mine claims and storm ban **UNVERIFIED** (CENTCOM disputed similar Dec 13). EIA w/e Dec 11 (rel. Dec 16, FACT primary ir.eia.gov/wpsr/overview.pdf): crude ex-SPR 422.5M bbl −2.1M w/w (first draw in six weeks) vs consensus build; SPR −4.0M to 263.1M; gasoline +3.1M to 226.3M; distillate +0.6M to 113.3M (−5% vs 5-yr); production 14.2M b/d; imports −944k to 5.5M, exports +746k to 4.3M; runs 96.9%. INFERENCE: draw trade-driven, not demand — can reverse Dec 23; SPR thin shock absorber.
-
-**Futures (Yahoo v8, pulled Dec 19, same-contract, % recomputed):**
-
-| Contract | Dec 11 | Dec 17 | Dec 18 | Week | Fri |
-|---|---|---|---|---|---|
-| Brent BZ=F Feb27 | 84.77 | 89.66 | 90.02 | +6.19% | +0.40% |
-| WTI CL=F Jan27 | 77.20 | 81.51 | 81.25 | +5.25% | −0.32% |
-| NatGas NG=F Jan27 | 3.971 | 3.607 | 3.571 | −10.07% | −1.00% |
-| Gold GC=F | 3,743.70 | 3,734.60 | 3,677.90 | −1.76% | −1.52% |
-
-FACT: WTI backwardated Jan 81.25 > Feb 80.69 > Mar 79.91 > Jun 76.70; Jan–Jun +$4.55. INFERENCE: near-term tightness/war premium in front, not permanently higher long-run price; gold down = no systemic safe-haven confirmation. One secondary Brent ~$87.80 flagged UNVERIFIED outlier vs Yahoo $90.02.
-
-**Gas/weather:** EIA storage w/e Dec 11 (rel. Dec 17): −55 Bcf to 3,756 Bcf, beat ~41–43 consensus, ~half 5-yr avg draw; +219 Bcf/+6.2% vs 5-yr avg (FACT). NG Jan 3.897→3.607→3.571; Feb 3.114. Weather models: cold, warm Dec 22–24, cold Dec 24–26, diverge Dec 27–Jan 1 (ECMWF 375 vs GFS 314 HDD). INFERENCE: curve prices surplus/mild outlook; ECMWF tail = asymmetric Jan upside, weather-binary not value signal.
-
-**Grains:** WASDE-678 Dec 10 (FACT): corn ending stocks +100M bu to 1,858M (exports −100M), soy unchanged 300M, wheat +5M to 748M, world wheat +2.1 MMT; Black Sea disrupting Russia/Ukraine wheat exports each −1.0 MMT. Prices Dec 11→18 (Yahoo, recomputed): corn 427.25→441.25¢ +3.28%, wheat 534.75→550.50 +2.95%, soy 1,264.25→1,271.25 +0.55%. INFERENCE: rising into bearish WASDE = logistics risk or short-covering; cause UNVERIFIED. Food-inflation background for Desk 7 only.
-
-**Verdict:** Thesis — front energy prices Hormuz premium on trade-driven draw + record-low SPR; back curve/gold/gas refuse structural confirmation. Evidence above. What would change it — independent (UKMTO/IMO) confirmation of tanker losses or transits <25/day; Dec 23 EIA net imports staying depressed; Jun WTI rising through front or gold reversing; ECMWF cold verifying with >avg draws. Absent those: transitory premium, discount-rate input, not risk-chasing.
-
-Sources: thehormuzstrait.com SITREP Dec 19; wisewallet.eu; deskterminal.com (UNVERIFIED claims); ir.eia.gov/wpsr/overview.pdf; morningstar.com Dow Jones Dec 16; fxempire.com, naturalgasbrief.com Dec 17–18; getarcresearch.com Dec 19; iowafarmbureau.com, hpj.com WASDE Dec 10–14; Yahoo v8 chart.
-
----
+Fri closes Yahoo v8: WTI 80.69, Brent 87.80, NG 3.571 (−10.1% wk), HO 3.3354, RBOB 2.4525, corn 441.25¢, soy 1269¢, wheat 550.5¢, ES 7372, NQ 28118.25, ^TNX 4.979%, ^FVX 5Y 4.818%, ^IRX 13W 4.29%. Contract-roll caution: secondary Jan WTI 81.25/Feb Brent 90.02; don't mix pairs for spread.
+INFERENCE: prompt seaborne scarcity premium, not demand boom; no natgas scarcity; no flight-to-quality in Fri close — fragile combo into reopen.
+Calendar: Mon USDA inspections; Tue API; **Wed Dec 23 EIA WPSR 10:30 ET, WNGSR 12:00 ET, USDA export sales 8:30**; Thu early closes (NYSE 13:00 ET); Fri closed; Globex reopens Sun Dec 27 18:00 ET.
+**What would change it:** Sun reopen gap; verified Dec 19–20 transits; Dec 23 EIA; Mato Grosso rain/heat; ^TNX through 5.00%.
+Sources: Yahoo v8; https://ir.eia.gov/wpsr/overview.pdf ; USDA WASDE page; Nasdaq holiday hours; Hormuz sitreps cited by desk.
 
 ## 6. Box/Parity Observer
 
-- **FACT (methodology in action):** Nasdaq-100 annual reconstitution effective before open Mon Dec 21: adds Anthropic (ANT), GM, HLT, KMB, MDLN; removes ALNY, CRWV, DXCM, MCHP, ODFL. Anthropic under Fast Entry provisions (methodology implemented 2026-05-01) — first December reconstitution under that rule set. No watchlist name added/removed; QQQ basket changes. Sources: nasdaq.com press releases; morningstar.com GlobeNewswire Dec 11. As-of Dec 19.
-- **INFERENCE:** Monday QQQ-vs-old-basket dislocation is composition, not parity violation. Rebalance flow concentrated Fri Dec 18 close; dollar size UNVERIFIED.
-- **FACT (parity check, Yahoo cookie+crumb Dec 19 ~13:30 PT, Fri Dec 18 marks):** SPY 727.39, 2027-01-15, K=726/727/728: (C−P) mid − (S−K) = +2.45/+2.57/+2.55 — strike-consistent single implied carry (~4.6% ann.), not localized violation. QQQ 677.90, K=675/680/685: +1.29/+1.09/+1.14 — strike-consistent (dividend in window, amount UNVERIFIED, not needed).
-- **FACT (box SPY 726/728 Jan 15):** mid 1.905 vs width 2.00; executable sell 1.50 / buy 2.31 straddles PV(width). No executable box arbitrage; deterministic parity outranks model read.
-- **FACT:** no material published parity-violation analysis last ~2 weeks. Secondary S&P growth/value + crypto-benchmark Dec 21 methodology reports UNVERIFIED vs primary S&P DJI.
-
-**Verdict:** Thesis — parity intact; only material item is Monday's QQQ composition change. Evidence — strike-consistent carry, box band, Nasdaq primary releases. What would change it — strike-localized deviation outside executable band on live quotes; primary S&P DJI release confirming Dec 21 changes.
-
----
+FACT: Nasdaq-100 reconstitution effective before open Mon Dec 21 — Anthropic (ANT, Fast Entry, Nasdaq Dec 3 release https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december ), plus GM/Hilton/Kimberly-Clark/Medline in, Alnylam/CoreWeave/DexCom/Microchip/Old Dominion out (secondary). INFERENCE: changes QQQ basket/forward inputs at margin, not parity math; check stale basket/dividend + bid-ask before calling any gap arbitrage. UNVERIFIED secondary S&P growth/value style change Dec 21 — not SPY basket, no primary located. Cboe methodology PDFs revised Dec 6, no substantive SPY/QQQ change found. No new parity-violation study found; SPX box financing ~4.8–5.2% Dec 8, ~0.4–0.5pp over Treasuries = wedge, not violation.
+**Verdict:** Nothing material to parity; QQQ Dec 21 basket is the item. **What would change it:** primary S&P500/Nasdaq-100 calculation change; executable box rate outside Treasury+wedge band.
 
 ## 7. Bonds & Rates desk
 
-**Headline (INFERENCE):** No new indicator print since yesterday (Saturday; FRED daily series end Dec 17) — tally unchanged **4 HIKE / 2 CUT / 4 NEUTRAL** for Jan 26–27, 2027 FOMC. What moved: Williams hawkish Fri Dec 18, Kalshi Jan 25bp $0.82→$0.83, futures-implied ~84%. Two UNVERIFIEDs closed (housing base, HY OAS), one labeling correction (claims). Anchor discount rate at 10Y 4.99% (Dec 17).
+Module run this session: rates_environment() REAL_FRED_RATES as_of 2026-12-20, latest obs Dec 17. **Dec 9 FOMC +25bp to 4.00–4.25%, 12–0 FACT primary** https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm ; SEP end-2027 median 4.6% (Sep 4.1%).
 
-**Module (FACT):** `rates_desk.rates_environment()` succeeded, REAL_FRED_RATES, as_of 2026-12-19, fred-public-csv-http-200, trade_authorized false. Latest obs Dec 17 (Dec 18 yields not yet in FRED, verified direct pull). Indicators scored per desk7-core-indicators.md from FRED pulls this session (`--limit=N`) + primary releases.
-
-| Series | Read | As-of |
+| Series | Read | As of |
 |---|---|---|
-| Fed funds eff. (DFF/EFFR) | 4.14% | Dec 17 |
-| 2Y (DGS2) | 4.81% | Dec 17 |
-| 10Y (DGS10) | 4.99% | Dec 17 |
-| 2s10s | +18bp UPWARD_SLOPING | Dec 17 |
-| SOFR / OBFR | 4.17% / 4.14% | Dec 17 |
-| SOFR−EFFR | +3bp | Dec 17 |
+| DFF | 4.14% | Dec 17 |
+| DGS2 | 4.81% | Dec 17 |
+| DGS10 | 4.99% | Dec 17 |
+| 2s10s | +18bp upward | Dec 17 (Dec 3 +22, Dec 9/11 +14) |
+| SOFR/EFFR/OBFR | 4.17/4.14/4.14% | SOFR−EFFR +3bp, no stress INFERENCE |
 
-Curve (FACT module history): 2s10s +22bp Dec 3 → +14 Dec 9 → +17 Dec 15 → +19 Dec 16 → +18 Dec 17; Dec 15→17 near-parallel bear shift (2Y +14bp, 10Y +15bp). INFERENCE: level repricing of discount rate, not shape signal. Funding +3bp: no stress.
+Gordon 1/(r−g), g=3%: 50.25x at 4.99% vs 48.08x at 5.08% Dec 6 (+4.5% arithmetic). Margin ~4–5% wider vs Dec 6 at unchanged prices; +15bp backup Dec 15→17 is live direction.
 
-| Indicator | Read (source, as-of) | Verdict | Broker POV |
-|---|---|---|---|
-| Core PCE | Oct +3.26% y/y, +0.29% m/m (FRED Dec 19; BEA Nov 25). Nov print Dec 23 | HIKE (both tripwires) | Anchor; soft CPI doesn't re-anchor. Dec 23 next chance to be wrong |
-| Breakevens 5Y/10Y | 2.13%/2.14% Dec 18 (FRED) | NEUTRAL | Anchored; room for 25bp, no forced 50. Tripwire >2.75% far |
-| Michigan yr-ahead | Dec final 3.5% (U-M rel. Dec 18; Nov 3.7%). FRED MICH Nov 3.7% cross-check only | NEUTRAL (HIKE >3.5%, exactly at) | 3.5% household vs 2.14% market credibility gap; leg no longer fires. Jan 8 prelim |
-| Payrolls 3-mo | +47k (Nov −6k, Oct +144k, Sep +3k; BLS Dec 4). Dec report Jan 8 | CUT (<+50k) | Caps size at 25bp; unemployment stock 4.0% intact. Argues vs paying for duration, not cutting anchor |
-| Claims 4-wk | Weekly 181k w/e Dec 12; 4-wk avg 187k (FRED). Correction: Dec 18 package mislabeled 187k as weekly | NEUTRAL (<250k) | Fastest signal contradicts payrolls CUT: hiring stalled, layoffs absent. >300k flips labor first |
-| JOLTS | 7,739k Oct, +404k/3mo (BLS Dec 1). Nov Jan 5 | HIKE | Demand not rolled over; stale, weight below claims |
-| Real GDP | Q3 +4.3% ann. 2nd est. (BEA Nov 25). 3rd Dec 23 | HIKE (>2.5%) | Above-trend; supports earnings power while discount rises — don't cancel |
-| Housing starts | Nov 1,191k SAAR −7.1% m/m; Aug→Nov −7.0%/3mo (FRED). Prior UNVERIFIED base closed | CUT (−5%/3mo) | Transmission biting rate-sensitive sector; housing earnings, not anchor |
-| HY OAS | 3.71% Dec 17 (FRED; Dec 16 3.89%). Prior exact UNVERIFIED closed | NEUTRAL (<4.00%) | No credit stress; tightening into hikes = risk appetite, not margin of safety. Watch >5% |
-| FOMC/guidance | Dec 9 +25bp to 4.00–4.25%, 12–0; SEP dot 4.6% end-2027, 17/18 ≥2 more 2027 hikes (secondhand). Williams Dec 18 CNBC: AI capex demand "somewhat higher rates," policy "somewhat more restrictive" (secondhand) | HIKE | Vice chair reaffirmed dots 9 days post-hike; strongest January input |
+Core indicators (trigger / read / score / broker POV):
+- Core PCE HIKE >2.5% y/y: Oct +3.26% y/y, +0.29% m/m **HIKE**; Nov due Dec 23. Pillar under Jan pricing; soft m/m can't flip score.
+- Breakevens HIKE >2.75%: 5Y 2.13%, 10Y 2.14% Dec 18 **NEUTRAL** — anchored.
+- Michigan HIKE >3.5%: Dec final 3.5% (Nov 3.7%, long-run 3.2%) **NEUTRAL** at tripwire; FRED MICH lags, not used.
+- Payrolls HIKE >150k/CUT <50k: 3-mo +47k (Nov −6, Oct +144, Sep +3) **CUT**.
+- Claims CUT >300k: 4-wk 187k **NEUTRAL** — no deterioration.
+- JOLTS HIKE if 3-mo +: Oct 7,739k, +404k vs Jul **HIKE** (stale Oct data).
+- Real GDP HIKE >2.5%: Q3 +4.3% ann. **HIKE**; 3rd est Dec 23.
+- Housing CUT if −5%/3mo: Nov 1,191k, −7.0% vs Aug **CUT ⬅ flip**.
+- HY OAS CUT >5%: 3.71% Dec 17 (+23bp vs Dec 3) **NEUTRAL**, widening direction.
+- FOMC guidance: 12–0 hike, dots up **HIKE**.
 
-Tally 4/2/4 unchanged. Context (carried Dec 18): Nov CPI −0.1% m/m +3.7% y/y, core +0.2%/+2.9% — consistent with PCE HIKE.
-
-**Market pricing vs read:** Kalshi direct Dec 19 (`_dollars`): Jan 25bp H25 last $0.83 bid/ask $0.83/$0.84, >25bp $0.02, hold $0.17, cut $0.01; total hike ≈$0.85. March 25bp $0.61 unchanged. Futures-implied ~84% Jan hike / 16% hold, implied EFFR ~4.35% (secondhand trackers on Dec 18 settles; CNBC 85%; one 100% tracker rejected on its own arithmetic, implies ~86%). **Disagreement (INFERENCE):** venues agree with each other and direction, price hotter than 4/2/4 warrants — pricing dots+Williams+PCE, discounting payrolls/housing. Resolving: core PCE Dec 23, payrolls/Michigan Jan 8, minutes Dec 30 (secondhand date).
-
-**Graham lens:** 10Y 4.99%, g=3.00% assumed → Gordon multiple 50.25× vs 48.08× at Dec 3 5.08%, 54.35× at Dec 15 4.84% low (FACT inputs, stated assumption). INFERENCE: anchoring to post-hike low overstates intrinsic ~8% on this sensitivity; bond side pays ~5% contractual. Earnings-yield spread UNVERIFIED (no primary source pulled).
-
-**Verdict:** Thesis (INFERENCE) — Jan 25bp base case, 83–85% pricing defensible on dots/Williams, little room for CUT rows to be right; margin of safety must widen into January. Evidence — PCE both tripwires, 12–0 + dots, Williams, claims/JOLTS intact, breakevens 2.14%, HY OAS 3.71%, SOFR−EFFR +3bp. Disconfirming checked — payrolls +47k, housing −7.0%, Michigan at tripwire, soft CPI m/m; none touches PCE/guidance pillars. What would change it — Nov core PCE Dec 23 ≤+0.15% m/m (≥+0.30% validates market); claims 4-wk >250k toward 300k; Dec payrolls Jan 8 sub-+50k with unemployment rising; Michigan Jan 8 >3.5% restores HIKE; HY OAS >5.00%; named speaker guiding January pause. Any two of first three break base case.
-
-Sources: module pull this session; FRED pulls (PCEPILFE, T5YIE, T10YIE, MICH, PAYEMS, ICSA, JTSJOL, HOUST, A191RL1Q225SBEA, BAMLH0A0HYM2, DGS2/DGS10/DFF/SOFR/EFFR/OBFR); Kalshi API KXFEDDECISION-27JAN/27MAR Dec 19; U-M sca.isr.umich.edu Dec 18; FOMC/SEP secondhand Dec 9–11; Williams CNBC secondhand Dec 18; futures trackers secondhand; desk7-core-indicators.md; 2026-12-18.md §7 continuity.
+**Tally 4 HIKE / 2 CUT / 4 NEUTRAL** (Dec 6: 4/1/5). Context: Nov CPI +3.7% y/y, core +2.9% (secondary).
+Market vs read: Kalshi KXFEDDECISION-27JAN-H25 $0.84 bid/ask 84/85 direct ~21:28 UTC, total hike ~86%, +28pp vs Dec 6 56%. FedWatch UNVERIFIED direct, secondhand 80.4% Dec 17 / 82.7% Dec 19 / futures 84%. INFERENCE: venues agree; markets vs tally disagree — guidance priced, flow discounted. Jan +25bp base case for front end; 10Y embeds most.
+**Verdict INFERENCE:** Jan hike base case priced on guidance, tally weakest while odds firmest — two-sided anchor risk. **What would change it:** Nov PCE Dec 23 (≤+0.17% m/m undercuts pillar narrative, ≥+0.30% confirms); claims >300k; Dec payrolls Jan 8; Michigan Jan prelim >3.5%; HY OAS >5% or breakevens >2.75%; minutes/speakers for pause; CPI Jan 13.
+Graham line: ~5% contractual bond vs 50.25x Gordon anchor — margin must come from price; Dec 15 4.84% anchor overstates ~7%.
+Sources: module + FRED helper (--limit=14) PCEPILFE/T5YIE/T10YIE/PAYEMS/ICSA/JTSJOL/GDPC1/HOUST/BAMLH0A0HYM2/MICH; Fed statement/SEP primary; Michigan https://www.sca.isr.umich.edu ; Kalshi direct API. Desk 7 ran clean, no Yahoo substitution. desk7-core-indicators.md read/worked, not edited this run.
 
 ---
-
-*All seven desks reported. No desk FAILED. Research only — no git/GitHub operations, no code changes (sole write besides this package: quant-lab-ledger.md #662–#667 append by Desk 4).*
+*All seven desks reported; none FAILED. Nasdaq earnings + dividend APIs timed out (fallbacks used, labeled). No trade authorization, no Risk of Ruin.*
