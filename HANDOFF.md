@@ -1,47 +1,30 @@
-# Toby handoff — Desk coverage, SEC, Carpe DATA
+# Toby handoff — Tuesday testing 2026-12-22
 
-Branch: `toby/desk6-all-desk-coverage`
+Branch: `toby/tuesday-testing-2026-12-22` (base: origin/main `353b459`)
 
-## Changes
+## What changed
 
-- Desk 5 now has a read-only, cached SEC EDGAR submissions path for approved watchlist issuers, issuer filing links, honest loading/blocked/unmapped states, and a filing-backed one-cohort depreciation sensitivity using `Decimal`.
-- The scenario records the exact SEC filing URL and note, distinguishes reported useful-life from a user-entered shorter-life sensitivity, and explicitly avoids claiming an accounting error, a universal Burry formula, cumulative cohorts, replacement capex, DCF, or a short signal.
-- The existing 48-hour Desk 5 task now prioritizes Burry's official Cassandra Unchained posts. Reddit is a lead channel only; claims require authentication and primary-source corroboration.
-- Desk 6 Carpe DATA now includes paced GDELT conflict/shipping media leads, labeled uncorroborated, alongside the existing official weather, hazard, commodity, and positioning feeds. Its board shows live provider states and blocks futures rankings until curve, basis, roll, fees, and contract-spec inputs exist.
-- The mobile Research Desk view now names and routes Desks 5–7 accurately. Removed false generic “Active” and stale “Coming soon” claims. Desk 7 identifies a dated indicator snapshot and warns after two days that it may be stale.
-- Added a seven-desk coverage audit, route/copy/freshness regression checks, and included the new CSS file in the deployment asset allowlist.
+- `tests/test_market_context_service.py`: +10 deterministic tests. No production code changed, no new features.
+- Coverage target: `hedge_desk/market_context_service.py` was at 51% — only `get_market_context_snapshot()` was tested; the entire background `_refresh()` fail-closed path (lines 47–79) was untested. It is now at 100% statement + branch coverage.
+- New tests pin: cold-refresh publish with `trade_authorized=False` / `generated_at` / storage stamps; stored snapshot adopted before the fresh build replaces it; store checked only once across refreshes; non-dict stored value ignored; stored snapshot never replaces an existing last-good; failed refresh with no snapshot fails closed to `BLOCKED` + `MARKET_CONTEXT_REFRESH_FAILED` + storage `UNAVAILABLE`; failed refresh keeps last-good untouched (including `_built_at`); persist failure discards the fresh snapshot; fresh snapshot queues no refresh; stale snapshot queues a refresh and returns immediately.
+- Not duplicated: `short_interest_service` (21%) is already covered on unmerged `toby/tuesday-testing-2026-12-08`; `sec_filings_service` (46%) on unmerged `toby/tuesday-testing-2026-12-15`. Verified no overlap with the sat-polish branches on these files before starting.
 
 ## Verification performed
 
-- Passed: `test_burry_sensitivity.py` (3), `test_short_research_board.py` (6), `test_market_context.py` (3), `test_public_signal_feeds.py` (7), `test_data_integrations.py` (103), `test_desk_coverage_copy.py` (3), `test_desk7_indicators.py` (9), `test_copy_quality.py` (1), `test_public_web_surface.py` (24), `test_web_page_guards.py` (24), and `test_iphone_preview_surface.py` (1).
-- Passed: browser JavaScript syntax check (`node --check` on an `.mjs` copy), Python compile check, `git diff --check`.
-- The complete legacy suite cannot be imported in this environment because `plotly` is not installed (`tests/test_dashboard_build.py`). Do not represent the whole suite as passing.
-- SEC handling is implemented and unit-tested, but a live watchlist fetch and the production `/api/short-research` response have not been verified from this branch. The prior Desk 5 handoff recorded a direct EDGAR timeout from this workspace. After merge/deploy, confirm that the per-symbol statuses move from `LOADING` to `LIVE` in Render logs/board; until then, do not tell the GP that production SEC is fixed.
-- No live browser visual inspection was completed in this environment. `test_iphone_preview_surface.py` checks the packaged mobile preview contract; the narrow-screen visual check remains for the independent reviewer.
+- Full suite on origin/main `353b459`: **1,428 passed, 51 subtests, 0 failed** (93.35s, under coverage; total coverage 81%). No failures to fix — main has had only data-refresh commits since 2026-12-15.
+- Named Tuesday suites (data integrations, Graham, real-estate, Stooq/FRED failover, workbench, options valuation/seed, premium/CSP, BSM/PDE, SEC XBRL): **254 passed**.
+- JS gate: `node --check` clean on all 18 `web/*.js` files.
+- Focused: `tests/test_market_context_service.py` 12 passed; module coverage 51% → 100%.
+- Negative control: mutating the `BLOCKED` status literal to `LOADING` fails 2 of the new tests (restored after; note the same-size mutation briefly fooled stale bytecode — pycache cleared before the branch run).
+- Full suite on this branch: **1,438 passed, 51 subtests, 0 failed** (54.40s).
 
-## Independent review checks before merge
+## Pinned, not fixed (reviewer calls)
 
-1. Confirm current production environment provides `MARKET_DATA_USER_AGENT` with an identifiable contact as expected by SEC access policy; check Render logs and actual SEC per-symbol status after deployment.
-2. Review SEC response latency, CIK mapping, and whether all configured symbols receive filings; unsupported mappings must remain explicit.
-3. Review the depreciation formula, assumptions, and UI language independently. It is a sensitivity, not Burry's private model and not accounting advice.
-4. Verify GDELT pacing and fail-closed behavior under 429s; headlines must remain uncorroborated leads.
-5. Inspect Desk 5/6 responsive layouts and the Desk 7 stale snapshot warning on a narrow iPhone viewport.
-6. Confirm Desk 6 remains blocked from candidate ranking until all matched futures and cost inputs are supplied.
+- A failed cold refresh stamps `_built_at`, so the `BLOCKED` snapshot is served for the full refresh window (default 900s) before a retry is queued. That reads as deliberate provider backoff, so it is pinned by test rather than changed on a testing day.
+- `hedge_desk/console_report.py` is dead code: 0% coverage, nothing imports `build_console_payload`, and its docstring claim that `scripts/build_web.py` and `hedge_desk.server:/api/report` call it is no longer true (the server uses `live_desk_data.build_live_console_report`). Left in place — deletion is a Saturday-polish call, flagged here so it does not sit silent.
+- `hedge_desk/cli.py` remains 0% covered (413 statements); `tests/test_cli.py` does not import it. Largest single coverage hole in the repo; a future Tuesday target, too big to do well alongside this one.
 
-No production deployment or merge is performed from this branch.
+## Reviewer must check
 
----
-## Batch refresh: commit the Paper Outcome Ledger (2026-11-20)
-From PR #178 on, the nightly writes `artifacts/premium-ledger.jsonl`, the
-append-only paper track record of the premium score. It is **not** ignored by
-git. `scripts/run_nightly_batch.sh` stages it after each run.
-
-**Batch committers (Toby lane):** add it to every "Batch refresh" commit
-alongside `am-demo.html`, `am-report-latest.json` and the dated report:
-
-    git add artifacts/premium-ledger.jsonl
-
-Safety net: each dated `am-report-YYYY-MM-DD.json` also carries that night's
-appended ledger rows (`premium_ledger.appended_rows`), so
-`hedge_desk.premium_ledger.rebuild_from_reports` can rebuild the full ledger
-from committed reports if the `.jsonl` is ever lost.
+- Test-only diff: `tests/test_market_context_service.py`, `HANDOFF.md`, `PR_BODY.md`. Confirm no production behavior changed.
+- The pinned 900s BLOCKED-backoff behavior above — confirm it is intended before merge, since the test now locks it in.

@@ -1,19 +1,18 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# Tuesday testing 2026-12-22: market-context refresh fail-closed coverage
 
 ## What changed
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+Test-only. `tests/test_market_context_service.py` gains 10 deterministic tests covering `hedge_desk/market_context_service.py._refresh()` — the background refresh path behind `/api/market-context` — which had no tests at all (module coverage 51% → 100% statement + branch). No production code changed.
+
+Pinned behavior: cold-refresh publish stamps (`trade_authorized=False`, `generated_at`, storage status); stored snapshot adopted only when no last-good exists and checked only once; non-dict stored value ignored; failed refresh fails closed to `BLOCKED` / `MARKET_CONTEXT_REFRESH_FAILED` when there is no last-good and never replaces a last-good when there is one; persist failure discards the fresh snapshot; fresh snapshots queue no refresh, stale ones queue exactly one.
 
 ## Validation
 
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
+- Full suite on origin/main `353b459`: 1,428 passed, 51 subtests, 0 failed (total coverage 81%).
+- Named Tuesday suites: 254 passed. `node --check` clean on 18 `web/*.js` files.
+- Full suite on this branch: 1,438 passed, 51 subtests, 0 failed.
+- Negative control: mutating the `BLOCKED` literal fails 2 new tests.
 
 ## Review focus
 
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+See `HANDOFF.md`. Two flags: a failed cold refresh serves `BLOCKED` for the full 900s refresh window before retrying (pinned as provider backoff — confirm intended), and `hedge_desk/console_report.py` is dead code with a stale docstring (left for Saturday polish).
