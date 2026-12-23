@@ -123,9 +123,41 @@ class EodIngestTests(unittest.TestCase):
         self.assertEqual(a, b)
 
     def test_parse_rejects_series_length_mismatch(self):
-        days, reason = _parse_chart_payload("X", b'{"chart":{"result":[{"meta":{"symbol":"X"},"timestamp":[1],"indicators":{"quote":[{"open":[],"close":[1],"volume":[2]}]}}]}}')
+        days, reason, dropped = _parse_chart_payload("X", b'{"chart":{"result":[{"meta":{"symbol":"X"},"timestamp":[1],"indicators":{"quote":[{"open":[],"close":[1],"volume":[2]}]}}]}}')
         self.assertEqual(days, ())
         self.assertEqual(reason, "SERIES_LENGTH_MISMATCH")
+        self.assertEqual(dropped, 0)
+
+    def test_null_bar_dropped_not_fatal(self):
+        # 2026-12-22: Yahoo emitted a null bar for every symbol; the strict
+        # parser quarantined the whole nightly batch. Drop + count instead.
+        payload = {"chart": {"result": [{"meta": {"symbol": "AAPL"},
+            "timestamp": [TS - 172800, TS - 86400, TS],
+            "indicators": {"quote": [{"open": [99.0, None, 101.5],
+                "high": [101.0, None, 103.0], "low": [98.0, None, 100.5],
+                "close": [100.0, None, 102.25], "volume": [900, None, 1200]}]}}]}}
+        result = ingest_eod(["AAPL"], self.cutoff,
+                            transport=lambda url: (200, json.dumps(payload).encode()))
+        src = result["source_results"][0]
+        self.assertEqual(src["status"], "PASS")
+        self.assertEqual(src["days_count"], 2)
+        self.assertEqual(src["dropped_null_days"], 1)
+        self.assertEqual(result["batch_status"], "READY_FOR_RESEARCH")
+
+    def test_all_null_bars_quarantine_with_honest_reason(self):
+        payload = {"chart": {"result": [{"meta": {"symbol": "AAPL"},
+            "timestamp": [TS - 86400, TS],
+            "indicators": {"quote": [{"open": [None, None], "high": [None, None],
+                "low": [None, None], "close": [None, None],
+                "volume": [None, None]}]}}]}}
+        # Stooq fallback also fails (JS-challenge HTML, observed 2026-12-23).
+        def transport(url):
+            if "stooq" in url:
+                return 200, b"<!DOCTYPE html><html>verify your browser</html>"
+            return 200, json.dumps(payload).encode()
+        src = ingest_eod(["AAPL"], self.cutoff, transport=transport)["source_results"][0]
+        self.assertEqual(src["status"], "QUARANTINE")
+        self.assertEqual(src["reason_codes"], ["NO_VALID_DAYS"])
 
 
 def _ok_transport_future(future_ts):

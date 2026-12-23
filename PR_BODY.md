@@ -1,19 +1,14 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# Fix Yahoo null-bar batch outage: drop-and-count incomplete EOD/WTI bars
 
 ## What changed
-
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+- Yahoo emits a null bar for 2026-12-22 across equity symbols (5d + 3mo); the strict EOD parser rejected the whole series, Stooq fallback returns a JS-challenge page, and the Dec 22 nightly batch quarantined all 7 symbols. The 3mo feature window would keep failing for ~3 months.
+- `eod_ingest`: incomplete bars dropped and counted (`dropped_null_days` per symbol, vix_regime precedent); zero valid bars still quarantines; parse failures report their real reason code instead of masked `TRANSPORT_FAILED`. Freshness gate still sees the real last valid day.
+- `oil_desk`: same strict-null fix for WTI closes (preventive; no null in WTI today).
+- Dec 22's close remains absent from Yahoo features (one-session shift), disclosed via `dropped_null_days` — never invented.
 
 ## Validation
-
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
+- Live `ingest_eod` (7 symbols, 3mo): READY_FOR_RESEARCH, all PASS, dropped_null_days=1 each — was REJECTED/all-quarantine before.
+- Full suite 1,431 passed (main 1,428 + 3 net new); `git diff --check` clean.
 
 ## Review focus
-
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+See `HANDOFF.md`: drop-and-count policy for missing sessions in feature windows; merge order vs. RoR boundary and Cboe Referer branches.

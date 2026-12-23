@@ -79,6 +79,7 @@ class EodSymbolResult:
     source_as_of: datetime
     received_at: datetime
     source_id: str = EOD_SOURCE_ID  # which source actually served this symbol
+    dropped_null_days: int = 0  # incomplete Yahoo bars dropped, never invented
 
 
 PRICE_QUANTUM = Decimal("0.0001")
@@ -147,34 +148,45 @@ def _decimal_ok(value: str) -> bool:
         return False
 
 
-def _parse_chart_payload(symbol: str, raw: bytes) -> Tuple[Tuple[EodDay, ...], str]:
-    """Parse Yahoo v8 chart JSON into EodDay rows plus a reason code on failure."""
+def _parse_chart_payload(symbol: str, raw: bytes) -> Tuple[Tuple[EodDay, ...], str, int]:
+    """Parse Yahoo v8 chart JSON into EodDay rows, a reason code, dropped count.
+
+    Incomplete bars (null OHLC or volume) are DROPPED and counted, not fatal
+    — same rule as vix_regime._parse_vix_chart. Yahoo emits a null bar for a
+    missing session (observed 2026-12-22, every symbol, 5d and 3mo ranges);
+    rejecting the whole series over it quarantined the entire nightly batch
+    and would keep doing so while the null sits in the 3mo feature window.
+    The freshness gate still sees the real last valid day, so a stale tail
+    fails closed honestly. Zero valid bars still fails (NO_VALID_DAYS).
+    """
     try:
         data = json.loads(raw.decode("utf-8"))
         result = data["chart"]["result"][0]
         timestamps = result.get("timestamp") or []
         quote = result["indicators"]["quote"][0]
     except (KeyError, IndexError, TypeError, ValueError, UnicodeDecodeError):
-        return (), "PAYLOAD_MALFORMED"
+        return (), "PAYLOAD_MALFORMED", 0
     meta = result.get("meta") or {}
     symbol_from_meta = meta.get("symbol", "")
     if symbol_from_meta and symbol_from_meta.upper() != symbol.upper():
-        return (), "SYMBOL_MISMATCH"
+        return (), "SYMBOL_MISMATCH", 0
     if not isinstance(timestamps, list) or not timestamps:
-        return (), "EMPTY_PAYLOAD"
+        return (), "EMPTY_PAYLOAD", 0
     closes = quote.get("close") or []
     opens = quote.get("open") or []
     highs = quote.get("high") or []
     lows = quote.get("low") or []
     volumes = quote.get("volume") or []
     if not (len(closes) == len(timestamps) == len(opens) == len(highs) == len(lows) == len(volumes)):
-        return (), "SERIES_LENGTH_MISMATCH"
+        return (), "SERIES_LENGTH_MISMATCH", 0
     rows = []
+    dropped = 0
     for ts, close, open_, high, low, volume in zip(
         timestamps, closes, opens, highs, lows, volumes
     ):
-        if close is None or open_ is None or high is None or low is None:
-            return (), "SERIES_HAS_NULL_PRICE"
+        if close is None or open_ is None or high is None or low is None or volume is None:
+            dropped += 1
+            continue
         day_date = datetime.fromtimestamp(int(ts), tz=timezone.utc).date().isoformat()
         vals = {
             "date": day_date,
@@ -184,15 +196,15 @@ def _parse_chart_payload(symbol: str, raw: bytes) -> Tuple[Tuple[EodDay, ...], s
             "close": _px(close),
         }
         if not all(_decimal_ok(v) for v in (vals["open"], vals["high"], vals["low"], vals["close"])):
-            return (), "NON_NUMERIC_PRICE"
+            return (), "NON_NUMERIC_PRICE", 0
         if not isinstance(volume, (int, float)) or volume < 0:
-            return (), "INVALID_VOLUME"
+            return (), "INVALID_VOLUME", 0
         rows.append(
             EodDay(day_date, vals["close"], vals["open"], vals["high"], vals["low"], int(volume))
         )
     if not rows:
-        return (), "NO_VALID_DAYS"
-    return tuple(rows), ""
+        return (), "NO_VALID_DAYS", dropped
+    return tuple(rows), "", dropped
 
 
 def _parse_stooq_csv(symbol: str, raw: bytes) -> Tuple[Tuple[EodDay, ...], str]:
@@ -257,8 +269,11 @@ def _fetch_one_symbol(
     days: Tuple[EodDay, ...] = ()
     source_id = EOD_SOURCE_ID
     yahoo_ok = False
+    yahoo_reason = ""
+    dropped_null_days = 0
     if status == 200 and raw:
-        days, reason = _parse_chart_payload(symbol, raw)
+        days, reason, dropped_null_days = _parse_chart_payload(symbol, raw)
+        yahoo_reason = reason
         if days:
             yahoo_ok = True
         elif reason == "SYMBOL_MISMATCH":
@@ -289,10 +304,18 @@ def _fetch_one_symbol(
 
     if not days:
         # Both sources failed — honest QUARANTINE, never invented.
+        # Honest reason: a 200 payload that failed parsing is not a transport
+        # failure (2026-12-22 null bar was masked as TRANSPORT_FAILED).
+        if status == 404:
+            reasons = ("SYMBOL_UNKNOWN",)
+        elif status == 200 and yahoo_reason:
+            reasons = (yahoo_reason,)
+        else:
+            reasons = ("TRANSPORT_FAILED",)
         return EodSymbolResult(
             symbol,
             SourceBatchStatus.QUARANTINE,
-            ("TRANSPORT_FAILED",) if status not in (404,) else ("SYMBOL_UNKNOWN",),
+            reasons,
             (),
             "0" * 64,
             epoch,
@@ -315,6 +338,7 @@ def _fetch_one_symbol(
         datetime.fromisoformat(last_day.date + "T00:00:00+00:00"),
         received_at,
         source_id,
+        dropped_null_days if source_id == EOD_SOURCE_ID else 0,
     )
 
 
@@ -395,6 +419,7 @@ def ingest_eod(
                 "reason_codes": list(item.reason_codes),
                 "artifact_sha256": item.artifact_sha256,
                 "days_count": len(item.days),
+                "dropped_null_days": item.dropped_null_days,
                 "last_day_close": item.days[-1].close if item.days else None,
                 "last_day": item.days[-1].date if item.days else None,
                 "days": [

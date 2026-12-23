@@ -96,9 +96,18 @@ class OilDeskTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             oil_market(transport=transport)
 
-    def test_null_close_raises(self):
+    def test_null_close_dropped_and_counted(self):
+        # Yahoo null bar (2026-12-22) must not kill the WTI read.
         closes = [60.0, None, 62.0]
         transport = _oil_transport(_oil_payload(closes=closes, timestamps=TIMESTAMPS[:3]))
+        result = oil_market(transport=transport)
+        self.assertEqual(result["last_close"], "62.0")
+        self.assertEqual(result["observation_count"], 2)
+        self.assertEqual(result["dropped_null_days"], 1)
+
+    def test_all_null_closes_raise(self):
+        closes = [None, None]
+        transport = _oil_transport(_oil_payload(closes=closes, timestamps=TIMESTAMPS[:2]))
         with self.assertRaises(ValueError):
             oil_market(transport=transport)
 

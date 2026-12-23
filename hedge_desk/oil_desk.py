@@ -57,11 +57,13 @@ def _range_for_lookback(lookback_days: int) -> str:
     return "6mo"
 
 
-def _parse_wti_closes(raw: bytes) -> Tuple[Tuple[str, Decimal], ...]:
-    """Parse a Yahoo v8 chart payload into (ISO date, close) pairs.
+def _parse_wti_closes(raw: bytes) -> Tuple[Tuple[Tuple[str, Decimal], ...], int]:
+    """Parse a Yahoo v8 chart payload into ((ISO date, close) pairs, dropped).
 
-    Raises ValueError (fail closed) on any malformed, empty, or non-numeric
-    payload — never an invented price.
+    Null-close bars are dropped and counted (vix_regime precedent; Yahoo
+    emitted a null 2026-12-22 bar across symbols). Raises ValueError (fail
+    closed) on malformed/empty/non-numeric payloads or zero valid closes —
+    never an invented price.
     """
     try:
         payload = json.loads(raw.decode("utf-8"))
@@ -88,9 +90,11 @@ def _parse_wti_closes(raw: bytes) -> Tuple[Tuple[str, Decimal], ...]:
     if len(closes) != len(timestamps):
         raise ValueError(f"yahoo chart series length mismatch for {WTI_SYMBOL}")
     rows = []
+    dropped = 0
     for ts, close in zip(timestamps, closes):
         if close is None:
-            raise ValueError(f"yahoo chart has a null close for {WTI_SYMBOL}")
+            dropped += 1
+            continue
         try:
             price = Decimal(str(close))
         except (InvalidOperation, ValueError) as exc:
@@ -103,7 +107,7 @@ def _parse_wti_closes(raw: bytes) -> Tuple[Tuple[str, Decimal], ...]:
         rows.append((day.isoformat(), price))
     if not rows:
         raise ValueError(f"yahoo chart payload has no closes for {WTI_SYMBOL}")
-    return tuple(rows)
+    return tuple(rows), dropped
 
 
 def oil_market(
@@ -124,13 +128,13 @@ def oil_market(
     status, raw = fetch(url)
     if status != 200 or not raw:
         raise ValueError(f"yahoo chart fetch failed for {WTI_SYMBOL} (status {status})")
-    rows = _parse_wti_closes(raw)
+    rows, dropped_null_days = _parse_wti_closes(raw)
     # The window is the last lookback_days+1 closes, so the net change spans
     # the lookback horizon; when fewer closes exist, use what is there.
     window = rows[-(lookback_days + 1):] if len(rows) > lookback_days + 1 else rows
     first_date, first_close = window[0]
     last_date, last_close = window[-1]
-    return {
+    out = {
         "schema_version": OIL_DESK_SCHEMA_VERSION,
         "mode": "REAL_YAHOO_WTI",
         "symbol": WTI_SYMBOL,
@@ -152,6 +156,9 @@ def oil_market(
             "no trade authorized."
         ),
     }
+    if dropped_null_days:
+        out["dropped_null_days"] = dropped_null_days
+    return out
 
 
 __all__ = ["OIL_DESK_SCHEMA_VERSION", "WTI_SYMBOL", "oil_market"]

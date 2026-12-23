@@ -1,47 +1,52 @@
-# Toby handoff — Desk coverage, SEC, Carpe DATA
+# Toby handoff — Yahoo null-bar batch outage fix (Wednesday APIs, 2026-12-23)
 
-Branch: `toby/desk6-all-desk-coverage`
+Branch: `toby/wednesday-yahoo-null-bar-2026-12-23`
+
+## Root cause (verified live 2026-12-23)
+Yahoo v8 chart emits a null bar for 2026-12-22 for every equity symbol
+(SPY/AAL/F/NKE checked; 5d and 3mo ranges). `eod_ingest._parse_chart_payload`
+rejected the entire series on any null price (`SERIES_HAS_NULL_PRICE`), the
+Stooq fallback now returns a JS-challenge HTML page (HTTP 200, unparseable),
+so all 7 watchlist symbols quarantined and the Dec 22 nightly batch rejected
+fail-closed — dashboard still on the Dec 21 close. The null sits in the 3mo
+feature window, so without this fix every nightly batch fails for ~3 months.
+The quarantine reason was also masked as `TRANSPORT_FAILED`.
 
 ## Changes
+- `hedge_desk/data/eod_ingest.py`: incomplete bars (null OHLC/volume) are
+  dropped and counted (`dropped_null_days` in each `source_results` row),
+  following the existing `vix_regime._parse_vix_chart` precedent. Zero valid
+  bars still quarantines; a 200 payload that fails parsing now reports its
+  real reason code (e.g. `NO_VALID_DAYS`), not `TRANSPORT_FAILED`. The
+  freshness gate still sees the real last valid day, so a stale tail fails
+  closed honestly. Note: Dec 22's close is absent from Yahoo's series, so
+  1/5/21-day features shift by one session until/unless Yahoo backfills —
+  disclosed via `dropped_null_days`, never invented.
+- `hedge_desk/oil_desk.py`: same strict-null bug in `_parse_wti_closes`
+  (WTI series itself had no null today — preventive, same class). Drops +
+  counts; `dropped_null_days` added to output only when > 0 (vix pattern).
+- Tests: `tests/test_eod_ingest.py` (+2: null middle bar PASS with
+  dropped=1; all-null + Stooq-challenge quarantine with honest reason),
+  `tests/test_oil_desk.py` (null-close test now expects drop+count; +1
+  all-null raises).
 
-- Desk 5 now has a read-only, cached SEC EDGAR submissions path for approved watchlist issuers, issuer filing links, honest loading/blocked/unmapped states, and a filing-backed one-cohort depreciation sensitivity using `Decimal`.
-- The scenario records the exact SEC filing URL and note, distinguishes reported useful-life from a user-entered shorter-life sensitivity, and explicitly avoids claiming an accounting error, a universal Burry formula, cumulative cohorts, replacement capex, DCF, or a short signal.
-- The existing 48-hour Desk 5 task now prioritizes Burry's official Cassandra Unchained posts. Reddit is a lead channel only; claims require authentication and primary-source corroboration.
-- Desk 6 Carpe DATA now includes paced GDELT conflict/shipping media leads, labeled uncorroborated, alongside the existing official weather, hazard, commodity, and positioning feeds. Its board shows live provider states and blocks futures rankings until curve, basis, roll, fees, and contract-spec inputs exist.
-- The mobile Research Desk view now names and routes Desks 5–7 accurately. Removed false generic “Active” and stale “Coming soon” claims. Desk 7 identifies a dated indicator snapshot and warns after two days that it may be stale.
-- Added a seven-desk coverage audit, route/copy/freshness regression checks, and included the new CSS file in the deployment asset allowlist.
+## Verification
+- Live: `ingest_eod` 7 symbols, 3mo range → READY_FOR_RESEARCH, all PASS,
+  last_day 2026-12-23, dropped_null_days=1 each (was REJECTED/all-quarantine
+  before the fix, reproduced same morning).
+- Full suite: 1,431 passed, exit 0 (main 1,428 + 3 net new).
+- `git diff --check` clean. No Risk of Ruin, risk-engine, or execution code
+  touched. Paper-only unchanged.
 
-## Verification performed
-
-- Passed: `test_burry_sensitivity.py` (3), `test_short_research_board.py` (6), `test_market_context.py` (3), `test_public_signal_feeds.py` (7), `test_data_integrations.py` (103), `test_desk_coverage_copy.py` (3), `test_desk7_indicators.py` (9), `test_copy_quality.py` (1), `test_public_web_surface.py` (24), `test_web_page_guards.py` (24), and `test_iphone_preview_surface.py` (1).
-- Passed: browser JavaScript syntax check (`node --check` on an `.mjs` copy), Python compile check, `git diff --check`.
-- The complete legacy suite cannot be imported in this environment because `plotly` is not installed (`tests/test_dashboard_build.py`). Do not represent the whole suite as passing.
-- SEC handling is implemented and unit-tested, but a live watchlist fetch and the production `/api/short-research` response have not been verified from this branch. The prior Desk 5 handoff recorded a direct EDGAR timeout from this workspace. After merge/deploy, confirm that the per-symbol statuses move from `LOADING` to `LIVE` in Render logs/board; until then, do not tell the GP that production SEC is fixed.
-- No live browser visual inspection was completed in this environment. `test_iphone_preview_surface.py` checks the packaged mobile preview contract; the narrow-screen visual check remains for the independent reviewer.
-
-## Independent review checks before merge
-
-1. Confirm current production environment provides `MARKET_DATA_USER_AGENT` with an identifiable contact as expected by SEC access policy; check Render logs and actual SEC per-symbol status after deployment.
-2. Review SEC response latency, CIK mapping, and whether all configured symbols receive filings; unsupported mappings must remain explicit.
-3. Review the depreciation formula, assumptions, and UI language independently. It is a sensitivity, not Burry's private model and not accounting advice.
-4. Verify GDELT pacing and fail-closed behavior under 429s; headlines must remain uncorroborated leads.
-5. Inspect Desk 5/6 responsive layouts and the Desk 7 stale snapshot warning on a narrow iPhone viewport.
-6. Confirm Desk 6 remains blocked from candidate ranking until all matched futures and cost inputs are supplied.
+## Reviewer checks before merge
+1. Confirm drop-and-count (vs. reject) is the accepted policy for a missing
+   session in feature windows — it matches vix/live-desk precedent, but the
+   feature-shift disclosure is the judgment call.
+2. Merge priority: this unblocks the nightly batch; Cboe Referer branch
+   (`toby/friday-cboe-referer-2026-12-18`, prod Options/Cboe still DOWN,
+   re-verified 403 without Referer / 200 with, 13,544 SPY contracts) and the
+   RoR boundary branch remain ahead in the queue per Monday's plan.
+3. After merge+deploy, confirm the next batch publishes and artifact age
+   resets; Dec 22 close will still be absent from Yahoo features.
 
 No production deployment or merge is performed from this branch.
-
----
-## Batch refresh: commit the Paper Outcome Ledger (2026-11-20)
-From PR #178 on, the nightly writes `artifacts/premium-ledger.jsonl`, the
-append-only paper track record of the premium score. It is **not** ignored by
-git. `scripts/run_nightly_batch.sh` stages it after each run.
-
-**Batch committers (Toby lane):** add it to every "Batch refresh" commit
-alongside `am-demo.html`, `am-report-latest.json` and the dated report:
-
-    git add artifacts/premium-ledger.jsonl
-
-Safety net: each dated `am-report-YYYY-MM-DD.json` also carries that night's
-appended ledger rows (`premium_ledger.appended_rows`), so
-`hedge_desk.premium_ledger.rebuild_from_reports` can rebuild the full ledger
-from committed reports if the `.jsonl` is ever lost.
