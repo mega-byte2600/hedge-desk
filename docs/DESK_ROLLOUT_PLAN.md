@@ -10,7 +10,9 @@ Status values: `todo`, `review` (PR open), `done` (merged by the GP), `gp` (need
 | E2 | Crank–Nicolson PDE solver (log grid, Rannacher start-up) for European options | E1 | Matches the closed form within 1e-3 at grid 400; convergence table in the PR | done (#188) |
 | E3 | American put by PSOR or penalty: price, early-exercise boundary, early-exercise premium | E2 | American ≥ European everywhere; boundary monotone in time; converges under refinement; reference value within tolerance | done (#188) |
 | E4 | Model-risk check: model tail versus empirical tail per strike; excess kurtosis (Weatherall, Voigt) | E1 | Seeded fixtures with a known answer (lognormal reads CONSISTENT, Student-t reads UNDERSTATES; false alarms 3.5–4.5% over 200 seeds at 1, 5 and 21 days; a +10–30%/yr drift no longer reads as a fat tail, at 0.5%); plain language: "happened ×N as often as a constant-volatility model predicts", with the vol-clustering caveat. **Changed 2026-12-04:** real SPY history cannot be committed (Yahoo data is `redistribution_allowed=False`), so the real-data run happens at run time from the EOD feed and is reported, not committed | review |
-| E5 | Use it: premium candidates show Θ/day, Δ, Γ, vega, IV versus realized, assignment boundary and model-risk ratio (reference-only labels) | E1–E4 | Dashboard and console tests; scorecard green; independent review APPROVE | todo |
+| E5 | Use it: premium candidates show Θ/day, Δ, Γ, vega, IV versus realized, assignment boundary and model-risk ratio (reference-only labels) | E1–E4 | Dashboard and console tests; scorecard green; independent review APPROVE | review (E5a, data) |
+| E5b | Show the E5a model block on the premium panel and Desk call (reference-only labels, the vol-clustering caveat next to any ×N) | E5a | Web tests, screenshot, `/web-perf` | todo |
+| G1 | The GP decides: fetch ~3 years of EOD closes for chain underlyings so the model-risk check has enough history (today 3 months: it reads INSUFFICIENT_HISTORY). Changes an established fetch (CarpeDATA) | — | **GP yes** | gp |
 
 ## B. Desk 5, grounded in Burry (ADR-0010)
 | ID | Item | Depends | Acceptance | Status |

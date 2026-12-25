@@ -257,6 +257,7 @@ def run_nightly(
     # and short-strike placement. RV comes from the same EOD source as the
     # watchlist; on failure the score marks RV_UNAVAILABLE (never invented).
     underlying_closes: Dict[str, Dict[str, str]] = {}
+    closes_by_symbol: Dict[str, list] = {}
     for cs, chain in list(chain_results.items()):
         rv_annual = None
         try:
@@ -269,6 +270,7 @@ def run_nightly(
             days = [EodDay(d["date"], d["close"], d["open"], d["high"], d["low"], d["volume"])
                     for d in row["days"]] if row else []
             underlying_closes[cs] = {d.date: d.close for d in days}
+            closes_by_symbol[cs] = [float(d.close) for d in sorted(days, key=lambda d: d.date)]
             rv = build_symbol_features(cs, days).realized_vol_21d if days else None
             rv_annual = annualized_rv(float(rv)) if rv is not None else None
         except Exception:  # noqa: BLE001 - RV is optional context; the score flags it
@@ -282,8 +284,10 @@ def run_nightly(
             except (TypeError, ValueError):
                 rate = 0.0
             from hedge_desk.premium_score import atm_benchmark_from_report
+            # E5: the closes already fetched above feed the reference model block (no new call).
             chain_results[cs] = rank_chain_income(
-                chain, rv_annual, rate, None, atm_benchmark_from_report({"vix_regime": vix}, cs))
+                chain, rv_annual, rate, None, atm_benchmark_from_report({"vix_regime": vix}, cs),
+                closes_by_symbol.get(cs) or None)
 
     # Paper Outcome Ledger (GP brief 2026-11-20): record eligible candidates,
     # settle expired ones on the REAL expiry close. No new API calls; paper only.
