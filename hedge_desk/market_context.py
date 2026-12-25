@@ -9,7 +9,9 @@ no secret, access token, account data, PII, or PHI is returned.
 from __future__ import annotations
 
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+import json
+from pathlib import Path
 from typing import Callable, Dict, Mapping, Sequence
 
 from hedge_desk.data.open_market_feeds import (
@@ -48,6 +50,35 @@ from hedge_desk.data.public_signal_feeds import (
 from hedge_desk.rates_desk import fred_series_rows
 
 MARKET_CONTEXT_SCHEMA = "hedge-desk-market-context-1.0.0"
+
+
+def _cached_ticker_quotes(watchlist: Sequence[str], now=None) -> Dict[str, object]:
+    """Use the published ticker only as dated reference quotes after a feed failure."""
+    now = now or datetime.now(timezone.utc)
+    path = Path.cwd() / "web" / "market-ticker.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    generated = datetime.fromisoformat(str(payload["generated_at"]).replace("Z", "+00:00"))
+    age = (now - generated).total_seconds()
+    if not 0 <= age <= 96 * 3600:
+        raise ValueError("published ticker is outside the reference window")
+    allowed = {str(s).upper() for s in watchlist}
+    rows = []
+    for quote in payload.get("quotes", []):
+        if quote.get("symbol") not in allowed or not quote.get("quote_time"):
+            continue
+        quote_time = datetime.fromisoformat(str(quote["quote_time"]).replace("Z", "+00:00"))
+        if not 0 <= (now - quote_time).total_seconds() <= 96 * 3600:
+            continue
+        if not isinstance(quote.get("price"), (int, float)) or quote["price"] <= 0:
+            continue
+        rows.append({"symbol": quote["symbol"], "lastSalePrice": quote["price"],
+                     "quote_time": quote["quote_time"], "source": quote.get("source"),
+                     "session": quote.get("session"), "market_date": quote.get("market_date")})
+    if not rows:
+        raise ValueError("published ticker has no eligible watchlist quotes")
+    return {"provider_id": "published-ticker", "dataset": "dated-reference-quotes",
+            "status": "CACHED", "observation_count": len(rows), "observations": rows,
+            "generated_at": generated.isoformat(), "reason_code": "PRIMARY_UNAVAILABLE"}
 
 
 def _pick(row: Mapping[str, object], keys: Sequence[str]) -> Dict[str, object]:
@@ -572,9 +603,12 @@ def build_market_context(
         result = nasdaq_quote_fetch(tuple(watchlist))
         sources["nasdaq-quotes"] = _live(result, _nasdaq_quote_summary(result))
     except Exception as exc:
-        sources["nasdaq-quotes"] = _blocked(
-            "nasdaq-quotes", "UPSTREAM_OR_RATE_LIMIT", str(exc)
-        )
+        try:
+            sources["nasdaq-quotes"] = _cached_ticker_quotes(watchlist)
+        except (OSError, ValueError, KeyError, TypeError):
+            sources["nasdaq-quotes"] = _blocked(
+                "nasdaq-quotes", "UPSTREAM_OR_RATE_LIMIT", str(exc)
+            )
 
     try:
         result = nasdaq_earn_fetch(date.today() + timedelta(days=1))
@@ -594,15 +628,17 @@ def build_market_context(
 
     live = sum(1 for item in sources.values() if item.get("status") == "LIVE")
     blocked = sum(1 for item in sources.values() if item.get("status") == "BLOCKED")
+    cached = sum(1 for item in sources.values() if item.get("status") == "CACHED")
     unconfigured = sum(
         1 for item in sources.values() if item.get("status") == "UNCONFIGURED"
     )
 
     return {
         "schema_version": MARKET_CONTEXT_SCHEMA,
-        "status": "LIVE" if live and not blocked else ("DEGRADED" if live else "BLOCKED"),
+        "status": "LIVE" if live and not blocked and not cached else ("DEGRADED" if live else "BLOCKED"),
         "live_sources": live,
         "blocked_sources": blocked,
+        "cached_sources": cached,
         "unconfigured_sources": unconfigured,
         "sources": sources,
         "trade_authorized": False,

@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import ssl
+import zipfile
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Callable, Mapping, Sequence, Tuple
@@ -891,7 +892,48 @@ def cftc_cot(
     limit = _positive_limit(limit, 5000)
     query = urllib.parse.urlencode({"$limit": str(limit), "$order": "report_date_as_yyyy_mm_dd DESC"})
     url = f"{CFTC_SODA_URL.format(dataset=dataset_id)}?{query}"
-    payload = _fetch_json(url, "cftc-cot", transport)
+    try:
+        payload = _fetch_json(url, "cftc-cot", transport)
+    except ValueError:
+        # The official annual archive is a separate CFTC delivery path.
+        # Keep injected transports deterministic and preserve their errors.
+        if transport is not _default_transport or report != "tff_futures_only":
+            raise
+        year = date.today().year
+        archive = _fetch_bytes(
+            f"https://www.cftc.gov/files/dea/history/fut_fin_txt_{year}.zip",
+            "cftc-cot-archive", transport, retries=0,
+        )
+        try:
+            with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+                names = [n for n in zipped.namelist() if n.lower().endswith(".txt")]
+                if len(names) != 1 or zipped.getinfo(names[0]).file_size > 40_000_000:
+                    raise ValueError("invalid CFTC archive")
+                reader = csv.DictReader(io.TextIOWrapper(zipped.open(names[0]), encoding="utf-8-sig"), skipinitialspace=True)
+                if not reader.fieldnames or "Report_Date_as_YYYY-MM-DD" not in reader.fieldnames:
+                    raise ValueError("invalid CFTC archive columns")
+                records = list(reader)
+            if not records:
+                raise ValueError("empty CFTC archive")
+            latest = max(row["Report_Date_as_YYYY-MM-DD"] for row in records)
+            aliases = {
+                "Market_and_Exchange_Names": "market_and_exchange_names",
+                "Report_Date_as_YYYY-MM-DD": "report_date_as_yyyy_mm_dd",
+                "Open_Interest_All": "open_interest_all",
+                "Dealer_Positions_Long_All": "dealer_positions_long_all",
+                "Dealer_Positions_Short_All": "dealer_positions_short_all",
+                "Asset_Mgr_Positions_Long_All": "asset_mgr_positions_long",
+                "Asset_Mgr_Positions_Short_All": "asset_mgr_positions_short",
+                "Lev_Money_Positions_Long_All": "lev_money_positions_long",
+                "Lev_Money_Positions_Short_All": "lev_money_positions_short",
+            }
+            rows = tuple({dst: row[src].strip() for src, dst in aliases.items() if row.get(src)}
+                         for row in records if row.get("Report_Date_as_YYYY-MM-DD") == latest)[:limit]
+            if not rows:
+                raise ValueError("empty CFTC archive observations")
+            return OpenFeedResult("cftc-cot", report + ":official-annual-archive", rows)
+        except (zipfile.BadZipFile, KeyError, UnicodeError) as exc:
+            raise ValueError("invalid CFTC archive") from exc
     return OpenFeedResult(
         provider_id="cftc-cot",
         dataset=report,

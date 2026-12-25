@@ -580,7 +580,7 @@ def market_context_health(r: dict) -> str:
             cell, detail = "warn", "needs API key"
         else:
             cell, detail = "warn", _human_detail(str(s.get("detail", s.get("reason_code", ""))))
-        trs.append(f"<tr><td>{esc(label)}</td><td class='{cell}'>{esc(status.title())}</td>"
+        trs.append(f"<tr data-feed-key='{esc(key)}'><td>{esc(label)}</td><td class='{cell}'>{esc(status.title())}</td>"
                    f"<td class='muted'>{esc(detail)}</td></tr>")
     return (f"<table class='health'><thead><tr><th>source</th><th>status</th><th>detail</th></tr></thead>"
             f"<tbody>{''.join(trs)}</tbody></table>"
