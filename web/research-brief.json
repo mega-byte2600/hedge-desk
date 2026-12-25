@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-24",
-  "headline": "Daily research brief — Thursday, December 24",
-  "items": [
-    {
-      "title": "Calendar and premium: no binary event in window, no verified premium setup",
-      "detail": "No watchlist earnings fall Dec 24–Jan 7 and no declared ex-dividend falls in the next four weeks. At the Jan 22, 2027 anchor (29 DTE), implied vol fell on all six names and sits below 20-day realized vol on all six — SPY 11.7% against 21.0%, QQQ 16.8% against 29.2%, Apple 20.0% against 21.0%, Microsoft 26.5% against 38.2%, Nvidia 45.7% against 69.5% and Tesla 35.0% against 56.7%. SPY, Nvidia and Tesla are WINDOW-CONTINGENT, so realized vol is still carrying a jump regime and the gap does not prove implied vol is cheap. IV rank is UNVERIFIED without a free IV history. The richer Feb 19 single-name tenor contains the Jan 27–28 earnings cluster for Microsoft, Tesla and Apple, so premium there is premium into a binary event."
-    },
-    {
-      "title": "Rates: Desk 7 unchanged at 4 HIKE / 2 CUT / 4 NEUTRAL",
-      "detail": "Market pricing puts a 25bp hike on Jan 27 at about 85–86% on an exactly-25bp basis (Kalshi mids normalized 85.4%; FedWatch 86.1% reported secondhand). Support is narrower than that price implies: November core PCE at +3.41% year over year, the 12–0 December vote and SEP, and claims at lows argue HIKE, while payrolls at a +47k three-month average and housing starts down 7.0% from August to November are the CUT legs. A soft December payrolls print is the unpriced tail. The 10-year Treasury was 5.02% on the Dec 22 vintage, so margin of safety must come from price."
-    },
-    {
-      "title": "Futures: prompt oil tight, equities calm",
-      "detail": "February Brent closed at $90.80, up 0.17% same-contract, and February–March backwardation widened from $2.20 to $2.58 on a day with fresh vessel strikes off Oman, while ES rose 0.71%, NQ rose 0.46% and VIX fell to 14.82. The oil curve prices prompt logistics scarcity; equities price no immediate escalation. Both can hold. Brent at this level and spread is an inflation input for rates, not relief. Natural gas and grains eased on mild weather and supply; January natural gas fell 2.79% to $3.444."
-    },
-    {
-      "title": "Funding: a watch item into year-end, not stress",
-      "detail": "SOFR minus EFFR widened from +3bp to +5bp on Dec 23 into year-end, with SOFR at 4.19% and EFFR at 4.14%; 2s10s was +17bp on Dec 22. That is orderly so far. The read changes if SOFR minus EFFR reaches +10bp or more, or OBFR moves above EFFR, over the Dec 31 turn. No new core rates print arrived Dec 24, and Treasury yields in the package remain the Dec 22 vintage because of publication lag."
-    }
-  ],
+  "date": "2026-12-25",
   "desks": {
-    "Dividends": "No declared regular ex-dividend date for any watchlist name Dec 24–Jan 21. A possible SPY excise distribution ex Dec 31 is undeclared with amount UNVERIFIED; QQQ's $1.18121 is payable Jan 11 and Microsoft's $0.98, ex Feb 18, 2027, is declared. Yields of 0.31–1.07% add no margin of safety at Dec 24 prices.",
-    "Earnings": "No watchlist earnings Dec 24–Jan 7. Next prints are estimates — Microsoft and Tesla around Jan 27, Apple around Jan 28, Nvidia around Feb 24 — with provider conflicts on exact days and none issuer-confirmed, so each specific date is UNVERIFIED.",
-    "Futures": "February Brent rose 0.17% to $90.80 and February–March backwardation widened to $2.58 after vessel strikes off Oman, while February WTI eased 0.44% to $80.93, ES and NQ rose, and VIX fell to 14.82. January natural gas fell 2.79% to $3.444 on mild weather. Prompt tightness has not normalized.",
-    "Parity": "Nothing material new. No new index-methodology document affecting the watchlist and no new published parity-violation analysis Dec 17–24; the secondary box-rate summary is UNVERIFIED without executable quotes. SPY's undeclared potential Dec 31 excise distribution remains a small unknown in Dec 31 SPY parity.",
-    "Premium": "Jan 22 implied vol fell on all six names and is below 20-day realized vol on all six; SPY, Nvidia and Tesla are WINDOW-CONTINGENT and IV rank is UNVERIFIED. Feb 19 richness on Microsoft, Tesla and Apple reflects the Jan 27–28 earnings cluster. No verified premium setup.",
-    "Quant lab": "Four candidates ledgered (#687–#690), all WATCH and none TEST or INTEGRATE. The top items are queue-position estimation (score 62) and distance-to-drift trigger calibration (score 57), the latter a template for Desk 7 gauges. Effect sizes are abstract-reported and UNVERIFIED."
+    "Dividends": "No declared regular ex-dividend date for any watchlist name Dec 26–Jan 22. A possible SPY excise distribution ex Dec 31 is undeclared with amount UNVERIFIED; Microsoft's $0.98 ex Feb 18, 2027 is declared. Payouts alone give no margin of safety at Dec 24 prices.",
+    "Earnings": "No watchlist earnings Dec 26–Jan 8. Next prints are estimates — Microsoft and Tesla around Jan 27, Apple around Jan 28, Nvidia around Feb 24 — with provider conflicts on exact days and none issuer-confirmed, so each specific date is UNVERIFIED.",
+    "Futures": "February Brent closed at $90.80 with February–March backwardation at $2.58 and Hormuz transits down 41.4% week over week, while ES and NQ rose and VIX closed at 14.82. January natural gas fell 2.8% to $3.444 on a storage surplus and warm outlook. Next catalysts run Dec 28–31, then WASDE on Jan 12.",
+    "Parity": "The S&P U.S. style methodology changed before the Dec 21 open — growth drops momentum; value adds free-cash-flow-to-price — but which watchlist names switched is UNVERIFIED, so no flow inference follows. Small box-rate gaps crossing Dec 31 may carry year-end balance-sheet cost; treat an apparent violation as implementation cost first.",
+    "Premium": "Jan 15 implied vol is below 20-day realized vol on all six names; SPY, Nvidia and Tesla are WINDOW-CONTINGENT, QQQ and Apple sit near the threshold, and IV rank is UNVERIFIED. The Jan 29 step-up on Microsoft, Tesla and Apple is earnings premium. No verified premium setup.",
+    "Quant lab": "Six candidates ledgered (#691–#696), all WATCH or ARCHIVE and none TEST or INTEGRATE. The top scores are 57 for factor-neutral gated option hedging and 57 for a reliability-horizon calibration protocol. Effect sizes are abstract-reported and UNVERIFIED."
   },
   "full_report": "./research-today.md",
-  "generated_at": "2026-12-24T13:50:40-08:00",
+  "generated_at": "2026-12-25T13:50:56-08:00",
+  "headline": "Daily research brief — Friday, December 25",
+  "items": [
+    {
+      "detail": "Markets were closed Christmas Day, so the marks in this brief are Dec 24 early-close levels. Desk 7 stands at 4 HIKE / 2 CUT / 4 NEUTRAL, yet Kalshi pricing normalized puts a 25bp January hike at 86.3% (87.8% for any hike; FedWatch about 85–86%, reported secondhand). November core PCE at +3.41% year over year, the 12–0 Dec 9 vote and Q3 GDP at +4.25% annualized argue HIKE; payrolls at a +47k three-month average and housing starts down 7.0% from August to November argue CUT. The soft data caps the size at 25bp rather than stopping January. The 10-year Treasury was 5.02% on Dec 22, so margin of safety must come from price. SOFR minus EFFR held at +5bp on Dec 23 — no funding stress.",
+      "title": "Rates: January 25bp hike stays the base case"
+    },
+    {
+      "detail": "No watchlist earnings fall Dec 26–Jan 8 and no declared regular ex-dividend falls in the next four weeks; the only open slot is a possible SPY excise distribution ex Dec 31, undeclared with amount UNVERIFIED. At the Jan 15 anchor (22 days), implied vol sits below 20-day realized vol on all six names — SPY 11.6% against 21.6%, QQQ 17.0% against 30.0%, Apple 19.8% against 21.2%, Microsoft 27.9% against 38.8%, Nvidia 47.0% against 71.2% and Tesla 34.7% against 58.2%. SPY, Nvidia and Tesla are WINDOW-CONTINGENT and QQQ and Apple sit near the threshold, so the gap does not prove implied vol is cheap; Microsoft is the only clean decisive gap. IV rank is UNVERIFIED without a free IV history. The Jan 29 step-up on Microsoft, Tesla and Apple contains the estimated Jan 27–28 earnings cluster, so premium there is premium into a binary event.",
+      "title": "Premium and calendar: no rich premium, no binary event near term"
+    },
+    {
+      "detail": "February Brent closed Dec 24 at $90.80, up 0.17%, with February–March backwardation at $2.58 and Brent $9.87 over February WTI at $80.93. Hormuz transits ran 126 in the latest week, down 41.4% from 215, while U.S. crude stocks sit at the five-year average — the premium is for prompt seaborne barrels, not a U.S. shortage. Equities priced no escalation: ES rose 0.71%, NQ rose 0.46% and VIX closed at 14.82. January natural gas fell 2.8% to $3.444 with storage 6.6% above the five-year average and a warm outlook; the curve needs sustained cold. Weekend headline risk is asymmetric in crude and small in gas.",
+      "title": "Futures: prompt crude tight, natural gas loose"
+    },
+    {
+      "detail": "Six candidates were scored (#691–#696) and none reached TEST or INTEGRATE; the top two, factor-neutral gated option hedging and a reliability-horizon protocol for prediction-market calibration, scored 57 and stay on WATCH. Effect sizes are abstract-reported and UNVERIFIED. Separately, the S&P U.S. style methodology changed before the Dec 21 open: growth drops 12-month momentum, and value adds free-cash-flow-to-price with intangibles-adjusted book-to-price. Which watchlist names switched style or weight is UNVERIFIED, so no flow inference follows.",
+      "title": "Quant lab and index rules: no new test candidate; style method changed"
+    }
+  ],
   "note": "Research input only. Paper context — no trade authorization."
 }
