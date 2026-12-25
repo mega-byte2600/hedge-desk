@@ -15,8 +15,8 @@ Status values: `todo`, `review` (PR open), `done` (merged by the GP), `gp` (need
 ## B. Desk 5, grounded in Burry (ADR-0010)
 | ID | Item | Depends | Acceptance | Status |
 |---|---|---|---|---|
-| D1 | `/carpedata onboard sec_xbrl`: new SEC company-facts adapter (keyless, User-Agent, ≤10 req/s, 403/429 stop, cache with as-of) | — | Hermetic fixture tests (200, 403, 429, 5xx, schema drift, stale); existing SEC client untouched | review |
-| F1 | The 7 forensic signals from XBRL, each with accession, period, concept, Burry method link and benign explanation | D1 | Fixture tests on real dated filings for each signal; no composite score (test asserts its absence) | todo |
+| D1 | `/carpedata onboard sec_xbrl`: new SEC company-facts adapter (keyless, User-Agent, ≤10 req/s, 403/429 stop, cache with as-of) | — | Hermetic fixture tests (200, 403, 429, 5xx, schema drift, stale); existing SEC client untouched | done (#191) |
+| F1 | The 7 forensic signals from XBRL, each with accession, period, concept, Burry method link and benign explanation | D1 | Fixture tests on real dated filings for each signal; no composite score (test asserts its absence) | review |
 | F2 | `validate`: a hindsight back-check of signals before documented past short outcomes, labelled hindsight | F1 | Report in `docs/research/desk5/`; independent review | todo |
 | F3 | `desk5-short-case` pipeline: watchlist check → signals → evidence → thesis/counter → reference defined-risk put (E1) → ADR-0007 gate | F1, E1 | End-to-end test reaching INCOMPLETE or READY with reason codes; `trade_authorized` is always False | todo |
 | F4 | Desk 5 UI: signal table, filing links, counter-thesis prompts, reference put expression, completeness status | F3 | Web tests, screenshot, `/web-perf` | todo |
