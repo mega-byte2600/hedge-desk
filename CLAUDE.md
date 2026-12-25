@@ -48,11 +48,11 @@ CI (`.github/workflows/ci.yml`) is the source of truth for gates; mirror it loca
 ## Workflow overrides for this repo (these beat the generic workflow text)
 - **CarpeDATA governs every data link.** `/harden-datalink`, `/datalink-audit`, `/datalink-watch`, `/build` and `/ship` run inside its invariants: no change to an established provider connection without the GP's yes, real data only, honest STALE degradation, and hermetic tests (pass with the network disabled).
 - **Scope control:** the GP's request is the acceptance criteria. Workflows never add unrequested features or "improvements." The `/loop` maintenance step 5 ("hygiene") is **disabled** here.
-- **Branches & PRs:** follow `docs/AGENT_GITHUB_CLI_WORKFLOW.md` (issue claim, `agent/<issue>-<slug>` branch). Fill `.github/PULL_REQUEST_TEMPLATE.md` with pasted command evidence. Never push to `main`; never merge.
+- **Branches & PRs:** follow `docs/AGENT_GITHUB_CLI_WORKFLOW.md` (issue claim, `agent/<issue>-<slug>` branch). Fill `.github/PULL_REQUEST_TEMPLATE.md` with pasted command evidence. Never push to `main` directly. Merging follows the `/desk-loop` mode the GP sets: **manual** (default) = the GP merges or says "ship it"; **auto** = the agent merges only when the merge checklist in `.claude/skills/desk-loop/SKILL.md` passes. Risk-gate, RoR, execution, provider-connection and governance changes always go to the GP.
 - **Independent review:** an agent may implement and test but may not approve its own risk-control or financial-model change. `/review` output is input to the human reviewer, not an approval.
 - **Never** calculate, estimate, modify, or substitute the authoritative Risk of Ruin value; never weaken or default a failed risk/compliance gate; never add order placement or brokerage execution.
 - **Money:** `Decimal` for money and ratios in approval decisions. **Tests:** deterministic (fixed clocks, fixtures, seeds); financial changes need exact reference cases.
 - `/harden-datalink`: secondary providers must come from the registry and respect license/entitlement; choosing a new paid provider is the GP's decision.
 - `/datalink-watch`: probe only keyless public endpoints and `/api/health`; never send keys to Matrix/Hermes or any log; respect each provider's rate limit.
-- `/ship`: produce the readiness table + PR body; "deploy" happens only when the GP merges (Render auto-deploys `main`).
+- `/ship`: produce the readiness table + PR body; "deploy" = the merge to `main` (Render auto-deploys it), by the GP or by `/desk-loop auto` under its merge checklist.
 - Label results **VERIFIED** (meets spec, measured by a command) vs **VALIDATED** (meets the GP's expectations).

@@ -32,3 +32,11 @@
 reference cases, PDE residual and convergence. For Desk 5: check every signal's filing evidence,
 point-in-time dates, the absence of any composite score, and no copied text.
 ```
+
+## Auto or manual
+
+- `/loop /desk-loop auto`: build, gate, independent review, then merge to `main` when CI is
+  green on the PR's head, and start the next item. Risk, RoR, execution, provider and
+  governance changes still stop for the GP.
+- `/loop /desk-loop manual`: the same, but each item stops at a ready PR; say "ship it" to merge.
+- Switch any time by saying "auto" or "manual".
