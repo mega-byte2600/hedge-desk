@@ -57,6 +57,9 @@ desk mappings, and a bounded local-model evaluation handoff.
    event surprise with what the curve already prices, basis, roll, liquidity,
    margin, and transaction costs. Physical delivery and live trading are
    disabled.
+7. **Bonds & Rates Desk:** connect Treasury curves, real rates, Fed policy,
+   credit spreads, duration, and liquidity stress to cross-asset research,
+   with a dated indicator board. It produces research input, not candidates.
 
 Together these MVPs build toward a coordinated 24/7 research orchestration. Each
 MVP shares the same deterministic calculation, independent risk, audit, and
@@ -102,19 +105,15 @@ Deployed: <https://hedge-desk.onrender.com> (Render free tier; it sleeps when id
 
 #### What is in it
 
-- **Eight tabs** — Overview, Candidates, Research desks, Scenario lab, Yellow
-  Sheets, Research resources, Multi-agent desk, About.
+- **Ten nav entries** — Overview, Dashboard, Candidates, 7 - Research Desks
+  (Desks 5-7 open dedicated boards), Yellow Sheets, Research resources,
+  Options Workbench, Real Estate, Daily brief, About.
 - **Public research workspace.** Sign-in, membership, subscription, investor-seat,
   and brokerage-link surfaces have been retired. Their legacy API routes return
   `410 Gone`; live research feeds and paper-only controls remain available.
-- **Multi-agent desk** — the six SOUL specialists, their models, mandates and
-  boundaries, plus a results timeline. Commit history is shown only when the
-  timeline loads; it is never fabricated.
 - **Yellow Sheets / Trade Log** — thesis, evidence, invalidation, then the closeout
   lifecycle (planned exit, trade status, why exit, post-trade review), stored in the
   browser with the report hash they were written against.
-- **Scenario lab** — the recorded war games and stress cases, searchable and
-  filterable, each opening its exact engine record.
 - **Research resources** — primary-source-first institutional links, every external
   link `rel="noopener"`.
 
