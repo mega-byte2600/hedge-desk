@@ -399,7 +399,6 @@ class BrokerEndpointTests(unittest.TestCase):
             gp_email="gp@x.com",
             broker_store=self.broker_store,
             broker_oauth=self.oauth,
-            broker_adapter=None,
             market_data_adapter=self.market_data,
         )
 

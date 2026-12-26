@@ -159,7 +159,6 @@ def make_auth_app(
     jwt_verifier=None,
     broker_store=None,
     broker_oauth=None,
-    broker_adapter=None,
     market_data_adapter=None,
     rate_limits=None,
     audit=None,
@@ -169,7 +168,7 @@ def make_auth_app(
     store implements the membership-store interface (SQLite or Supabase).
     gp_email is the GP's address; only it may issue LP invites.
     jwt_verifier (optional) verifies Supabase Auth JWTs for social login.
-    broker_store/broker_oauth/broker_adapter/market_data_adapter (optional)
+    broker_store/broker_oauth/market_data_adapter (optional)
     enable the Schwab connection and read-only data surfaces.
     rate_limits (optional) guards OTP issuance and verification.
     """
