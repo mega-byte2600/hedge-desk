@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass
-from statistics import mean, pstdev
+from statistics import mean, stdev
 from typing import Dict, Iterable, List, Sequence
 
 
@@ -67,7 +67,14 @@ def normal_cdf(value: float) -> float:
 
 
 def realized_volatility_20d(closes: Sequence[float]) -> float:
-    """Annualized close-to-close realized volatility from a 20-day sequence."""
+    """Annualized close-to-close realized volatility from a 20-day sequence.
+
+    Pinned desk convention (RV20): 20 closes give 19 log returns; the
+    annualized vol is the *sample* standard deviation of those returns
+    (dividing by n-1) times sqrt(252). This is the same convention as
+    ``hedge_desk.options.model_risk.realized_vol`` and the iv-inputs file:
+    SPY closes Nov 5-Dec 3 2026 reproduce the file's 27.84% exactly.
+    """
     if len(closes) < 2:
         raise ValueError("at least two closes are required")
     returns: List[float] = []
@@ -75,7 +82,7 @@ def realized_volatility_20d(closes: Sequence[float]) -> float:
         if prior <= 0 or current <= 0:
             raise ValueError("closes must be positive")
         returns.append(math.log(current / prior))
-    return pstdev(returns) * math.sqrt(SECONDS_PER_TRADING_YEAR)
+    return stdev(returns) * math.sqrt(SECONDS_PER_TRADING_YEAR)
 
 
 def black_scholes_price(
