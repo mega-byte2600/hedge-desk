@@ -1,19 +1,21 @@
-# Desk 5 SEC/Burry research and Desk 6 Carpe DATA coverage
+# [polish] Saturday 2026-12-26: market-context snapshot, RV20 sample stdev, copy + docs accuracy
 
-## What changed
+Re-apply of `toby/sat-polish-2026-12-19` onto main `c757c37`, plus README
+accuracy fixes. No new features. Paper-only; Risk of Ruin untouched.
 
-- Connect Desk 5 to the official SEC EDGAR submissions API for the approved watchlist and link the most recent relevant primary filings.
-- Add an exact-input, `Decimal` based one-cohort depreciation sensitivity grounded in a specific SEC filing, with transparent tax/EPS/constant-multiple assumptions and no invented Burry score.
-- Keep the 48-hour Desk 5 research workflow anchored to Burry's official publication; treat Reddit as an unverified lead source.
-- Connect paced GDELT headlines to Desk 6 Carpe DATA as uncorroborated conflict/shipping leads, alongside official event and commodity feeds.
-- Show Desk 6's missing contract curves, basis, roll, costs, and specs as explicit gates; no futures candidate is ranked without them.
-- Correct mobile desk copy/routes and remove stale generic status claims. Flag Desk 7's dated snapshot as stale when older than two days.
-- Add seven-desk coverage audit and regression coverage; package the new stylesheet.
+- `/api/market-context` serves the snapshot service instead of building
+  ~27 providers synchronously on the request thread.
+- `realized_volatility_20d` uses sample stdev (pinned RV20 convention),
+  reference-tested against real Dec 4 SPY closes (0.2784).
+- Daily brief / About copy corrected and pinned by regression tests.
+- Unused `broker_adapter` parameter removed from `make_auth_app`.
+- `web/README.md` no longer claims shipped data is synthetic or tells
+  readers to static-serve `web/`; root README lists Desk 7 and the ten
+  shipped nav entries. `tests/test_docs_accuracy.py` pins both.
 
-## Validation
+Validation: full suite 1,487 passed / 0 failed; `node --test
+web/*.test.mjs` 60/60; `scripts/lint_copy.py` passed.
 
-Targeted SEC, depreciation, market-context, GDELT, public-signal, Desk 7, public-surface, copy-quality, iPhone-preview, and page-guard checks pass. JavaScript syntax, Python compilation, and whitespace checks pass. Full legacy test discovery remains blocked by the missing `plotly` dependency in `tests/test_dashboard_build.py`.
-
-## Review focus
-
-See `HANDOFF.md` for independent review details, particularly SEC contact/production feed status, financial-sensitivity math, GDELT corroboration labels, narrow-screen review, and Desk 6 futures readiness gates.
+Review focus: see `HANDOFF.md` — RV20 needs independent review as a
+financial-calculation change; after deploy verify served
+`/api/market-context` < 2s.

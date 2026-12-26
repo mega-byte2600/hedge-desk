@@ -1,47 +1,70 @@
-# Toby handoff — Desk coverage, SEC, Carpe DATA
+# Toby handoff — Saturday polish re-apply + docs accuracy (2026-12-26)
 
-Branch: `toby/desk6-all-desk-coverage`
+Branch: `toby/sat-polish-2026-12-26`, based on origin/main `c757c37`
+(Daily research brief — 2026-12-25). Supersedes
+`toby/sat-polish-2026-12-19` (head `4e94b65`, no open PR, left untouched):
+its five substantive commits cherry-picked cleanly onto current main;
+handoff/cache-bust commits replaced. No new features. Paper-only;
+Risk of Ruin untouched.
 
 ## Changes
 
-- Desk 5 now has a read-only, cached SEC EDGAR submissions path for approved watchlist issuers, issuer filing links, honest loading/blocked/unmapped states, and a filing-backed one-cohort depreciation sensitivity using `Decimal`.
-- The scenario records the exact SEC filing URL and note, distinguishes reported useful-life from a user-entered shorter-life sensitivity, and explicitly avoids claiming an accounting error, a universal Burry formula, cumulative cohorts, replacement capex, DCF, or a short signal.
-- The existing 48-hour Desk 5 task now prioritizes Burry's official Cassandra Unchained posts. Reddit is a lead channel only; claims require authentication and primary-source corroboration.
-- Desk 6 Carpe DATA now includes paced GDELT conflict/shipping media leads, labeled uncorroborated, alongside the existing official weather, hazard, commodity, and positioning feeds. Its board shows live provider states and blocks futures rankings until curve, basis, roll, fees, and contract-spec inputs exist.
-- The mobile Research Desk view now names and routes Desks 5–7 accurately. Removed false generic “Active” and stale “Coming soon” claims. Desk 7 identifies a dated indicator snapshot and warns after two days that it may be stale.
-- Added a seven-desk coverage audit, route/copy/freshness regression checks, and included the new CSS file in the deployment asset allowlist.
+Re-applied from 2026-12-19 (unchanged):
 
-## Verification performed
+1. `/api/market-context` serves `get_market_context_snapshot()`
+   (LOADING on cold start, last-good after, background refresh) instead
+   of running `build_market_context` synchronously on the request
+   thread (~27 providers, sequential). Same fix `server.py` already
+   carries. Regression test proves the sync builder is never invoked.
+   Files: `hedge_desk/web_app.py`, `tests/test_live_data_plane_web.py`.
+2. `realized_volatility_20d` uses sample stdev (pinned RV20: 20 closes,
+   19 log returns, sample stdev × sqrt(252)) instead of population
+   stdev. Reference test reproduces the Dec 4 iv-inputs SPY value
+   0.2784 from real closes; population variant (0.2709) fails the band.
+   Files: `hedge_desk/quantdesk/ml_options.py`,
+   `tests/test_quantdesk_ml_options.py`.
+3. Daily brief copy: "seven desks. Replaced every afternoon" (was
+   "six desks / every morning"); fallback copy fixed the same way;
+   `tests/test_brief_copy.py` pins it. `web/app.js`.
+   (Candidates "six desk methods" left alone — verified 2026-12-26:
+   `web/report.json` evaluated projects are six; Desk 7 produces no
+   candidates, so that count is accurate.)
+4. About source copy matches the copy `web/ui-polish.js` serves
+   ("Emporion … six specialized research workflows …"); stale
+   "in development" text removed; pinned in `tests/test_copy_quality.py`.
+5. Removed unused `broker_adapter` parameter from `make_auth_app`
+   (accepted, never read, no production caller).
+   `hedge_desk/auth_app.py`, `tests/test_auth_app.py`.
 
-- Passed: `test_burry_sensitivity.py` (3), `test_short_research_board.py` (6), `test_market_context.py` (3), `test_public_signal_feeds.py` (7), `test_data_integrations.py` (103), `test_desk_coverage_copy.py` (3), `test_desk7_indicators.py` (9), `test_copy_quality.py` (1), `test_public_web_surface.py` (24), `test_web_page_guards.py` (24), and `test_iphone_preview_surface.py` (1).
-- Passed: browser JavaScript syntax check (`node --check` on an `.mjs` copy), Python compile check, `git diff --check`.
-- The complete legacy suite cannot be imported in this environment because `plotly` is not installed (`tests/test_dashboard_build.py`). Do not represent the whole suite as passing.
-- SEC handling is implemented and unit-tested, but a live watchlist fetch and the production `/api/short-research` response have not been verified from this branch. The prior Desk 5 handoff recorded a direct EDGAR timeout from this workspace. After merge/deploy, confirm that the per-symbol statuses move from `LOADING` to `LIVE` in Render logs/board; until then, do not tell the GP that production SEC is fixed.
-- No live browser visual inspection was completed in this environment. `test_iphone_preview_surface.py` checks the packaged mobile preview contract; the narrow-screen visual check remains for the independent reviewer.
+New 2026-12-26:
 
-## Independent review checks before merge
+6. Docs accuracy. `web/README.md` told readers to serve `web/` with a
+   plain static server, claimed "All shipped data is synthetic", and
+   counted six research-desk views — all false. It now matches the root
+   README/server (serve via `hedge_desk.server`, live/batch data or
+   literal `data unavailable`, seven desks) and its verify block uses
+   the `.mjs` node check + pytest. Root `README.md`: Desk 7 (Bonds &
+   Rates) added to the MVP series; "Eight tabs" (incl. Scenario lab /
+   Multi-agent desk, neither in the nav) replaced with the ten shipped
+   nav entries. `tests/test_docs_accuracy.py` derives the nav labels
+   from `web/index.html` and pins both READMEs to them.
+7. `web/index.html` app.js cache-bust re-dated `20261226-sat-polish`.
 
-1. Confirm current production environment provides `MARKET_DATA_USER_AGENT` with an identifiable contact as expected by SEC access policy; check Render logs and actual SEC per-symbol status after deployment.
-2. Review SEC response latency, CIK mapping, and whether all configured symbols receive filings; unsupported mappings must remain explicit.
-3. Review the depreciation formula, assumptions, and UI language independently. It is a sensitivity, not Burry's private model and not accounting advice.
-4. Verify GDELT pacing and fail-closed behavior under 429s; headlines must remain uncorroborated leads.
-5. Inspect Desk 5/6 responsive layouts and the Desk 7 stale snapshot warning on a narrow iPhone viewport.
-6. Confirm Desk 6 remains blocked from candidate ranking until all matched futures and cost inputs are supplied.
+## Verification (2026-12-26, on this branch)
 
-No production deployment or merge is performed from this branch.
+- Full suite: 1,487 tests, 0 failures/errors/skipped (junitxml).
+- `node --test web/*.test.mjs`: 60 passed, 0 failed.
+- `scripts/lint_copy.py` passed; `node --check` on `.mjs` copy of
+  `web/app.js` OK.
+- No browser render verification in this environment; copy verified at
+  source + regression tests. Production `/api/market-context` fix is
+  NOT live until review + merge + deploy.
 
----
-## Batch refresh: commit the Paper Outcome Ledger (2026-11-20)
-From PR #178 on, the nightly writes `artifacts/premium-ledger.jsonl`, the
-append-only paper track record of the premium score. It is **not** ignored by
-git. `scripts/run_nightly_batch.sh` stages it after each run.
+## Reviewer must check before merge
 
-**Batch committers (Toby lane):** add it to every "Batch refresh" commit
-alongside `am-demo.html`, `am-report-latest.json` and the dated report:
-
-    git add artifacts/premium-ledger.jsonl
-
-Safety net: each dated `am-report-YYYY-MM-DD.json` also carries that night's
-appended ledger rows (`premium_ledger.appended_rows`), so
-`hedge_desk.premium_ledger.rebuild_from_reports` can rebuild the full ledger
-from committed reports if the `.jsonl` is ever lost.
+1. RV20 change is a financial-calculation change — independent review
+   required (repo AGENTS.md), not just passing tests.
+2. Market-context snapshot semantics: LOADING payload shape matches
+   what `web/app.js` renders; background refresh starts on first hit.
+3. After merge/deploy, verify served `/api/market-context` < 2s and
+   brief/About copy on the served page (cache-bust bumped).
